@@ -408,6 +408,7 @@ input[type=range]{accent-color:var(--accent);vertical-align:middle}
 .rep{background:var(--bg);border-radius:12px;padding:12px;max-height:320px;overflow:auto;border:2px solid var(--line)}
 .prow span{font-size:14px}
 .lsay.bad{color:var(--bad)}
+.fine{margin:8px 0 4px}.fine summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:14px;margin-bottom:6px}
 
 </style>
 </head>
@@ -1844,6 +1845,53 @@ function matchHits(exp, hits, win) {
 }
 const timingWord = dt => dt == null ? "verpasst" : Math.abs(dt) < .035 ? "genau" : dt < 0 ? "früh" : "spät";
 
+/* ---- timing with device-delay compensation ----
+   Touch screens, Bluetooth headphones and speakers add a steady delay that browsers often don't report.
+   Such a delay only ever makes taps look LATE, so a steady late offset (up to 160 ms, at most a quarter beat)
+   is taken out before judging; early taps are corrected only slightly (people naturally tap a little ahead).
+   What counts is that the taps sit evenly on the pulse. The offset itself is reported as a hint.
+   The tolerance stays narrower than half the gap to the nearest wrong place, so off-beats never count. */
+function findOffset(exp, hits, win, minOff, maxOff) {
+  if (hits.length < 4 || !exp.length) return 0;
+  let best = 0, bestN = -1;
+  for (let k = Math.round(minOff / .01); k <= Math.round(maxOff / .01); k++) {
+    const o = k * .01; let n = 0;
+    for (const h of hits) { const x = h - o; for (const e of exp) if (Math.abs(x - e.t) <= win) { n++; break; } }
+    if (n > bestN || (n === bestN && Math.abs(o) < Math.abs(best))) { bestN = n; best = o; }
+  }
+  const ds = matchHits(exp, hits.map(h => h - best), win).res.filter(d => d != null);
+  return ds.length >= 4 ? clamp(best + median(ds), minOff, maxOff) : best;
+}
+/* o: {win: counts as "genau", near: still counted, minOff, maxOff} */
+function judgeHits(exp, hits, o) {
+  const off = findOffset(exp, hits, o.near, o.minOff, o.maxOff), m = matchHits(exp, hits.map(h => h - off), o.near);
+  const good = m.res.filter(d => d != null && Math.abs(d) <= o.win).length, near = m.res.filter(d => d != null && Math.abs(d) > o.win).length;
+  return { res: m.res, extra: m.extra, off, good, near, spread: sd(m.res.filter(d => d != null)) };
+}
+/* beat: seconds per beat; gap: distance to the nearest wrong place (half a beat for the pulse, a whole beat for the "1") */
+function tapWin(beat, win, nearCap, gap) {
+  const maxOff = Math.min(.16, .25 * beat), g = gap != null ? gap : beat / 2;
+  return { win, near: Math.max(win, Math.min(nearCap || win * 2, g - maxOff - .03)), maxOff, minOff: -Math.min(.06, maxOff) };
+}
+const pulseWin = beat => tapWin(beat, clamp(.13 * beat, .06, .1));
+const einsWin = beat => tapWin(beat, .11, .24, beat);
+/* running offset for the live feedback while playing */
+function liveOffset(W) {
+  const ds = [];
+  return { get: () => ds.length >= 3 ? clamp(median(ds.slice(-8)), W.minOff, W.maxOff) : 0, add(d) { if (d != null && d >= W.minOff - W.near && d <= W.maxOff + W.near) ds.push(d); } };
+}
+/* judge one live tap: raw distance to the nearest expected time → pad colour + word */
+function liveJudge(lo, d, w) {
+  const r = d == null ? null : d - lo.get(); lo.add(d);
+  if (r == null || Math.abs(r) > w.near) return { cls: "off", r };
+  if (Math.abs(r) <= w.win) return { cls: "ok", r, word: Math.abs(r) < .04 ? "genau" : "gut" };
+  return { cls: "near", r, word: r < 0 ? "etwas früh" : "etwas spät" };
+}
+function offsetNote(off, what) {
+  if (Math.abs(off) < .04) return "";
+  return `Deine ${what || "Schläge"} lagen gleichmässig etwa ${ms(Math.abs(off) * 1000)} ${off > 0 ? "hinter" : "vor"} der Musik. Das liegt oft am Gerät (Bildschirm, Kopfhörer) – ich habe es herausgerechnet.${off >= .15 ? " Mit Bluetooth-Kopfhörern kannst du unter Einstellungen › Timing noch genauer einstellen." : ""}`;
+}
+
 /* ================= generators ================= */
 const PROGS = {
   open: [["I", "vi", "IV", "V"], ["I", "IV", "V", "I"], ["I", "V", "vi", "IV"], ["I", "IV", "I", "V"], ["vi", "IV", "I", "V"], ["I", "ii", "V", "I"], ["IV", "I", "V", "vi"]],
@@ -1950,7 +1998,7 @@ function genRhythm(lv, meter, bars) {
     }
     if (!ok) continue;
     const r = { meter, notes };
-    if (rhythmOnsets(r).length < 4) continue;
+    if (rhythmOnsets(r).length < Math.max(2, 2 * bars)) continue;   // at least ~2 notes per bar
     if (notes[0].rest && Math.random() < .5) continue;
     return r;
   }
@@ -2023,27 +2071,24 @@ EX.puls = {
     L.main(`<div class="card play"><p class="lead">${k === 0 ? "Bereit? Nach dem Start einen Takt zuhören, dann mittippen." : "Nächstes Stück – andere Tonart, " + (lv.mixed ? "anderer Groove." : "anderes Tempo.")}</p>${tapPad()}</div>`);
     await L.ask([{ v: "go", label: "▶ Start" }]); if (!L.alive()) return;
     L.foot(`<div class="btns"><button class="btn ghost" data-act="back">Abbrechen</button></div>`);
-    const hits = [], beat = 60 / bpm;
+    const hits = [], beat = 60 / bpm, W = pulseWin(beat), lo = liveOffset(W);
     const off = Input.listen(t => {
-      hits.push(t); const q = T.qAt(t), b = Math.round(q / mi.beatQ), dt = t - T.timeOf(b * mi.beatQ);
-      flashPad(Math.abs(dt) < .06 ? "ok" : Math.abs(dt) < .12 ? "near" : "off", q < mi.barQ - mi.beatQ / 2 ? "erst ab Takt 2" : timingWord(dt));
+      hits.push(t); const q = T.qAt(t), b = Math.round(q / mi.beatQ), j = liveJudge(lo, t - T.timeOf(b * mi.beatQ), W);
+      flashPad(j.cls, q < mi.barQ - mi.beatQ / 2 ? "erst ab Takt 2" : j.word || "daneben");
     });
     L.cleanup.push(off);
     L.say(`${STYLES[style].name} · ${mi.label} · ${bpm} Schläge pro Minute`);
     await playChart(g.chart, { bpm, style, drums, bass: true, guitar: true });
     off(); if (!L.alive()) return;
     const exp = []; for (let q = mi.barQ; q < g.chart.total - 1e-6; q += mi.beatQ) exp.push({ t: T.timeOf(q) });
-    const win = clamp(.12 * beat, .05, .09);
-    const m = matchHits(exp, hits.filter(h => h > exp[0].t - beat / 2), win * 2);
-    const good = m.res.filter(d => d != null && Math.abs(d) <= win), near = m.res.filter(d => d != null && Math.abs(d) > win);
-    const score = (good.length + .5 * near.length - .25 * m.extra) / exp.length;
-    const dts = m.res.filter(d => d != null), avg = mean(dts) * 1000, spread = sd(dts) * 1000;
-    const tend = Math.abs(avg) < 20 ? "genau auf dem Schlag" : avg < 0 ? `im Schnitt ${ms(-avg)} zu früh` : `im Schnitt ${ms(avg)} zu spät`;
-    if (avg < -35) L.notes.push("Du tippst eher zu früh. Lass den Schlag kommen – hör auf den Bass."); else if (avg > 35) L.notes.push("Du tippst eher zu spät. Sei mit dem Schlag zusammen, nicht hinterher.");
-    if (spread > 45) L.notes.push("Deine Schläge schwanken noch. Wippe mit dem Fuss mit, das macht den Puls ruhiger.");
-    L.main(`<div class="card"><h3>${good.length} von ${exp.length} Schlägen getroffen</h3>
-      <p>${dts.length ? `Du warst ${tend}${spread ? ` · Streuung ${ms(spread)}` : ""}.` : "Ich habe keine Schläge gehört."}${m.extra > 2 ? ` ${m.extra} Mal zusätzlich getippt.` : ""}</p>
-      ${pulseBar(m.res, win)}</div>`);
+    const J = judgeHits(exp, hits.filter(h => h > exp[0].t - beat / 2), W);
+    const score = clamp((J.good + .75 * J.near - .25 * J.extra) / exp.length, 0, 1);
+    const dts = J.res.filter(d => d != null), spread = J.spread * 1000;
+    const on = offsetNote(J.off); if (on) L.notes.push(on);
+    if (spread > 50) L.notes.push("Deine Schläge schwanken noch. Wippe mit dem Fuss mit, das macht den Puls ruhiger.");
+    L.main(`<div class="card"><h3>${J.good + J.near} von ${exp.length} Schlägen getroffen</h3>
+      <p>${dts.length ? `${J.good} davon genau${J.near ? `, ${J.near} knapp daneben` : ""}${dts.length >= 4 ? ` · Streuung ${ms(spread)}` : ""}.` : "Ich habe keine Schläge gehört."}${J.extra > 2 ? ` ${J.extra} Mal zusätzlich getippt.` : ""}</p>
+      ${pulseBar(J.res, W.win)}</div>`);
     await L.ask([{ v: "n", label: "Weiter" }]);
     return score;
   }
@@ -2075,22 +2120,22 @@ EX.eins = {
     L.main(`<div class="card play"><p class="lead">Tippe nur auf die Eins – ab dem zweiten Takt.</p>${tapPad("Eins!")}</div>`);
     await L.ask([{ v: "go", label: "▶ Start" }]); if (!L.alive()) return;
     L.foot(`<div class="btns"><button class="btn ghost" data-act="back">Abbrechen</button></div>`);
-    const hits = [];
+    const hits = [], beat = 60 / bpm, W = einsWin(beat), lo = liveOffset(W);
     const off = Input.listen(t => {
       hits.push(t); const q = T.qAt(t), bar = Math.round(q / mi.barQ), dtBar = t - T.timeOf(bar * mi.barQ);
-      const b = Math.round(q / mi.beatQ), dtBeat = t - T.timeOf(b * mi.beatQ);
-      if (Math.abs(dtBar) < .1) flashPad("ok", timingWord(dtBar)); else if (Math.abs(dtBeat) < .1) flashPad("off", "nicht die Eins"); else flashPad("off", "daneben");
+      const j = liveJudge(lo, Math.abs(dtBar) <= W.near + W.maxOff ? dtBar : null, W);
+      if (j.cls !== "off") flashPad(j.cls, j.word); else flashPad("off", Math.abs(t - T.timeOf(Math.round(q / mi.beatQ) * mi.beatQ)) < .15 ? "nicht die Eins" : "daneben");
     });
     L.cleanup.push(off);
     L.say(`${mi.label} · ${bpm} Schläge pro Minute`);
     await playChart(g.chart, { bpm, style, drums, bass: true, guitar: true });
     off(); if (!L.alive()) return;
     const exp = []; for (let q = mi.barQ; q < g.chart.total - 1e-6; q += mi.barQ) exp.push({ t: T.timeOf(q) });
-    const win = .1, m = matchHits(exp, hits.filter(h => h > exp[0].t - .3), win * 1.6);
-    const good = m.res.filter(d => d != null && Math.abs(d) <= win).length, near = m.res.filter(d => d != null && Math.abs(d) > win).length;
-    const score = (good + .5 * near - .4 * m.extra) / exp.length;
+    const J = judgeHits(exp, hits.filter(h => h > exp[0].t - .3), W), m = J, good = J.good, win = W.win;
+    const score = clamp((J.good + .75 * J.near - .4 * J.extra) / exp.length, 0, 1);
+    const on = offsetNote(J.off); if (on) L.notes.push(on);
     if (m.extra > 2) L.notes.push("Ein paar Mal hast du auf einen anderen Schlag getippt. Zähle mit und warte auf die «1».");
-    L.main(`<div class="card"><h3>${good} von ${exp.length} Einsen getroffen</h3><p>${m.extra ? `${m.extra} Mal auf einen anderen Schlag getippt.` : "Keine falschen Schläge – sehr gut."}</p>${pulseBar(m.res, win)}</div>`);
+    L.main(`<div class="card"><h3>${good + J.near} von ${exp.length} Einsen getroffen</h3><p>${m.extra ? `${m.extra} Mal auf einen anderen Schlag getippt.` : "Keine falschen Schläge – sehr gut."}</p>${pulseBar(m.res, win)}</div>`);
     await L.ask([{ v: "n", label: "Weiter" }]);
     return score;
   }
@@ -2204,13 +2249,12 @@ EX.mittippen = {
     await playChart(g.chart, { bpm, style: defaultStyle(lv.meter), drums: false, bass: true, guitar: true, click: false, countIn: 1, onFrame: q => chartCursor($("#grid .chart"), q) });
     off(); if (!L.alive()) return;
     const ch = g.chart.changes.filter(c => c.t > 0), exp = ch.map(c => ({ t: T.timeOf(c.t) }));
-    const m = matchHits(exp, hits, .22), good = m.res.filter(d => d != null && Math.abs(d) <= .15).length, late = m.res.filter(d => d != null && Math.abs(d) > .15).length;
+    const beatS = 60 / bpm, m = judgeHits(exp, hits, tapWin(beatS, .13, .22)), good = m.good, late = m.near;
     const marks = {}; ch.forEach((c, i) => marks[c.t] = m.res[i] == null ? "miss" : Math.abs(m.res[i]) <= .15 ? "ok" : "late");
     $("#grid").innerHTML = chartGrid(g.chart, { sub, marks, flats: g.flats, cols: 4 });
     const score = (good + .5 * late - .3 * m.extra) / ch.length;
     if (m.extra > 1) L.notes.push("Tippe nur bei einem neuen Akkord – nicht bei jedem Schlag.");
-    const dts = m.res.filter(d => d != null), avg = mean(dts) * 1000;
-    if (avg > 60) L.notes.push("Deine Wechsel kommen eher spät. Denk den neuen Akkord schon einen Schlag vorher.");
+    const on = offsetNote(m.off, "Tipper"); if (on) L.notes.push(on);
     L.say(`${good} von ${ch.length} Wechseln rechtzeitig${late ? `, ${late} knapp daneben` : ""}${m.extra ? ` · ${m.extra} Mal ohne Wechsel getippt` : ""}.`);
     await L.ask([{ v: "n", label: "Weiter" }]);
     return score;
@@ -2352,8 +2396,8 @@ EX.blatt = {
       if (missN === results.length) L.notes.push("Das Mikrofon hat kaum etwas gehört. Spiel näher am Gerät oder lauter.");
       L.say(`${ok} von ${results.length} Wechseln pünktlich${lateN ? ` · ${lateN} zu spät` : ""}${earlyN ? ` · ${earlyN} zu früh` : ""}${wrongN ? ` · ${wrongN} anderer Akkord` : ""}${missN ? ` · ${missN} nicht gehört` : ""}. (Die App hört Akkorde nicht perfekt – vertrau auch deinem Ohr.)`);
     } else {
-      const ch = g.chart.changes.filter(c => c.t > 0), m = matchHits(ch.map(c => ({ t: T.timeOf(c.t) })), hits, .25);
-      score = m.res.filter(d => d != null && Math.abs(d) < .12).length / ch.length;
+      const ch = g.chart.changes.filter(c => c.t > 0), bS = 60 / opts.bpm, m = judgeHits(ch.map(c => ({ t: T.timeOf(c.t) })), hits, tapWin(bS, .13, .22));
+      score = (m.good + .75 * m.near) / ch.length;
       L.say("Ohne Mikrofon: Ich habe nur geprüft, ob du bei den Wechseln getippt hast.");
     }
     for (;;) {
@@ -2381,12 +2425,13 @@ async function clapRun(L, r, o) {
   off();
   const minIOI = Math.min(...onsets.map((t, i) => i ? t - onsets[i - 1] : 9), total - onsets[onsets.length - 1]) * 60 / (bpm * mi.beatQ) * mi.beatQ;
   const win = clamp(.42 * minIOI, .06, .12);
-  const m = matchHits(onsets.map(t => ({ t: T.timeOf(t) })), hits.filter(h => h > T.timeOf(0) - win * 1.5), win * 1.5);
+  const m = judgeHits(onsets.map(t => ({ t: T.timeOf(t) })), hits.filter(h => h > T.timeOf(0) - win * 1.5 - .25), { win: win * .7, near: win * 1.5, maxOff: clamp(.3 * minIOI, .04, .15), minOff: -Math.min(.05, .3 * minIOI) });
   const st = m.res.map(d => d == null ? "miss" : Math.abs(d) <= win * .7 ? "ok" : d < 0 ? "early" : "late");
-  return { st, extra: m.extra, res: m.res, n: onsets.length };
+  return { st, extra: m.extra, res: m.res, n: onsets.length, off: m.off };
 }
 function clapScore(c) { const ok = c.st.filter(s => s === "ok").length, near = c.st.filter(s => s === "early" || s === "late").length; return (ok + .6 * near - .3 * c.extra) / c.n; }
 function clapNotes(L, c) {
+  const on = offsetNote(c.off || 0, "Klatscher"); if (on) L.notes.push(on);
   const e = c.st.filter(s => s === "early").length, l = c.st.filter(s => s === "late").length, mi = c.st.filter(s => s === "miss").length;
   if (e > l + 1) L.notes.push("Du klatschst oft zu früh – besonders bei langen Noten. Zähle die Pausen und langen Töne ganz aus.");
   if (l > e + 1) L.notes.push("Du klatschst oft zu spät. Lies einen Schlag voraus.");
@@ -2428,16 +2473,17 @@ EX.klatschen = {
 
 EX.rhoeren = {
   id: "rhoeren", mod: "rhythmus", title: "Rhythmus hören", icon: ICON.rhythmus, needs: null,
-  intro: "Du hörst einen Takt geklatscht. Welcher Rhythmus war es? So verbindest du Klang und Notenbild in beide Richtungen.",
+  intro: "Du hörst einen Takt geklatscht. Welcher der vier (später fünf) Rhythmen war es? Die Möglichkeiten unterscheiden sich oft nur in einem Detail – genau hinhören. So verbindest du Klang und Notenbild in beide Richtungen.",
   levels: RLEVELS,
   items: () => 6,
   async item(L, k) {
     const lv = L.lv, r = genRhythm(lv, null, 1), mi = M.meterInfo(r.meter), bpm = rhythmTempo(lv, r.meter);
     const sig = x => x.notes.map(q => q.d + (q.rest ? "r" : "") + (q.tie ? "t" : "")).join(",");
-    const opts = [r]; for (let a = 0; opts.length < 3 && a < 40; a++) { const m = mutateRhythm(r, lv); if (!opts.some(o => sig(o) === sig(m))) opts.push(m); }
+    const nOpt = RLEVELS.indexOf(lv) >= 3 ? 5 : 4;
+    const opts = [r]; for (let a = 0; opts.length < nOpt && a < 80; a++) { const m = mutateRhythm(a < 40 ? r : pickOne(opts), lv); if (!opts.some(o => sig(o) === sig(m))) opts.push(m); }
     const order = shuffle(opts.map((o, i) => i));
     const play = () => new Promise(res => { const ev = clickEvents(-mi.barQ, mi.barQ, r.meter, .7).concat(rhythmEvents(r, 0, "clap", .7)); T.start({ events: ev, bpmQ: bpm * mi.beatQ, fromQ: -mi.barQ, endQ: mi.barQ + .3, onEnd: res }); });
-    L.main(`<div class="card"><p class="lead">Welcher Rhythmus?</p><div class="opts">${order.map((i, j) => `<button class="opt" data-act="L" data-v="${i}"><b>${"ABC"[j]}</b>${rhythmSvg(opts[i], { w: 420 })}</button>`).join("")}</div></div>`);
+    L.main(`<div class="card"><p class="lead">Welcher Rhythmus?</p><div class="opts">${order.map((i, j) => `<button class="opt" data-act="L" data-v="${i}"><b>${"ABCDE"[j]}</b>${rhythmSvg(opts[i], { w: 420 })}</button>`).join("")}</div></div>`);
     L.foot(`<div class="btns"><button class="btn ghost" data-act="L" data-v="again">↻ Nochmal hören</button></div>`);
     await play(); if (!L.alive()) return;
     let v; for (;;) { v = await L.wait(); if (!L.alive()) return; if (v === "again") { await play(); continue; } break; }
@@ -2502,8 +2548,9 @@ async function clapRunTwo(L, you, app, appEv, bpm, onQ) {
   const ev = clickEvents(-mi.barQ, 0, you.meter, .9).concat(app ? rhythmEvents(app, 0, "wood", .55) : appEv);
   await new Promise(res => { T.start({ events: ev, bpmQ: bpm * mi.beatQ, fromQ: -mi.barQ, endQ: total + .3, onEnd: res }); loop(() => { if (!T.playing) return false; const q = T.qNow(), c = $("#count"); if (c) c.textContent = q < 0 ? Math.floor((q + mi.barQ) / mi.beatQ + 1e-6) + 1 : ""; if (onQ) onQ(q); }); });
   off();
-  const win = .09, m = matchHits(onsets.map(t => ({ t: T.timeOf(t) })), hits.filter(h => h > T.timeOf(0) - .15), win * 1.5);
-  return { st: m.res.map(d => d == null ? "miss" : Math.abs(d) <= win * .7 ? "ok" : d < 0 ? "early" : "late"), res: m.res, extra: m.extra, n: onsets.length };
+  const minIOI = Math.min(...onsets.map((t, i) => i ? t - onsets[i - 1] : 9)) * 60 / (bpm * mi.beatQ) * mi.beatQ;
+  const win = .09, m = judgeHits(onsets.map(t => ({ t: T.timeOf(t) })), hits.filter(h => h > T.timeOf(0) - .4), { win: win * .7, near: win * 1.5, maxOff: clamp(.3 * minIOI, .04, .15), minOff: -Math.min(.05, .3 * minIOI) });
+  return { st: m.res.map(d => d == null ? "miss" : Math.abs(d) <= win * .7 ? "ok" : d < 0 ? "early" : "late"), res: m.res, extra: m.extra, n: onsets.length, off: m.off };
 }
 
 /* ================= Singen ================= */
@@ -3150,24 +3197,25 @@ async function svPlay() {
     let exp, n = 0, good = 0;
     const step = SV.sub === "eins" ? mi.barQ : mi.beatQ;
     const expQ = SV.sub === "wechsel" ? chart.changes.filter(c => c.t > 0).map(c => c.t) : Array.from({ length: Math.round(chart.total / step) }, (_, i) => i * step);
+    const beatS = 60 / SV.bpm, W = SV.sub === "wechsel" ? tapWin(beatS, .13, .22) : SV.sub === "eins" ? einsWin(beatS) : pulseWin(beatS), lo = liveOffset(W);
     const hits = [], off = Input.listen(t => {
       hits.push(t); n++;
-      const near = expQ.map(q => t - T.timeOf(q)).sort((a, b) => Math.abs(a) - Math.abs(b))[0], win = SV.sub === "wechsel" ? .15 : .08;
-      if (near != null && Math.abs(near) <= win) { good++; flashPad("ok", timingWord(near)); live(`✓ ${timingWord(near)} <small>${good} genau</small>`, "good"); }
-      else if (near != null && Math.abs(near) <= win * 2.2) { flashPad("near", near < 0 ? "etwas früh" : "etwas spät"); live(near < 0 ? "etwas zu früh" : "etwas zu spät", "near"); }
+      const near = expQ.map(q => t - T.timeOf(q)).sort((a, b) => Math.abs(a) - Math.abs(b))[0], j = liveJudge(lo, near != null && Math.abs(near) <= W.near + W.maxOff ? near : null, W);
+      if (j.cls === "ok") { good++; flashPad("ok", j.word); live(`✓ ${j.word} <small>${good} genau</small>`, "good"); }
+      else if (j.cls === "near") { flashPad("near", j.word); live(j.r < 0 ? "etwas zu früh" : "etwas zu spät", "near"); }
       else { flashPad("off", SV.sub === "wechsel" ? "kein Wechsel" : SV.sub === "eins" ? "nicht die Eins" : "daneben"); live(SV.sub === "wechsel" ? "✕ Da wechselt nichts" : SV.sub === "eins" ? "✕ Das war nicht die Eins" : "✕ daneben", "bad"); }
     });
     SV.cleanup.push(off, () => Input.useMic(false));
     await playChart(chart, Object.assign(base, { drums: SV.sub !== "wechsel", bass: true, guitar: true, melody: SV.notes, click: false }));
     off(); if (!sv.alive() || !SV.playing) return;
     exp = expQ.map(q => ({ t: T.timeOf(q) }));
-    const win = SV.sub === "wechsel" ? .15 : .08, m = matchHits(exp, hits, win * 2), g2 = m.res.filter(d => d != null && Math.abs(d) <= win).length;
-    const sc = clamp((g2 + .5 * m.res.filter(d => d != null && Math.abs(d) > win).length - .3 * m.extra) / exp.length, 0, 1);
+    const win = W.win, m = judgeHits(exp, hits, W), g2 = m.good;
+    const sc = clamp((g2 + .75 * m.near - .3 * m.extra) / exp.length, 0, 1);
     record("song:" + s.id + ":" + SV.sub, sc);
     live(sc >= .9 ? "Sehr sicher!" : sc >= .7 ? "Gut!" : "Nochmal – es wird.", sc >= .9 ? "good" : sc >= .7 ? "near" : "bad");
     if (SV.blind) { SV.blind = false; const ob = $("#optBlind"); if (ob) ob.checked = false; }
     if (SV.sub === "wechsel") { const marks = {}; expQ.forEach((q, i) => marks[q] = m.res[i] == null ? "miss" : Math.abs(m.res[i]) <= win ? "ok" : "late"); SV.view === "grid" ? redrawSheet({ marks }) : redrawSheet(); } else redrawSheet();
-    $("#sres").innerHTML = `<div class="card"><h3>${g2} von ${exp.length} ${SV.sub === "wechsel" ? "Wechseln" : SV.sub === "eins" ? "Einsen" : "Schlägen"} genau</h3>${pulseBar(m.res, win, SV.sub === "wechsel" ? "ein Akkordwechsel" : SV.sub === "eins" ? "eine Eins" : "ein Schlag")}${m.extra ? `<p class="small">${m.extra} Mal zusätzlich getippt.</p>` : ""}<p class="small">Jetzt siehst du die Noten. Hör nochmal mit und vergleiche.</p></div>`;
+    $("#sres").innerHTML = `<div class="card"><h3>${g2 + m.near} von ${exp.length} ${SV.sub === "wechsel" ? "Wechseln" : SV.sub === "eins" ? "Einsen" : "Schlägen"} getroffen</h3><p class="small">${g2} davon genau${m.near ? `, ${m.near} knapp daneben` : ""}.${offsetNote(m.off) ? " " + offsetNote(m.off) : ""}</p>${pulseBar(m.res, win, SV.sub === "wechsel" ? "ein Akkordwechsel" : SV.sub === "eins" ? "eine Eins" : "ein Schlag")}${m.extra ? `<p class="small">${m.extra} Mal zusätzlich getippt.</p>` : ""}<p class="small">Jetzt siehst du die Noten. Hör nochmal mit und vergleiche.</p></div>`;
     void n;
   } else if (SV.mode === "begleiten") {
     const ok = await Mic.start(); if (!sv.alive()) return;
@@ -3394,7 +3442,6 @@ function renderHome() {
       <p class="lead">Kurze Übungen für zu Hause: den Puls spüren, Akkordwechsel hören und pünktlich greifen, Rhythmen lesen, sauber singen – und alles zusammen in deinen Songs.</p>
       <div class="chips"><span class="chip stat">${w.m} Min. diese Woche</span><span class="chip stat">${st ? `${st} ${st === 1 ? "Tag" : "Tage"} in Folge` : "Heute ist ein guter Tag"}</span>${P.range ? `<span class="chip stat">Stimme: ${M.noteName(P.range.lo)}–${M.noteName(P.range.hi)}</span>` : ""}</div>
       <div class="btns left">${last ? `<button class="btn" ${last.act}>Weiter: ${esc(last.label)}</button>` : `<button class="btn" data-act="lesson" data-ex="puls" data-lv="0">Erste Übung starten</button>`}<button class="btn ghost" data-act="songs">Songs</button><button class="btn ghost" data-act="chords">Akkord-Lexikon</button></div>
-      ${!P.range || P.settings.latTap == null ? `<div class="setup">${!P.range ? `<button class="chip" data-act="range">🎤 Stimmumfang messen</button>` : ""}${P.settings.latTap == null ? `<button class="chip" data-act="cal" data-v="tap">⏱ Timing einstellen</button>` : ""}<span class="small">einmalig, je 1 Minute</span></div>` : ""}
     </div><div class="hero-art" aria-hidden="true">${heroArt()}</div></section>
     <section><div class="sh-row"><h2 class="sh">Songs</h2><button class="link" data-act="songs">Alle Songs →</button></div>
       <div class="songlist">${songs.map(songCard).join("")}</div></section>
@@ -3432,14 +3479,16 @@ function renderSettings() {
   const s = P.settings, R = P.range;
   const seg = (key, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${String(s[key]) === String(v) ? "on" : ""}" data-act="set" data-k="${key}" data-v="${v}">${l}</button>`).join("")}</div>`;
   appEl().innerHTML = `${topbar()}<main class="page">${pageNav("home")}<h1 class="ph">Einstellungen</h1>
-    <section class="card set"><h2>Kopfhörer</h2><p class="small">Mit Kopfhörern hört das Mikrofon nur dich – nicht die App. Kabel-Kopfhörer sind am genausten; bei Bluetooth unbedingt das Timing einstellen.</p>${seg("phones", [["true", "Ja"], ["false", "Nein"]])}</section>
-    <section class="card set"><h2>Timing</h2><p class="small">Jedes Gerät braucht ein paar Millisekunden, bis der Ton aus dem Lautsprecher kommt. Einmal einstellen, dann stimmen die Bewertungen.</p>
+    <section class="card set"><h2>Kopfhörer</h2><p class="small">Mit Kopfhörern hört das Mikrofon nur dich – nicht die App. Bluetooth-Kopfhörer verzögern den Ton etwas – die App gleicht das automatisch aus.</p>${seg("phones", [["true", "Ja"], ["false", "Nein"]])}</section>
+    <section class="card set"><h2>Timing</h2><p class="small">Die Verzögerung deines Geräts (Bildschirm, Lautsprecher, Kopfhörer) wird bei jeder Übung automatisch herausgerechnet.</p>
+      <details class="fine"><summary>Feineinstellung – nur nötig bei Bluetooth-Kopfhörern</summary>
       <div class="row"><button class="btn small" data-act="cal" data-v="tap">Tippen einstellen</button><span class="small">${s.latTap != null ? `aktuell ${Math.round(s.latTap)} ms` : "noch nicht eingestellt"}</span></div>
       <div class="row"><button class="btn small" data-act="cal" data-v="loop">Mikrofon automatisch</button><button class="btn small ghost" data-act="cal" data-v="clap">Mikrofon mit Klatschen</button><span class="small">${s.latMic != null ? `aktuell ${Math.round(s.latMic)} ms` : "noch nicht eingestellt"}</span></div>
       <p class="small">Automatisch: ohne Kopfhörer, still sein – die App misst ihre eigenen Klicks. Mit Klatschen: mit Kopfhörern zum Klick klatschen.</p>
+      </details>
       <label class="rng">Mikrofon-Empfindlichkeit <input type="range" min=".5" max="2" step=".1" value="${s.sens}" data-set="sens"></label></section>
-    <section class="card set"><h2>Stimme</h2><p class="small">${R ? `Dein bequemer Umfang: <b>${M.noteName(R.lo)} – ${M.noteName(R.hi)}</b>. Die Songs werden passend transponiert.` : "Noch nicht gemessen. Bis dahin nimmt die App eine mittlere Männerstimme an."}</p>
-      <div class="row"><button class="btn small" data-act="range">Stimmumfang messen</button><select id="vtype"><option value="">… oder Stimmlage wählen</option><option value="40,60">Bass</option><option value="43,64">Bariton</option><option value="48,69">Tenor</option><option value="53,74">Alt</option><option value="60,81">Sopran</option></select></div></section>
+    <section class="card set"><h2>Stimme</h2><p class="small">${R ? `Dein Umfang: <b>${M.noteName(R.lo)} – ${M.noteName(R.hi)}</b>. Die Songs werden passend transponiert.` : "Die App nimmt eine mittlere Männerstimme an und transponiert die Songs passend. Wähle hier deine Stimmlage, falls sie anders ist."}</p>
+      <div class="row"><select id="vtype"><option value="">Stimmlage wählen …</option><option value="40,60">Bass</option><option value="43,64">Bariton</option><option value="48,69">Tenor</option><option value="53,74">Alt</option><option value="60,81">Sopran</option></select></div></section>
     <section class="card set"><h2>Klang & Anzeige</h2>
       <p class="lbl">Gitarre</p>${seg("sound", [["steel", "Stahlsaiten"], ["nylon", "Nylon"]])}
       <p class="lbl">Notennamen</p>${seg("bName", [["B", "international (B, Bb)"], ["H", "deutsch (H, B)"]])}
@@ -3603,8 +3652,7 @@ function renderIntro(step) {
       <li><b>Navigation.</b> <span class="kbd">← Zurück</span> bringt dich eine Ebene zurück, <span class="kbd">ⓘ Anleitung</span> erklärt die Übung nochmal, <span class="kbd">⌂</span> oder das Logo führt zur Übersicht. Oben rechts: Tag/Nacht, diese Einführung, Fortschritt, Einstellungen.</li>
       <li><b>Fortschritt teilen.</b> Unter «Fortschritt» kannst du deiner Lehrperson einen Bericht schicken: was du wann geübt hast. Ihre E-Mail-Adresse trägst du einmal selbst ein.</li></ul></div>`,
     `<h2>Übst du mit Kopfhörern?</h2><div class="card"><p>Kopfhörer sind ideal: Dann hört das Mikrofon nur dich. Ohne geht es auch – dann tippst du öfter, statt zu klatschen.</p>
-      <div class="btns left"><button class="btn ${P.settings.phones === true ? "" : "ghost"}" data-act="welcome" data-v="true">Ja, mit Kopfhörern</button><button class="btn ${P.settings.phones === false ? "" : "ghost"}" data-act="welcome" data-v="false">Nein</button></div>
-      <p class="small">Danach empfehle ich zwei kurze Einstellungen (je eine Minute): <b>Timing</b> und <b>Stimmumfang</b>. Du findest sie auch später in den Einstellungen.</p></div>`
+      <div class="btns left"><button class="btn ${P.settings.phones === true ? "" : "ghost"}" data-act="welcome" data-v="true">Ja, mit Kopfhörern</button><button class="btn ${P.settings.phones === false ? "" : "ghost"}" data-act="welcome" data-v="false">Nein</button></div></div>`
   ];
   appEl().innerHTML = `${P.welcomed ? topbar() : ""}<main class="page welcome">${dots}${pages[step]}${nav}</main>`;
 }
@@ -3666,7 +3714,7 @@ Object.assign(ACT, {
   rastercheck: () => rasterCheck(),
   rasteragain: () => { if (!SV) return; renderMode(); },
   reset: () => { if (!confirm("Wirklich den ganzen Fortschritt löschen? Eigene Songs bleiben.")) return; P.prog = {}; P.days = {}; P.last = null; save(); renderSettings(); },
-  welcome: b => { const first = !P.welcomed; P.settings.phones = b.dataset.v === "true"; P.settings.input = P.settings.phones ? "mic" : "tap"; P.welcomed = true; save(); renderHome(); if (first) alertBox("Tipp: Stell zuerst kurz «Timing» und «Stimmumfang» ein."); }
+  welcome: b => { const first = !P.welcomed; P.settings.phones = b.dataset.v === "true"; P.settings.input = P.settings.phones ? "mic" : "tap"; P.welcomed = true; save(); renderHome(); }
 });
 function alertBox(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3200); }
 document.addEventListener("click", e => {
