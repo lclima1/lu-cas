@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonograma · Lucas Correia Lima</title>
+  <meta name="description" content="Sonograma: an electroacoustic live coding instrument for macOS and SuperCollider." />
+  <style>
+    :root {
+      --bg: #000000;
+      --text: #f5f5f5;
+      --muted: #9d9d9d;
+      --line: #232323;
+      --soft: #0d0d0d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Courier New", Courier, monospace;
+      line-height: 1.6;
+      letter-spacing: -0.02em;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 56px 24px 90px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 34px;
+      margin-bottom: 52px;
+    }
+
+    .topline {
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 24px;
+    }
+
+h1 {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  font-weight: 400;
+  margin: 0 0 18px;
+  max-width: 900px;
+}
+    .subtitle {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    nav {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.95rem;
+    }
+
+    nav a,
+    a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--text);
+    }
+
+    nav a:hover,
+    a:hover {
+      color: var(--muted);
+      border-bottom-color: var(--muted);
+    }
+
+    section {
+      border-bottom: 1px solid var(--line);
+      padding: 42px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr;
+      gap: 34px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .content p:first-child {
+      margin-top: 0;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 1rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      font-weight: 400;
+      font-size: 1.05rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      padding: 22px;
+      min-height: 190px;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    ul {
+      margin-top: 0;
+      padding-left: 1.2rem;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .download-list li {
+      margin-bottom: 22px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .video {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      padding: 14px;
+    }
+
+    .video iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    .video p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 12px 0 0;
+    }
+
+    footer {
+      padding-top: 34px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .typebar::after {
+      content: "_";
+      animation: blink 1s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      0%, 45% { opacity: 1; }
+      46%, 100% { opacity: 0; }
+    }
+
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      section {
+        padding: 32px 0;
+      }
+
+      .page {
+        padding-top: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="topline"><a href="/">Lucas Correia Lima</a> / app</div>
+      <h1 class="typebar">Sonograma</h1>
+      <p class="subtitle">An electroacoustic live coding instrument. Your choices are written as real SuperCollider code, projected on screen and then played.</p>
+    </header>
+
+    <section class="grid">
+      <div class="label">01 / requirements</div>
+      <div class="content">
+        <h2>What you need installed</h2>
+        <ul>
+          <li><strong>A Mac.</strong> It does not run on Windows, Linux, phones or tablets.</li>
+          <li><a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> 3.10 or later (free).</li>
+          <li><a href="https://supercollider.github.io/downloads" target="_blank" rel="noopener">SuperCollider</a> (free), installed in the Applications folder. Developed with version 3.14.1.</li>
+          <li>A current web browser.</li>
+        </ul>
+        <h3>Optional</h3>
+        <ul>
+          <li>4, 8 or 10 channels: an audio interface with that many outputs, selected as the Mac output.</li>
+          <li>Live audio from other apps: a Mac with Apple Silicon, macOS 14.4 or later, and permission for system audio recording.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="label">02 / download</div>
+      <div class="content">
+        <h2>Beta version</h2>
+        <p><a href="Sonograma.zip" download>Download Sonograma (.zip, 1.8 MB)</a></p>
+        <p class="muted">Multichannel output, track volume and distortion are new and have not yet been verified on a real audio engine. Start with low volume.</p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="label">03 / start</div>
+      <div class="content">
+        <h2>First launch</h2>
+        <ol>
+          <li>Install Python and SuperCollider.</li>
+          <li>Unzip the download and double-click <strong>Start.command</strong>.</li>
+          <li>If macOS blocks it, open System Settings &gt; Privacy &amp; Security and choose Open Anyway. Only do this for the copy downloaded from this page.</li>
+          <li>In the browser window: Connect engine, Prepare code, Play this code.</li>
+          <li>Keep Terminal open while playing. Esc stops all sound.</li>
+        </ol>
+        <p class="muted">The instrument runs entirely on your computer.</p>
+      </div>
+    </section>
+
+    <footer><a href="/#app">Back to lu-cas.org</a></footer>
+  </main>
+</body>
+</html>
