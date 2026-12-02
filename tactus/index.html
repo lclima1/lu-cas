@@ -447,6 +447,11 @@ input[type=range]{accent-color:var(--accent);vertical-align:middle}
 .stats span{display:inline-flex;align-items:center;gap:7px}
 .stats svg{width:17px;height:17px;fill:none;stroke:var(--accent);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .stats b{color:var(--ink);font-family:var(--mono);font-weight:600}
+.scale .zone{position:absolute;top:3px;bottom:3px;border-radius:6px;background:color-mix(in srgb,var(--ok) 22%,transparent)}
+.selrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;font-size:14px;margin-top:14px;flex-wrap:wrap}
+.fromlbl{font:600 13px var(--mono);color:var(--accent)}
+#sheet .sn,#sheet .sy,#sheet .cell{cursor:pointer}
+.score.compact .ly{font-size:17px}.score.compact .chs{font-size:18px}.score.compact .tf{font-size:14px}.score.compact .bn{font-size:12px}
 
 </style>
 </head>
@@ -454,7 +459,7 @@ input[type=range]{accent-color:var(--accent);vertical-align:middle}
 <div id="app"></div>
 <script>window.TG_IMG = "data:image/webp;base64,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";</script>
 <script>
-window.TACTUS_BUILD = '02.12.2026 15:42';
+window.TACTUS_BUILD = '02.12.2026 17:30';
 "use strict";
 /* ================= helpers ================= */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -964,8 +969,16 @@ function arrange(chart, o) {
     changeTs.forEach(t => { if (!bassT.has(r3(t))) bassN(t, 0, Math.min(1, t0 + L - t)); });
     if (o.click) for (let x = 0; x < L - 1e-6; x += bq) { const acc = x === 0; add(t0 + x, at => A.click(at, acc, 1, bus("busClick"))); }
   });
-  if (o.melody) o.melody.forEach(n => { if (n.m != null && !n.cont) { const len = n.d; add(n.t, at => A.voice(n.m, at, len * T.spq, .3, bus("busMel"))); } });
-  if (o.countIn) { const k = o.countIn, bq = mi.beatQ, start = o.countFrom != null ? o.countFrom : 0; for (let i = 0; i < k; i++) { const t = start - (k - i) * bq; add(t, at => A.click(at, i === 0 || (i % mi.beats === 0), 1.2, bus("busClick"))); } }
+  if (o.melody) {
+    // every note sounds, also inside a melisma ("_"); only a repeat of the same pitch on "_" is a tie and is held, not re-sung
+    const ms = o.melody.filter(n => n.m != null), joined = (a, b) => b.cont && a.m === b.m && Math.abs(a.t + a.d - b.t) < 1e-6;
+    ms.forEach((n, i) => {
+      if (i && joined(ms[i - 1], n)) return;
+      let len = n.d; for (let k = i + 1; k < ms.length && joined(ms[k - 1], ms[k]); k++) len += ms[k].d;
+      add(n.t, at => A.voice(n.m, at, len * T.spq, .3, bus("busMel")));
+    });
+  }
+  if (o.countIn) { const k = o.countIn, bq = mi.beatQ, start = o.countFrom != null ? o.countFrom : 0; for (let i = 0; i < k; i++) { const t = start - (k - i) * bq; ev.push({ t: r3(t), cnt: true, f: at => A.click(at, i === 0 || (i % mi.beats === 0), 1.2, bus("busClick")) }); } }
   return ev;
 }
 
@@ -1425,12 +1438,13 @@ class Lane {
 
 /* tuner-like meter: how far from the target, in cents */
 function meterHtml() {
-  return `<div class="tuner"><div class="scale"><span class="z"></span><span class="ndl"></span></div><div class="tlab"><span>tiefer</span><b class="tnote">–</b><span>höher</span></div><div class="hold"><i></i></div></div>`;
+  const tl = typeof singTol === "function" ? singTol() : 30;
+  return `<div class="tuner"><div class="scale"><span class="zone" style="left:${50 - tl / 60 * 48}%;width:${tl / 60 * 96}%"></span><span class="z"></span><span class="ndl"></span></div><div class="tlab"><span>tiefer</span><b class="tnote">–</b><span>höher</span></div><div class="hold"><i></i></div></div>`;
 }
 function meterSet(root, cents, holdFrac, txt) {
   const n = $(".ndl", root); if (!n) return;
   if (cents == null) { n.style.opacity = .25; n.style.left = "50%"; }
-  else { const c = clamp(cents, -60, 60); n.style.opacity = 1; n.style.left = (50 + c / 60 * 48) + "%"; n.className = "ndl " + (Math.abs(cents) <= 25 ? "good" : Math.abs(cents) <= 50 ? "near" : "far"); }
+  else { const c = clamp(cents, -60, 60); n.style.opacity = 1; n.style.left = (50 + c / 60 * 48) + "%"; const tl = typeof singTol === "function" ? singTol() : 30; n.className = "ndl " + (Math.abs(cents) <= tl ? "good" : Math.abs(cents) <= tl + 30 ? "near" : "far"); }
   if (txt != null) $(".tnote", root).textContent = txt;
   $(".hold i", root).style.width = Math.round(clamp(holdFrac || 0, 0, 1) * 100) + "%";
 }
@@ -1545,7 +1559,7 @@ function staffScore(song, o) {
   // each syllable needs its own width, and half of it plus half of the next one between the two notes
   const flatE = evs.flat();
   flatE.forEach(e => { e.lw = e.syl && !e.cont ? e.syl.replace(/-$/, "").length * 7.6 * lyS + (/-$/.test(e.syl) ? 16 : 11) : 0; });
-  flatE.forEach((e, i) => { const nx = flatE[i + 1], need = nx ? (e.lw + nx.lw) / 2 + 3 : e.lw; e.w = Math.max(base * e.d, 17, e.lw, need); });
+  flatE.forEach((e, i) => { const nx = flatE[i + 1], need = nx ? (e.lw + nx.lw) / 2 + (/-$/.test(e.syl || "") ? 9 : 3) : e.lw; e.w = Math.max(base * e.d, 17, e.lw, need); });
   const barW = evs.map(evb => 18 + evb.reduce((a, e) => a + e.w, 0));
   const headW = ln => 34 + (ks.n ? ks.n * 9 + 6 : 0) + (ln === 0 ? 26 : 0);
   const lines = []; let curL = [], used = 0;
@@ -1654,7 +1668,7 @@ function staffScore(song, o) {
     svg += g; sy = top + sysH; parts.push({ g, top });
   });
   if (o.split) return parts.map(p => `<svg class="score sys" viewBox="0 ${p.top} ${W} ${sysH}" role="img" aria-label="Noten">${p.g}</svg>`).join("");
-  return `<svg class="score" viewBox="0 0 ${W} ${sy}" role="img" aria-label="Noten">${svg}</svg>`;
+  return `<svg class="score ${o.cls || ""}" viewBox="0 0 ${W} ${sy}" role="img" aria-label="Noten">${svg}</svg>`;
 }
 function staffCursor(root, q, idx) {
   const ns = root._ns || (root._ns = $$(".sn", root).map(el => ({ el, t: +el.dataset.t })));
@@ -1814,7 +1828,7 @@ let LES = null, screen = "home";
 const appEl = () => $("#app");
 
 function stopAll() {
-  T.stop(true); T.onLoop = null;
+  T.stop(true); T.onLoop = null; Math.random = RND0;
   if (LES) { LES.dead = true; LES.cleanup.forEach(f => { try { f(); } catch (e) {} }); LES = null; }
   if (SV) { SV.dead = true; (SV.cleanup || []).forEach(f => { try { f(); } catch (e) {} }); SV = null; }
   Mic.wantChroma = false; Clock.off(); cancelAnimationFrame(rafId);
@@ -1854,7 +1868,7 @@ async function openLesson(exId, lvIdx) {
   L.dots = () => { const d = $("#ldots"); if (d) d.innerHTML = Array.from({ length: def.items(lv) }, (_, i) => `<i class="${i < L.scores.length ? (L.scores[i] >= .75 ? "ok" : L.scores[i] >= .4 ? "mid" : "bad") : i === L.k ? "cur" : ""}"></i>`).join(""); };
   appEl().innerHTML = `<div class="lesson">
     <header class="lhead">${backBtn("back")}
-      <div class="lt"><b>${esc(def.title)}</b><span>Stufe ${lvIdx + 1}: ${esc(lv.name)}</span></div><button class="btn small ghost" data-act="howto">ⓘ Anleitung</button>${homeBtn()}<div id="ldots" class="dots"></div></header>
+      <div class="lt"><b>${esc(def.title)}</b><span>Stufe ${lvIdx + 1}: ${esc(lv.name)}</span></div><button class="btn small ghost" data-act="restartItem" title="Dieses Stück von vorne">⏮ Von vorne</button><button class="btn small ghost" data-act="howto">ⓘ Anleitung</button>${homeBtn()}<div id="ldots" class="dots"></div></header>
     <main id="lmain" class="lmain"></main>
     <div id="lsay" class="lsay">&nbsp;</div>
     <footer id="lfoot" class="lfoot"></footer></div>`;
@@ -1878,10 +1892,24 @@ async function openLesson(exId, lvIdx) {
   Clock.on();
   if (def.start) await def.start(L);
   const N = def.items(lv);
+  L.seed = (RND0() * 2 ** 31) | 0; L.gen = 0;
   for (let k = 0; k < N; k++) {
     if (!L.alive()) return;
     L.k = k; L.dots(); L.say("");
-    let s = await def.item(L, k);
+    let s;
+    for (;;) {   // «Von vorne» restarts this piece with exactly the same music
+      const g = ++L.gen, pre = new Set(L.cleanup);
+      Math.random = seeded(L.seed + k * 7919);
+      const Li = new Proxy(L, { get: (t, p) => p === "alive" ? () => t.alive() && t.gen === g : t[p], set: (t, p, v) => { t[p] = v; return true; } });
+      const restart = new Promise(r => { L.restartItem = () => r(RESTART); });
+      s = await Promise.race([def.item(Li, k), restart]);
+      L.restartItem = null;
+      if (s !== RESTART || !L.alive()) break;
+      T.stop(true); $$(".modal").forEach(m => m.remove());
+      L.cleanup.filter(f => !pre.has(f)).forEach(f => { try { f(); } catch (e) {} }); L.cleanup = L.cleanup.filter(f => pre.has(f));
+      L.say("Von vorne …");
+    }
+    Math.random = RND0;
     if (!L.alive()) return;
     if (s == null) s = 0;
     L.scores.push(clamp(s, 0, 1)); L.dots();
@@ -1927,6 +1955,9 @@ function matchHits(exp, hits, win) {
 }
 const timingWord = dt => dt == null ? "verpasst" : Math.abs(dt) < .035 ? "genau" : dt < 0 ? "früh" : "spät";
 
+/* seeded random numbers, so a restarted piece is exactly the same music */
+const RND0 = Math.random, RESTART = Symbol("restart");
+const seeded = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 /* ---- timing with device-delay compensation ----
    Touch screens, Bluetooth headphones and speakers add a steady delay that browsers often don't report.
    Such a delay only ever makes taps look LATE, so a steady late offset (up to 160 ms, at most a quarter beat)
@@ -2141,10 +2172,12 @@ function clickEvents(fromQ, toQ, meter, vol) { const mi = M.meterInfo(meter), ev
 /* ================= shared: play a chart ================= */
 function playChart(chart, o) {
   return new Promise(res => {
-    const mi = M.meterInfo(chart.meter), bpmQ = o.bpm * mi.beatQ, ci = o.countIn || 0;
-    const ev = arrange(chart, Object.assign({}, o, { countIn: ci * mi.beats }));
-    if (o.extra) ev.push(...o.extra);
-    T.start({ events: ev, bpmQ, fromQ: o.fromQ != null ? o.fromQ : -ci * mi.barQ, endQ: o.endQ != null ? o.endQ : chart.total, loop: o.loop, onEnd: res });
+    const mi = M.meterInfo(chart.meter), bpmQ = o.bpm * mi.beatQ, ci = o.countIn || 0, S = o.startQ || 0;
+    // startQ: begin at a later bar – the count-in moves there and nothing before it sounds
+    let ev = arrange(chart, Object.assign({}, o, { countIn: ci * mi.beats, countFrom: S }));
+    if (S > 0) ev = ev.filter(e => e.cnt || e.t >= S - 1e-6);
+    if (o.extra) ev.push(...(S > 0 ? o.extra.filter(e => e.t >= S - 1e-6) : o.extra));
+    T.start({ events: ev, bpmQ, fromQ: S > 0 ? S - ci * mi.barQ : (o.fromQ != null ? o.fromQ : -ci * mi.barQ), endQ: o.endQ != null ? o.endQ : chart.total, loop: o.loop, onEnd: res });
     if (o.onFrame) loop(() => { if (!T.playing) return false; o.onFrame(T.qNow()); });
   });
 }
@@ -2670,31 +2703,41 @@ async function clapRunTwo(L, you, app, appEv, bpm, onQ) {
 /* ================= Singen ================= */
 const fold = (m, target) => { let d = m - target; d -= 12 * Math.round(d / 12); return d * 100; };   // cents to the nearest octave of target
 const Voice = {   // which frames count as singing
-  floor: [], gate: .006,
+  hist: [], gate: .006, n: 0,
   ok(fr) {
-    this.floor.push(fr.rms); if (this.floor.length > 150) this.floor.shift();
-    const f = this.floor.slice().sort((a, b) => a - b)[Math.floor(this.floor.length * .15)] || 0;
-    this.gate = Math.max(.005, f * 3);
-    return fr.midi != null && fr.clarity >= .86 && fr.rms > this.gate;
+    this.hist.push(fr.rms); if (this.hist.length > 400) this.hist.shift();
+    // noise floor = quiet end of the last ~8 s; but never above a quarter of the loud end,
+    // otherwise a long, unbroken phrase would push the gate above the voice itself
+    if (++this.n % 10 === 0 || this.hist.length < 20) {
+      const so = this.hist.slice().sort((a, b) => a - b), at = q => so[Math.min(so.length - 1, Math.floor(so.length * q))] || 0;
+      this.gate = Math.max(.005, Math.min(at(.1) * 3, at(.9) * .25));
+    }
+    return fr.midi != null && fr.clarity >= .84 && fr.rms > this.gate;
   }
 };
-const devWord = c => Math.abs(c) <= 25 ? "genau" : c < 0 ? "zu tief" : "zu hoch";
+/* how far off a sung note may be and still count (cents); set in Einstellungen › Stimme */
+const SING_TOL = [["50", "Locker – ±50 Cent (zum Einstieg)"], ["35", "Mittel – ±35 Cent"], ["20", "Genau – ±20 Cent"]];
+const singTol = () => +(P.settings.singTol || 50);
+const devWord = c => Math.abs(c) <= singTol() ? (Math.abs(c) <= 15 ? "genau" : "passt") : c < 0 ? "zu tief" : "zu hoch";
 
 /* hold a target (midi or pitch class) for `need` seconds; resolves {ok, t (s to success)} */
 function holdTarget(L, target, o) {
   o = o || {};
   return new Promise(res => {
-    const t0 = performance.now(), need = o.need || .6, tol = o.tol || 30, timeout = o.timeout || 9;
-    let held = 0, last = null, first = null;
+    const t0 = performance.now(), need = o.need || .5, tol = o.tol || singTol(), timeout = o.timeout || 9;
+    let held = 0, last = null, first = null, gap = 0;
+    const win = [];   // last few pitch readings: the median smooths vibrato and detector jitter
     const f = fr => {
       if (!L.alive()) { stop(); return; }
-      const now = performance.now(), voiced = Voice.ok(fr);
+      const now = performance.now(), voiced = Voice.ok(fr), dt = last ? Math.min(.05, (now - last) / 1000) : .02;
       let cents = null;
-      if (voiced) { cents = fold(fr.midi, target); if (first == null) first = now; }
-      if (voiced && Math.abs(cents) <= tol) held += last ? Math.min(.05, (now - last) / 1000) : .02;
-      else held = Math.max(0, held - .03);
+      if (voiced) { win.push(fold(fr.midi, target)); if (win.length > 5) win.shift(); cents = median(win); if (first == null) first = now; gap = 0; }
+      else { gap += dt; if (gap > .25) win.length = 0; }
+      if (cents != null && Math.abs(cents) <= tol) held += dt;
+      else if (cents != null) held = Math.max(0, held - dt * .6);   // off pitch: slowly lose progress
+      // short dropouts (breath, consonant, detector gap) neither add nor remove progress
       last = now;
-      const el = $(".tuner"); if (el) meterSet(el, cents, held / need, voiced ? M.noteName(Math.round(fr.midi)) + " · " + devWord(cents) : "–");
+      const el = $(".tuner"); if (el) meterSet(el, voiced ? cents : null, held / need, voiced ? M.noteName(Math.round(fr.midi)) + " · " + devWord(cents) : "–");
       if (held >= need) { stop(); res({ ok: true, t: (now - (first || t0)) / 1000 }); }
       else if ((now - t0) / 1000 > timeout) { stop(); res({ ok: false }); }
     };
@@ -2716,7 +2759,7 @@ EX.ton = {
   tip: "Erst hören, dann innerlich singen, dann laut. Wenn die Nadel wandert: weniger Druck, mehr Luft. Welche Oktave du singst, ist egal.",
   levels: [
     { name: "Einzelne Töne, mittlere Lage", n: 1, margin: 4 },
-    { name: "Einzelne Töne, ganzer Umfang", n: 1, margin: 1 },
+    { name: "Einzelne Töne, tief bis hoch", n: 1, margin: 1 },
     { name: "Intervalle: Sekunden und Terzen", desc: "Aufwärts: kleine und grosse Sekunde, kleine und grosse Terz.", ivl: [1, 2, 3, 4], margin: 2 },
     { name: "Quarte, Quinte, Oktave", desc: "Die «reinen» Intervalle, aufwärts.", ivl: [5, 7, 12], margin: 1 },
     { name: "Sexten und Septimen", desc: "Grosse Sprünge, aufwärts.", ivl: [8, 9, 10, 11], margin: 1 },
@@ -2842,8 +2885,9 @@ async function singRun(L, o) {
     frames.push({ q, m: fr.midi, dev, n });
     // draw the voice in the octave of the target (if any)
     const shown = n ? n.m + dev / 100 : fr.midi;
-    if (n) L.say(Math.abs(dev) <= 40 ? "✓ genau" : dev < 0 ? `↑ etwas höher (${Math.round(-dev)} Cent zu tief)` : `↓ etwas tiefer (${Math.round(dev)} Cent zu hoch)`, Math.abs(dev) <= 40 ? "good" : Math.abs(dev) <= 90 ? "warn" : "bad");
-    lane.trail.push({ q, m: shown, c: dev == null ? "--soft" : Math.abs(dev) <= 40 ? "--ok" : Math.abs(dev) <= 90 ? "--warn" : "--bad" });
+    const tl = singTol();
+    if (n) L.say(Math.abs(dev) <= tl ? "✓ passt" : dev < 0 ? `↑ etwas höher (${Math.round(-dev)} Cent zu tief)` : `↓ etwas tiefer (${Math.round(dev)} Cent zu hoch)`, Math.abs(dev) <= tl ? "good" : Math.abs(dev) <= tl + 50 ? "warn" : "bad");
+    lane.trail.push({ q, m: shown, c: dev == null ? "--soft" : Math.abs(dev) <= tl ? "--ok" : Math.abs(dev) <= tl + 50 ? "--warn" : "--bad" });
   };
   Mic.onPitch.add(pf); const rm = () => Mic.onPitch.delete(pf); L.cleanup.push(rm);
   L.foot(`<div class="btns"><button class="btn ghost" data-act="back">Abbrechen</button></div>`);
@@ -2853,7 +2897,7 @@ async function singRun(L, o) {
   const res = judgeNotes(o.notes, frames, 60 / (o.bpm * mi.beatQ));
   res.forEach((r, i) => { if (r) lane.res[i] = r.st; });
   lane.draw(Math.min(o.chart.total, T.qNow()));
-  const voicedIn = frames.filter(f => f.dev != null), cover = voicedIn.filter(f => Math.abs(f.dev) <= 40).length / Math.max(1, o.notes.reduce((a, n) => a + n.d, 0) * 60 / (o.bpm * mi.beatQ) / .02);
+  const voicedIn = frames.filter(f => f.dev != null), cover = voicedIn.filter(f => Math.abs(f.dev) <= singTol()).length / Math.max(1, o.notes.reduce((a, n) => a + n.d, 0) * 60 / (o.bpm * mi.beatQ) / .02);
   return { res, frames, cover: clamp(cover, 0, 1), devs: voicedIn.map(f => f.dev), lane };
 }
 function judgeNotes(notes, frames, spq) {
@@ -2864,7 +2908,7 @@ function judgeNotes(notes, frames, spq) {
     const expected = Math.max(1, (b - a) * spq / .02);
     if (fs.length / expected < .3) return { st: "miss", dev: null };
     const dev = median(fs.map(f => f.dev));
-    return { st: Math.abs(dev) <= 40 ? "ok" : dev < 0 ? "low" : "high", dev };
+    return { st: Math.abs(dev) <= singTol() ? "ok" : dev < 0 ? "low" : "high", dev };
   });
 }
 function singSummary(res, notes) {
@@ -2932,7 +2976,7 @@ EX.echo = {
       if (L.resolve) L.resolve(null);
       if (again && !started) continue;
       const segs = segments(frames), al = alignSeq(seq, segs);
-      const st = seq.map((m, i) => al[i] ? (Math.abs(fold(al[i].m, m)) <= 50 ? "ok" : fold(al[i].m, m) < 0 ? "low" : "high") : "miss");
+      const st = seq.map((m, i) => al[i] ? (Math.abs(fold(al[i].m, m)) <= singTol() + 10 ? "ok" : fold(al[i].m, m) < 0 ? "low" : "high") : "miss");
       const s = st.filter(x => x === "ok").length / seq.length; best = Math.max(best, s); tries++;
       $("#echoStaff").innerHTML = notesStaff(seq, { names: true, st: st.map(x => x === "ok" ? "ok" : x === "miss" ? "miss" : "low"), flats: M.flatKey(keyPc) });
       $("#echo").innerHTML = seq.map((m, i) => `<span class="en ${st[i]}"><b>${M.noteName(m, M.flatKey(keyPc)).replace(/\d/, "")}</b><small>${st[i] === "ok" ? "✓" : st[i] === "miss" ? "–" : st[i] === "low" ? "tiefer" : "höher"}</small></span>`).join("");
@@ -3217,7 +3261,7 @@ function renderSong() {
    <main class="lmain">
     ${s.story || s.elvis ? `<details class="card about" ${P.songPrefs[s.id] && P.songPrefs[s.id].seen ? "" : "open"}><summary>Über das Lied</summary>${s.elvis ? `<p class="elvis">${esc(s.elvis)}</p>` : ""}${s.story ? `<p>${esc(s.story)}</p>` : ""}${s.focus ? `<p class="focus"><b>Worauf achten:</b> ${esc(s.focus)}</p>` : ""}</details>` : ""}
     <div class="card ctlbar">
-      <div class="kv"><span>Tonart</span><button class="mini" data-act="trans" data-v="-1">−</button><b id="keyl">${keyLabel()}</b><button class="mini" data-act="trans" data-v="1">+</button>${SV.total !== SV.auto ? `<button class="chip small" data-act="trans" data-v="auto">für meine Stimme</button>` : (s.notes ? `<span class="small">${P.range ? "passend für deine Stimme" : "Stimmumfang noch nicht gemessen"}</span>` : "")}</div>
+      <div class="kv"><span>Tonart</span><button class="mini" data-act="trans" data-v="-1">−</button><b id="keyl">${keyLabel()}</b><button class="mini" data-act="trans" data-v="1">+</button>${SV.total !== SV.auto ? `<button class="chip small" data-act="trans" data-v="auto">für meine Stimme</button>` : (s.notes ? `<span class="small">passend für deine Stimme</span>` : "")}</div>
       <div class="kv"><span>Tempo</span><input type="range" id="sbpm" min="${Math.round(s.bpm * .5)}" max="${Math.round(s.bpm * 1.25)}" value="${SV.bpm}"><b id="sbpmv">${SV.bpm}</b><span class="small">${mi.compound ? "punktierte Viertel" : "Schläge"}/Min. · ${mi.label}</span></div>
       <div class="kv"><span>Ansicht</span>${s.notes ? vbtn("staff", "Noten") + `<button class="chip ${P.settings.tab !== false ? "on" : ""}" data-act="tabtoggle" title="Tabulatur unter den Noten">+ Tab</button>` + vbtn("cifra", "Text & Akkorde") : ""}${vbtn("grid", "Takte & Schläge")}<button class="chip" data-act="grips">Griffbilder</button><button class="chip" data-act="printSong" title="Noten drucken oder als PDF sichern">🖨 Drucken</button></div>
       <div class="chordrow ${SV.grips ? "" : "hide"}" id="grips">${chords.map(c => chordSvg(c)).join("")}</div>
@@ -3233,16 +3277,50 @@ function sheetHtml(o) {
   o = o || {};
   if (SV.mode === "zaehlen" && SV.sub === "raster" && !o.reveal) return chartGrid(SV.chart, { pickable: true, pick: SV.pick, hideNames: true, cols: 4 });
   if (SV.blind && !o.reveal) return `<div class="blind"><b>Ohne Noten</b><span>Erst nur hören. Noten, Text und Akkorde erscheinen nach dem Durchgang.</span><button class="btn small ghost" data-act="unblind">Trotzdem zeigen</button></div>`;
-  if (SV.view === "staff" && SV.notes) return staffScore({ notes: SV.notes, chart: SV.chart, meter: SV.song.meter }, { keyPc: SV.keyPc, flats: SV.flats, res: SV.res, perLine: innerWidth < 640 ? 2 : 4, w: innerWidth < 640 ? 430 : 760, tab: P.settings.tab !== false });
+  if (SV.view === "staff" && SV.notes) return staffScore({ notes: SV.notes, chart: SV.chart, meter: SV.song.meter }, { keyPc: SV.keyPc, flats: SV.flats, res: SV.res, perLine: innerWidth < 640 ? 3 : 4, w: innerWidth < 640 ? 640 : 860, tab: P.settings.tab !== false, lyScale: 1.25, cls: "compact" });
   if (SV.view === "cifra" && SV.notes) return cifraHtml({ notes: SV.notes, chart: SV.chart, meter: SV.song.meter }, 0, SV.flats);
   return chartGrid(SV.chart, { flats: SV.flats, cols: 4, marks: o.marks });
 }
 function redrawSheet(o) { const sh = $("#sheet"); if (sh) sh.innerHTML = sheetHtml(o); }
 function sheetCursor(q) {
   const r = $("#sheet"); if (!r) return;
-  const sc = r.querySelector(".score"); if (sc) return staffCursor(sc, q);
-  const c = r.querySelector(".cifra"); if (c) return cifraCursor(c, q);
-  const g = r.querySelector(".chart"); if (g) chartCursor(g, q);
+  const el = r.querySelector(".score") || r.querySelector(".cifra") || r.querySelector(".chart"); if (!el) return;
+  if (el.classList.contains("score")) staffCursor(el, q); else if (el.classList.contains("cifra")) cifraCursor(el, q); else chartCursor(el, q);
+  const cur = el._cur && el._cur.el;
+  if (cur && cur !== SV.followEl) { SV.followEl = cur; followSheet(cur); }
+}
+/* start from any bar: tap a note, a syllable or a bar; «Von vorne» goes back to the beginning */
+const canSeek = () => SV.mode !== "aufnahme" && !(SV.mode === "zaehlen" && SV.sub === "raster");
+const startQ = () => canSeek() ? (SV.startQ || 0) : 0;
+function barAt(q) { const bars = SV.chart.bars; let b = bars[0]; for (const x of bars) { if (x.t <= q + 1e-6) b = x; else break; } return b; }
+const fromLabel = () => startQ() > 0 ? `ab Takt ${barAt(SV.startQ).i + 1}` : "";
+function nearestNote(sc, x, y) {
+  let best = null, bc = 1e9;
+  $$(".sn", sc).forEach(el => { const r = el.getBoundingClientRect(), dx = Math.abs((r.left + r.right) / 2 - x), dy = y < r.top - 30 ? r.top - 30 - y : y > r.bottom + 40 ? y - r.bottom - 40 : 0, c = dx + dy * 3; if (c < bc) { bc = c; best = el; } });
+  return bc < 160 ? best : null;
+}
+function seekTo(q) {
+  const S = q <= 0 ? 0 : barAt(q).t;
+  SV.startQ = S; const l = $("#fromlbl"); if (l) l.textContent = fromLabel();
+  if (SV.playing) svStop();
+  svPlay();
+}
+document.addEventListener("click", e => {
+  if (screen !== "song" || !SV || !canSeek()) return;
+  let t = e.target.closest("#sheet .sn, #sheet .sy, #sheet .cell");
+  if (!t) { const sc = e.target.closest("#sheet .score"); if (sc) t = nearestNote(sc, e.clientX, e.clientY); }   // a tap anywhere in the staff picks the nearest note
+  if (!t || t.dataset.t == null) return;
+  if (SV.blind) return;
+  seekTo(+t.dataset.t);
+});
+/* keep the sounding note in view while the music plays, so nobody has to stop singing to scroll.
+   Scrolling by hand pauses this for a few seconds. */
+let followPause = 0;
+["wheel", "touchmove"].forEach(ev => addEventListener(ev, () => { if (T.playing) followPause = performance.now(); }, { passive: true }));
+function followSheet(el) {
+  if (!T.playing || performance.now() - followPause < 3500) return;
+  const r = el.getBoundingClientRect(), tr = $(".transport"), bottom = tr ? Math.min(innerHeight, tr.getBoundingClientRect().top) : innerHeight, h = bottom;
+  if (r.top < h * .06 || r.bottom > h * .62) scrollBy({ top: r.top - h * .2, behavior: "smooth" });
 }
 const live = (html, cls) => { const e = $("#live"); if (e) { e.innerHTML = html || "&nbsp;"; e.className = "live " + (cls || ""); } };
 function renderMode() {
@@ -3265,7 +3343,7 @@ function renderMode() {
   if (SV.mode === "singen" || (SV.mode === "aufnahme" && SV.notes)) h += `<div class="card"><canvas class="lane" id="lane"></canvas></div>`;
   if (SV.mode === "zaehlen" && SV.sub !== "raster") h += `<div class="card">${tapPad(SV.sub === "wechsel" ? "Wechsel!" : SV.sub === "eins" ? "Eins!" : "Tippen")}</div>`;
   h += `<div class="card sheet" id="sheet">${sheetHtml()}</div>
-    <div class="transport"><button class="btn" data-act="play" id="playbtn">▶ ${SV.mode === "aufnahme" ? "Aufnahme starten" : "Start"}</button>${SV.mode === "zaehlen" && SV.sub === "raster" ? `<button class="btn alt" data-act="rastercheck" id="rchk">Prüfen</button>` : ""}<div id="live" class="live">&nbsp;</div><span id="ssay" class="lsay"></span></div>
+    <div class="transport"><button class="btn" data-act="play" id="playbtn">▶ ${SV.mode === "aufnahme" ? "Aufnahme starten" : "Start"}</button>${canSeek() ? `<button class="btn ghost small" data-act="fromTop" title="Zurück zum Anfang">⏮ Von vorne</button><span id="fromlbl" class="fromlbl">${fromLabel()}</span>` : ""}${SV.mode === "zaehlen" && SV.sub === "raster" ? `<button class="btn alt" data-act="rastercheck" id="rchk">Prüfen</button>` : ""}<div id="live" class="live">&nbsp;</div><span id="ssay" class="lsay"></span></div>
     <div id="sres"></div>`;
   box.innerHTML = h;
   const bk = $("#optBack"); if (bk) { bk.value = SV.mode === "aufnahme" ? (SV.recBack || "click") : SV.backing; bk.onchange = e => { if (SV.mode === "aufnahme") SV.recBack = e.target.value; else SV.backing = e.target.value; }; }
@@ -3297,7 +3375,8 @@ async function svPlay() {
   SV.playing = true; $("#playbtn").innerHTML = "■ Stopp"; $("#sres").innerHTML = ""; live("");
   if (SV.res) { SV.res = null; redrawSheet(); }
   Clock.on();
-  const base = { bpm: SV.bpm, style, countIn: 1, onFrame: q => { sheetCursor(q); if (SV.lane) SV.lane.draw(q); if (q < 0) live(`Einzählen … <b>${Math.floor((q + mi.barQ) / mi.beatQ + 1e-6) + 1}</b>`, "count"); else if (q < .2 && $("#live").classList.contains("count")) live(""); } };
+  const S = SV.curStart = startQ();
+  const base = { bpm: SV.bpm, style, countIn: 1, startQ: S, onFrame: q => { sheetCursor(q); if (SV.lane) SV.lane.draw(q); if (q < S) live(`Einzählen … <b>${Math.floor((q - S + mi.barQ) / mi.beatQ + 1e-6) + 1}</b>`, "count"); else if (q < S + .2 && $("#live").classList.contains("count")) live(""); } };
   if (SV.mode === "hoeren") {
     const loopOn = $("#optLoop") && $("#optLoop").checked;
     await playChart(chart, Object.assign(base, { drums: true, bass: true, guitar: true, click: $("#optClick").checked, melody: mel ? SV.notes : null, loop: loopOn ? [0, chart.total] : null, fromQ: -mi.barQ }));
@@ -3310,7 +3389,7 @@ async function svPlay() {
     if (P.settings.input === "mic") await Input.useMic(true);
     let exp, n = 0, good = 0;
     const step = SV.sub === "eins" ? mi.barQ : mi.beatQ;
-    const expQ = SV.sub === "wechsel" ? chart.changes.filter(c => c.t > 0).map(c => c.t) : Array.from({ length: Math.round(chart.total / step) }, (_, i) => i * step);
+    const expQ = (SV.sub === "wechsel" ? chart.changes.filter(c => c.t > 0).map(c => c.t) : Array.from({ length: Math.round(chart.total / step) }, (_, i) => i * step)).filter(q => q >= S - 1e-6);
     const beatS = 60 / SV.bpm, W = SV.sub === "wechsel" ? tapWin(beatS, .13, .22) : SV.sub === "eins" ? einsWin(beatS) : pulseWin(beatS), lo = liveOffset(W);
     const hits = [], srcs = { tap: 0, mic: 0 }, off = Input.listen((t, src) => {
       hits.push(t); n++; srcs[src] = (srcs[src] || 0) + 1;
@@ -3337,12 +3416,12 @@ async function svPlay() {
     if (!ok) { ssay("Ohne Mikrofon kann ich die Wechsel nicht prüfen – die Band spielt trotzdem.", "warn"); }
     Mic.wantChroma = true; Mic.chromaFrames = [];
     const cands = [...new Set(chart.changes.map(c => c.chord).filter(Boolean))].concat(Object.values(M.keyChords(SV.keyPc, SV.flats)));
-    const evalAt = chart.changes.map((c, i) => ({ c, prev: i ? chart.changes[i - 1].chord : null, done: false })), results = [];
+    const evalAt = chart.changes.map((c, i) => ({ c, prev: i ? chart.changes[i - 1].chord : null, done: c.t < S - 1e-6 })), results = [];
     const back = $("#optBack").value;
     if (SV.view === "staff") { SV.view = "grid"; redrawSheet(); live("Für die Wechsel zeige ich die Takt-Ansicht.", ""); }
     base.onFrame = q => {
       sheetCursor(q);
-      if (q < 0) live(`Einzählen … <b>${Math.floor((q + mi.barQ) / mi.beatQ + 1e-6) + 1}</b>`, "count");
+      if (q < S) live(`Einzählen … <b>${Math.floor((q - S + mi.barQ) / mi.beatQ + 1e-6) + 1}</b>`, "count");
       if (!Mic.ok) return;
       evalAt.forEach(e => {
         if (e.done || A.ctx.currentTime < T.timeOf(e.c.t) + 1) return; e.done = true;
@@ -3386,20 +3465,21 @@ async function singRunSV(L, o) {
     if (!T.playing) return; const q = T.qAt(fr.t - outL), n = curNote(q);
     if (!Voice.ok(fr)) { if (n) live(`Sing: <b>${esc((n.syl || "").replace(/-$/, "") || "…")}</b> <small>${esc(M.noteName(n.m, SV.flats))}</small>`, "cue"); return; }
     const dev = n ? fold(fr.midi, n.m) : null; frames.push({ q, m: fr.midi, dev });
-    lane.trail.push({ q, m: n ? n.m + dev / 100 : fr.midi, c: dev == null ? "--soft" : Math.abs(dev) <= 40 ? "--ok" : Math.abs(dev) <= 90 ? "--warn" : "--bad" });
-    if (n) live(Math.abs(dev) <= 40 ? `✓ genau <small>${esc(M.noteName(n.m, SV.flats))}</small>` : dev < 0 ? `↑ etwas höher <small>${Math.round(-dev)} Cent zu tief</small>` : `↓ etwas tiefer <small>${Math.round(dev)} Cent zu hoch</small>`, Math.abs(dev) <= 40 ? "good" : Math.abs(dev) <= 90 ? "near" : "bad");
+    const tl = singTol(); lane.trail.push({ q, m: n ? n.m + dev / 100 : fr.midi, c: dev == null ? "--soft" : Math.abs(dev) <= tl ? "--ok" : Math.abs(dev) <= tl + 50 ? "--warn" : "--bad" });
+    if (n) live(Math.abs(dev) <= tl ? `✓ passt <small>${esc(M.noteName(n.m, SV.flats))}</small>` : dev < 0 ? `↑ etwas höher <small>${Math.round(-dev)} Cent zu tief</small>` : `↓ etwas tiefer <small>${Math.round(dev)} Cent zu hoch</small>`, Math.abs(dev) <= tl ? "good" : Math.abs(dev) <= tl + 50 ? "near" : "bad");
   };
   Mic.onPitch.add(pf); SV.cleanup.push(() => Mic.onPitch.delete(pf));
+  const S = SV.curStart || 0;
   const judgeDone = q => notes.forEach((n, i) => {
-    if (judged.has(i) || q < n.t + n.d + .1) return; judged.add(i);
+    if (judged.has(i) || n.t < S - 1e-6 || q < n.t + n.d + .1) return; judged.add(i);
     const r = judgeNotes([n], frames, spq)[0]; if (!r) return; doneN++; if (r.st === "ok") okN++;
     lane.res[i] = r.st; const el = $(`#sheet .sn[data-i="${i}"]`); if (el) el.classList.add("r-" + r.st);
     const sc = $("#runscore"); if (sc) sc.textContent = `${okN}/${doneN} Töne sauber`;
   });
   ssay(`<span id="runscore"></span>`);
-  await playChart(SV.chart, { bpm: SV.bpm, style: SV.song.style, drums: o.drums, bass: true, guitar: true, melody: o.ref ? notes : null, countIn: 1, onFrame: q => { sheetCursor(q); lane.draw(q); judgeDone(q); if (q < 0) live(`Einzählen … <b>${Math.floor((q + mi.barQ) / mi.beatQ + 1e-6) + 1}</b>`, "count"); } });
+  await playChart(SV.chart, { bpm: SV.bpm, style: SV.song.style, drums: o.drums, bass: true, guitar: true, melody: o.ref ? notes : null, countIn: 1, startQ: S, onFrame: q => { sheetCursor(q); lane.draw(q); judgeDone(q); if (q < S) live(`Einzählen … <b>${Math.floor((q - S + mi.barQ) / mi.beatQ + 1e-6) + 1}</b>`, "count"); } });
   Mic.onPitch.delete(pf); if (!L.alive()) return null;
-  const res = judgeNotes(notes, frames, spq); res.forEach((r, i) => { if (r) lane.res[i] = r.st; }); lane.draw(T.qNow());
+  const res = judgeNotes(notes, frames, spq).map((r, i) => notes[i].t < S - 1e-6 ? null : r); res.forEach((r, i) => { if (r) lane.res[i] = r.st; }); lane.draw(T.qNow());
   return { res };
 }
 async function svRecord(base) {
@@ -3421,7 +3501,7 @@ async function svRecord(base) {
   let res = null;
   if (SV.notes && SV.lane) {
     const notes = SV.notes, frames = [];
-    tr.forEach(f => { if (!(f.midi != null && f.clarity >= .86 && f.rms > .008)) return; const q = (rec.start + f.t - A.outLat() - t0) / spq, n = notes.find(x => x.t <= q && q < x.t + x.d), dev = n ? fold(f.midi, n.m) : null; frames.push({ q, m: f.midi, dev }); SV.lane.trail.push({ q, m: n ? n.m + dev / 100 : f.midi, c: dev == null ? "--soft" : Math.abs(dev) <= 40 ? "--ok" : Math.abs(dev) <= 90 ? "--warn" : "--bad" }); });
+    tr.forEach(f => { if (!(f.midi != null && f.clarity >= .86 && f.rms > .008)) return; const q = (rec.start + f.t - A.outLat() - t0) / spq, n = notes.find(x => x.t <= q && q < x.t + x.d), dev = n ? fold(f.midi, n.m) : null; frames.push({ q, m: f.midi, dev }); SV.lane.trail.push({ q, m: n ? n.m + dev / 100 : f.midi, c: dev == null ? "--soft" : Math.abs(dev) <= singTol() ? "--ok" : Math.abs(dev) <= singTol() + 50 ? "--warn" : "--bad" }); });
     res = judgeNotes(notes, frames, spq); res.forEach((r, i) => { if (r) SV.lane.res[i] = r.st; });
     SV.lane.draw(Math.max(0, notes[0].t + 2));
     SV.res = {}; res.forEach((r, i) => { if (r) SV.res[i] = r.st; }); redrawSheet();
@@ -3646,8 +3726,9 @@ function renderSettings() {
       <p class="small">Automatisch: ohne Kopfhörer, still sein – die App misst ihre eigenen Klicks. Mit Klatschen: mit Kopfhörern zum Klick klatschen.</p>
       </details>
       <label class="rng">Mikrofon-Empfindlichkeit <input type="range" min=".5" max="2" step=".1" value="${s.sens}" data-set="sens"></label></section>
-    <section class="card set"><h2>Stimme</h2><p class="small">${R ? `Dein Umfang: <b>${M.noteName(R.lo)} – ${M.noteName(R.hi)}</b>. Die Songs werden passend transponiert.` : "Die App nimmt eine mittlere Männerstimme an und transponiert die Songs passend. Wähle hier deine Stimmlage, falls sie anders ist."}</p>
-      <div class="row"><select id="vtype"><option value="">Stimmlage wählen …</option><option value="40,60">Bass</option><option value="43,64">Bariton</option><option value="48,69">Tenor</option><option value="53,74">Alt</option><option value="60,81">Sopran</option></select></div></section>
+    <section class="card set"><h2>Stimme</h2><p class="small">Die Songs werden automatisch in eine Tonart gesetzt, die zu deiner Stimmlage passt.</p>
+      <label class="selrow">Stimmlage <select id="vtype">${[["43,64", "Mittlere Männerstimme (Bariton)"], ["40,60", "Bass"], ["48,69", "Tenor"], ["53,74", "Alt"], ["60,81", "Sopran"]].map(([v, l]) => `<option value="${v}" ${(R ? R.lo + "," + R.hi : "43,64") === v ? "selected" : ""}>${l}</option>`).join("")}</select></label><label class="selrow">Toleranz beim Singen <select id="singtol">${SING_TOL.map(([v, l]) => `<option value="${v}" ${String(P.settings.singTol || 50) === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+      <p class="small">Wie weit ein Ton daneben liegen darf und trotzdem zählt. 100 Cent sind ein Halbton. Mit der Zeit strenger stellen.</p></section>
     <section class="card set"><h2>Klang & Anzeige</h2>
       <p class="lbl">Gitarre</p>${seg("sound", [["steel", "Stahlsaiten"], ["nylon", "Nylon"]])}
       <p class="lbl">Notennamen</p>${seg("bName", [["B", "international (B, Bb)"], ["H", "deutsch (H, B)"]])}
@@ -3658,7 +3739,8 @@ function renderSettings() {
     <section class="card set"><h2>Daten</h2><p class="small">Dein Fortschritt bleibt nur auf diesem Gerät (im Browser) gespeichert.</p><button class="btn small ghost danger" data-act="reset">Fortschritt löschen</button><p class="small ver">Version ${window.TACTUS_BUILD || ""}</p></section>
   </main>`;
   $$("[data-set]").forEach(el => el.oninput = () => { P.settings[el.dataset.set] = +el.value; save(); if (el.dataset.set === "sens") Mic.setSens(+el.value); });
-  $("#vtype").onchange = e => { if (!e.target.value) return; const [lo, hi] = e.target.value.split(",").map(Number); P.range = { lo, hi, manual: true }; save(); renderSettings(); };
+  $("#singtol").onchange = e => { P.settings.singTol = +e.target.value; save(); };
+  $("#vtype").onchange = e => { const [lo, hi] = e.target.value.split(",").map(Number); P.range = { lo, hi, manual: true }; save(); };
 }
 function applyTheme() { const t = P.settings.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.dataset.theme = t; }
 
@@ -3697,42 +3779,6 @@ async function calRun() {
 }
 
 /* ---------------- voice range ---------------- */
-async function rangeTest() {
-  stopAll(); screen = "range"; window.scrollTo(0, 0);
-  appEl().innerHTML = `${topbar()}<main class="page">${pageNav("home")}<h1 class="ph">Stimmumfang</h1>
-    <div class="card sing"><p class="lead" id="rq">Sing einen <b>tiefen</b> Ton, der sich noch bequem anfühlt – auf «a» – und halte ihn.</p>
-    <div class="bignote" id="rn">–</div><div class="hold"><i id="rh"></i></div><p class="small" id="rs">Mikrofon wird gestartet …</p></div>
-    <div class="btns left"><button class="btn ghost" data-act="home">Abbrechen</button></div></main>`;
-  const ok = await Mic.start(); if (screen !== "range") return;
-  if (!ok) { $("#rs").innerHTML = micError().replace(/<[^>]+>/g, " "); return; }
-  const res = [];
-  for (const which of ["low", "high"]) {
-    $("#rq").innerHTML = which === "low" ? "Sing einen <b>tiefen</b> Ton, der sich noch bequem anfühlt – auf «a» – und halte ihn." : "Jetzt einen <b>hohen</b> Ton, der noch bequem ist (nicht pressen!).";
-    $("#rs").textContent = "Halte den Ton etwa zwei Sekunden.";
-    const v = await new Promise(resolve => {
-      let buf = [];
-      const f = fr => {
-        if (screen !== "range") { Mic.onPitch.delete(f); return; }
-        if (!Voice.ok(fr)) { buf = buf.filter(x => fr.t - x.t < .25); $("#rh").style.width = "0%"; return; }
-        buf.push({ t: fr.t, m: fr.midi }); buf = buf.filter(x => fr.t - x.t < 2);
-        const med = median(buf.map(x => x.m)), stable = buf.filter(x => Math.abs(x.m - med) < .6);
-        $("#rn").textContent = M.noteName(Math.round(fr.midi));
-        const span = stable.length ? stable[stable.length - 1].t - stable[0].t : 0;
-        $("#rh").style.width = Math.min(100, span / 1.8 * 100) + "%";
-        if (span >= 1.8 && stable.length > 40) { Mic.onPitch.delete(f); resolve(Math.round(median(stable.map(x => x.m)))); }
-      };
-      Mic.onPitch.add(f);
-    });
-    if (screen !== "range") return;
-    res.push(v); A.ok(); await sleep(700);
-  }
-  let [lo, hi] = res; if (hi < lo) [lo, hi] = [hi, lo];
-  if (hi - lo < 7) hi = lo + 9;
-  P.range = { lo, hi }; save();
-  $("#rq").innerHTML = `Dein bequemer Umfang: <b>${M.noteName(lo)} – ${M.noteName(hi)}</b>`;
-  $("#rn").textContent = "✓"; $("#rs").textContent = "Die Songs werden jetzt in eine passende Tonart gesetzt.";
-  document.querySelector(".page .btns").innerHTML = `<button class="btn" data-act="home">Fertig</button><button class="btn ghost" data-act="range">Nochmal</button>`;
-}
 
 /* ---------------- progress & report ---------------- */
 const SONG_MODE_NAMES = { hoeren: "Hören", puls: "Hörtraining: Puls", eins: "Hörtraining: die Eins", wechsel: "Hörtraining: Wechsel tippen", raster: "Hörtraining: Wechsel finden", begleiten: "Begleiten (Gitarre)", singen: "Singen", aufnahme: "Spielen & singen (Aufnahme)" };
@@ -3767,7 +3813,6 @@ function reportText() {
   }
   lines.push("", "Stand (höchste geübte Stufe):");
   MODS.forEach(m => { const parts = m.ex.map(id => { const lv = EX[id].levels.map((l, i) => [i, P.prog[id + ":" + i]]).filter(x => x[1]); if (!lv.length) return null; const top = lv[lv.length - 1]; return `${EX[id].title} Stufe ${top[0] + 1} (${pct(top[1].best)})`; }).filter(Boolean); if (parts.length) lines.push(`  ${m.title}: ${parts.join("; ")}`); });
-  if (P.range) lines.push(`  Stimmumfang: ${M.noteName(P.range.lo)}–${M.noteName(P.range.hi)}`);
   return lines.join("\n");
 }
 function renderProgress() {
@@ -3837,6 +3882,7 @@ Object.assign(ACT, {
   grips: () => { SV.grips = !SV.grips; $("#grips").classList.toggle("hide", !SV.grips); },
   trans: b => { svStop(); const v = b.dataset.v; SV.total = v === "auto" ? SV.auto : SV.total + (+v); const sp = split(SV.total); SV.tr = sp.semis; SV.flats = M.flatKey(SV.song.key + SV.tr); songPrefs(SV.song.id).total = SV.total; save(); buildSV(); renderSong(); },
   play: () => svPlay(),
+  fromTop: () => seekTo(0),
   step: b => { const st = STEPS.filter(x => !x.melody || SV.notes)[+b.dataset.v]; SV.mode = st.mode; if (st.sub) SV.sub = st.sub; SV.blind = !!st.blind; if (st.noMel) SV.refMel = false; else SV.refMel = true; $$(".modes .mode").forEach(x => x.classList.toggle("on", x.dataset.v === SV.mode)); renderMode(); const box = $("#modebox .mode-card"); if (box) box.insertAdjacentHTML("afterbegin", `<p class="stepnote"><b>Schritt ${+b.dataset.v + 1}: ${st.t}.</b> ${st.d}</p>`); },
   stepdone: b => { const p = songPrefs(SV.song.id); p.steps = p.steps || {}; p.steps[b.dataset.v] = !p.steps[b.dataset.v]; save(); renderMode(); },
   recplay: b => recPlay(b.dataset.v),
@@ -3854,7 +3900,6 @@ Object.assign(ACT, {
   set: b => { const k = b.dataset.k, v = b.dataset.v; P.settings[k] = v === "true" ? true : v === "false" ? false : v; save(); if (k === "theme") applyTheme(); renderSettings(); },
   cal: b => { window._calFrom = screen === "settings" ? "settings" : "home"; calibrate(b.dataset.v); },
   calgo: () => calRun(),
-  range: () => rangeTest(),
   progress: () => renderProgress(),
   report: async () => { const t = reportText(); try { if (navigator.share) { await navigator.share({ title: "Tactus – Übungsbericht", text: t }); P.lastReport = Date.now(); save(); } else { await navigator.clipboard.writeText(t); P.lastReport = Date.now(); save(); alertBox("Bericht kopiert – füge ihn in eine Nachricht an deine Lehrperson ein."); } } catch (e) {} },
   copyReport: async () => { try { await navigator.clipboard.writeText(reportText()); alertBox("Bericht kopiert."); P.lastReport = Date.now(); save(); } catch (e) { prompt("Bericht:", reportText()); } },
@@ -3869,6 +3914,7 @@ Object.assign(ACT, {
   theme: () => { P.settings.theme = isDark() ? "light" : "dark"; save(); applyTheme(); const nav = $(".topbar nav"); if (nav) { const tb = document.createElement("div"); tb.innerHTML = topbar(); nav.replaceWith(tb.querySelector("nav")); } if (SV && SV.lane) SV.lane.draw(T.playing ? T.qNow() : -1); },
   intro: () => renderIntro(0),
   introStep: b => renderIntro(+b.dataset.v),
+  restartItem: () => { if (LES && LES.restartItem) LES.restartItem(); },
   howto: () => showHowto(),
   printSong: () => printDialog(),
   doPrint: () => doPrint(),
