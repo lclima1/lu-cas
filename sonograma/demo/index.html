@@ -12,8 +12,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;flex-wrap:wrap
 header b{font-weight:normal;letter-spacing:1px;margin-right:6px}
 #status{margin-left:auto;color:var(--acid);max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 label{color:#a8b2a5}
-button,select{font:11px var(--mono);color:var(--ink);background:#142017;border:1px solid var(--line);border-radius:3px;padding:8px 10px;cursor:pointer}
-button:hover,select:hover,button:focus-visible,select:focus-visible{border-color:var(--acid);outline:none}
+button,select,.btn{display:inline-block;font:11px var(--mono);color:var(--ink);background:#142017;border:1px solid var(--line);border-radius:3px;padding:8px 10px;cursor:pointer}
+button:hover,select:hover,.btn:hover,button:focus-visible,select:focus-visible,.btn:focus-within{border-color:var(--acid);outline:none}
+#files:focus-visible+*,#audioFile:focus-visible+*{border-color:var(--acid)}
 button.on{border-color:var(--acid);color:var(--acid)}
 input[type=range]{accent-color:var(--acid)}
 #transport{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 14px 12px;background:#030406e8;border-top:1px solid var(--line)}
@@ -34,6 +35,7 @@ input[type=range]{accent-color:var(--acid)}
 #code{position:fixed;z-index:3;left:3%;right:3%;bottom:calc(var(--tr,76px) + 10px);height:42vh;margin:0;padding:14px 18px;overflow:auto;background:#030406e8;border:1px solid var(--line);border-radius:5px;white-space:pre-wrap;font:12px/1.5 var(--mono)}
 #library{position:fixed;z-index:4;top:64px;left:3%;right:3%;bottom:calc(var(--tr,76px) + 10px);overflow:auto;padding:14px 18px;background:#030406f2;border:1px solid var(--line);border-radius:5px}
 .libHead{display:flex;align-items:center;gap:10px}.libHead span{flex:1;color:var(--acid)}
+#libBroken{margin:0;padding-left:18px;color:#f0a0a0;line-height:1.7}
 #library h3{margin:14px 0 8px;font:10px var(--mono);letter-spacing:1px;color:#a8b2a5;text-transform:uppercase}
 .libGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
 .tile{position:relative;margin:0;height:96px;background:#0d130e;border:1px solid #1d261c;border-radius:3px;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -46,7 +48,7 @@ input[type=range]{accent-color:var(--acid)}
 #start h1{margin:0 0 6px;font:32px/1.1 Georgia,serif;letter-spacing:-.5px}
 #start p{color:#c6cdbd}#start small{display:block;color:#8d988a;margin-top:18px;line-height:1.5}
 #start a{color:var(--acid)}
-#start button{font-size:13px;padding:12px 16px;margin:8px 8px 0 0}
+#start button,#start .btn{font-size:13px;padding:12px 16px;margin:8px 8px 0 0}
 #start .go{background:var(--acid);color:#0b0f0b;border-color:var(--acid)}
 [hidden]{display:none!important}
 body.bare header,body.bare #effects,body.bare #meter,body.bare #code,body.bare #transport{display:none}
@@ -58,10 +60,10 @@ body.bare #library{bottom:3%}
 <header>
   <b>SONOGRAMA · VISUAL DIRECTOR</b>
   <button id="samples" title="Load a few sample photos, a video and a transparent PNG">Sample pictures</button>
-  <button id="add" title="Photos, videos and transparent PNG elements, any number">Add pictures</button>
+  <label class="btn" id="add" for="files" title="Photos, videos and transparent PNG elements, any number">Add pictures</label>
   <input id="files" type="file" accept="image/*,video/*" multiple hidden>
   <button id="libraryButton">Library</button>
-  <button id="audioButton" title="Add one or more audio files; they stay in this browser">Add audio</button>
+  <label class="btn" id="audioButton" for="audioFile" title="Add one or more audio files; they stay in this browser">Add audio</label>
   <input id="audioFile" type="file" accept="audio/*" multiple hidden>
   <button id="micButton" title="Listen to the microphone instead of a file">Microphone</button>
   <label for="scene">Scene</label><select id="scene" title="Keys 1-8 hold a scene, 0 returns to Auto"><option value="-1">Auto</option><option value="0">1 · Full frame</option><option value="1">2 · Panels</option><option value="2">3 · Grid</option><option value="3">4 · Monolith</option><option value="4">5 · Swarm</option><option value="5">6 · Slices</option><option value="6">7 · Echo</option><option value="7">8 · Strobe</option></select>
@@ -90,6 +92,7 @@ body.bare #library{bottom:3%}
   <div class="libHead"><span id="libCounts"></span><button id="libRecut">Find elements again</button><button id="libClose">Close</button></div>
   <h3>Photos and videos</h3><div id="libMedia" class="libGrid"></div>
   <h3>Elements · cut automatically from the photos, or your transparent PNGs · click one to switch it off</h3><div id="libElements" class="libGrid"></div>
+  <h3 id="libBrokenHead" hidden>Files this browser cannot read · convert them to JPEG or H.264 MP4</h3><ul id="libBroken" hidden></ul>
 </section>
 <section id="transport" aria-label="Sound">
   <button id="play" title="Play or pause">▶ Play</button>
@@ -106,7 +109,7 @@ body.bare #library{bottom:3%}
     <h1>Sonograma · visual director</h1>
     <p>An online demo of the projection: it builds scenes from photos, videos and elements cut out of the photos, and plays them with the sound — left and right, attacks, silences and explosions.</p>
     <p>Everything happens in this browser. Your files are not uploaded anywhere and are forgotten when the page closes.</p>
-    <button class="go" id="startSamples">Start with sample pictures and sound</button><button id="startOwn">Use my own photos and videos</button>
+    <button class="go" id="startSamples">Start with sample pictures and sound</button><label class="btn" id="startOwn" for="files">Use my own photos and videos</label>
     <small><b>Add audio</b> loads your own recordings of the piece; the four channels below split it as the four tracks in Sonograma, and switching one on or off drives the picture. Space cuts the sound, H hides the controls, keys 1-8 and Shift+1-6 hold a scene or a look.<br>The full instrument, with the SuperCollider engine, is the <a href="../">Sonograma app for macOS</a>. Visuals by <a href="https://hydra.ojack.xyz">Hydra</a> (AGPL, <a href="HYDRA-LICENSE.txt">licence</a>).</small>
   </div>
 </section>

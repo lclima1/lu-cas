@@ -25,14 +25,17 @@ const plate = document.createElement('canvas'), layer = document.createElement('
 const P = plate.getContext('2d'), E = layer.getContext('2d');
 
 // ---------------------------------------------------------------- library
-const lib = {items: [], photos: [], videos: [], elements: [], byId: new Map(), loaded: false};
+const lib = {items: [], photos: [], videos: [], elements: [], broken: [], byId: new Map(), loaded: false};
 const thumbs = new Map();
 function classify() {
+  // A file is only called unreadable once the browser has actually refused it, never by its
+  // format alone: Chrome plays many .mov files although it says it cannot.
   lib.byId = new Map(lib.items.map(item => [item.id, item]));
-  const on = item => !item.disabled;
+  const on = item => !item.disabled && !item.broken;
   lib.videos = lib.items.filter(item => item.role !== 'element' && item.mime.startsWith('video/') && on(item));
   lib.photos = lib.items.filter(item => item.role !== 'element' && item.mime.startsWith('image/') && !item.alpha && on(item));
   lib.elements = lib.items.filter(item => (item.role === 'element' || item.alpha) && on(item));
+  lib.broken = lib.items.filter(item => item.broken);
   decks.photo = []; decks.element = []; decks.video = [];
 }
 async function refresh() {
@@ -121,7 +124,7 @@ async function addFiles(files) {
     lib.items.push(item);
     classify(); queueCuts(); // each file joins the show as soon as it is saved
   }
-  status(`LIBRARY · ${lib.photos.length} photos · ${lib.videos.length} videos · ${lib.elements.length} elements`);
+  status(summary());
 }
 async function remove(id) { await backend.remove(id); lib.items = lib.items.filter(item => item.id !== id && item.parent !== id); release(id); classify(); }
 async function toggle(id) {
@@ -143,9 +146,18 @@ const BUDGET = 140e6; // pixels kept decoded at once (about 560 MB)
 async function bitmapFrom(blob) {
   try { return await createImageBitmap(blob, {imageOrientation: 'from-image'}); } catch { return createImageBitmap(blob); }
 }
+function viaImage(blob) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(blob), img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); img.naturalWidth ? resolve(img) : reject(Error('empty image')); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(Error('this browser cannot read this image format')); };
+    img.src = url;
+  });
+}
 async function decode(item, maxSide) {
-  const full = await bitmapFrom(await backend.blob(item.id));
-  let draw = full, w = full.width, h = full.height;
+  const blob = await backend.blob(item.id);
+  const full = await bitmapFrom(blob).catch(() => viaImage(blob));
+  let draw = full, w = full.width || full.naturalWidth, h = full.height || full.naturalHeight;
   const s = Math.min(1, maxSide / Math.max(w, h));
   if (s < 1) {
     const c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
@@ -165,7 +177,7 @@ function pump() {
     const [item, maxSide, resolve] = decodeQueue.shift(); decoding++;
     decode(item, maxSide).then(entry => {
       cache.set(item.id, entry); budget += entry.px; evict(); resolve(entry);
-    }).catch(() => { item.broken = true; resolve(null); }).finally(() => { decoding--; pending.delete(item.id); pump(); });
+    }).catch(error => { item.broken = true; item.why = error.message; classify(); resolve(null); }).finally(() => { decoding--; pending.delete(item.id); pump(); });
   }
 }
 function load(item, maxSide) {
@@ -195,7 +207,11 @@ function videoFor(item) {
     Object.assign(el, {muted: true, loop: true, playsInline: true, preload: 'auto'});
     el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
     el.onloadedmetadata = () => { if (el.duration > 6) el.currentTime = rand(0, el.duration - 4); el.play().catch(() => status('VIDEO PAUSED · click Play videos')); };
-    el.onerror = () => { item.broken = true; };
+    el.onerror = () => {
+      item.broken = true;
+      item.why = 'this browser cannot play this video (often HEVC inside .mov)';
+      classify(); status(summary());
+    };
     el.src = backend.url(item.id);
   }
   slot.used = performance.now();
@@ -276,7 +292,8 @@ const elementAsset = () => (lib.elements.length ? asset('element') : null) || as
 const cutQueue = []; let cutting = false, cutTotal = 0, cutDone = 0;
 function queueCuts() {
   for (const item of lib.items) {
-    if (item.role === 'element' || item.alpha || item.cut || item.queued || !item.mime.startsWith('image/') || item.mime === 'image/gif') continue;
+    const kind = item.mime.startsWith('video/') ? 'video' : item.mime.startsWith('image/') && item.mime !== 'image/gif' ? 'photo' : '';
+    if (item.role === 'element' || item.alpha || item.cut || item.queued || item.broken || !kind) continue;
     item.queued = true; cutQueue.push(item); cutTotal++;
   }
   if (!cutting) runCuts();
@@ -285,10 +302,20 @@ async function runCuts() {
   cutting = true;
   while (cutQueue.length) {
     const item = cutQueue.shift();
-    status(`FINDING ELEMENTS ${++cutDone}/${cutTotal} · ${item.name}`);
+    cutDone++;
+    if (item.mime.startsWith('video/')) {  // check the video plays here, and take a frame for the library
+      status(`CHECKING VIDEO ${cutDone}/${cutTotal} · ${item.name}`);
+      try {
+        if (!await checkVideo(item)) status(`CANNOT PLAY ${item.name}: ${item.why}`);
+        Object.assign(item, await backend.update(item.id, {cut: true}));
+      } catch (error) { console.warn('video check', item.name, error); }
+      classify(); await pause(60); continue;
+    }
+    status(`FINDING ELEMENTS ${cutDone}/${cutTotal} · ${item.name}`);
     try {
       const entry = await load(item, 1600);
-      if (entry) {
+      if (!entry) { status(`CANNOT READ ${item.name}: ${item.why || 'unsupported file'}`); await pause(1200); continue; }
+      {
         await pause(30);
         if (item.mime === 'image/png' && hasAlpha(entry)) { Object.assign(item, await backend.update(item.id, {cut: true, alpha: true})); classify(); continue; }
         const blobs = cutOut(entry);
@@ -305,9 +332,41 @@ async function runCuts() {
     await pause(80);
   }
   cutting = false; cutTotal = cutDone = 0;
-  status(`LIBRARY · ${lib.photos.length} photos · ${lib.videos.length} videos · ${lib.elements.length} elements`);
+  status(summary());
 }
+const summary = () => `LIBRARY · ${lib.photos.length} photos · ${lib.videos.length} videos · ${lib.elements.length} elements` +
+  (lib.broken.length ? ` · ${lib.broken.length} UNREADABLE: ${lib.broken.slice(0, 3).map(i => i.name).join(', ')}` : '');
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+function checkVideo(item) {
+  return new Promise(resolve => {
+    const el = document.createElement('video');
+    Object.assign(el, {muted: true, playsInline: true, preload: 'metadata'});
+    el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
+    let settled = false;
+    const finish = ok => {
+      if (settled) return; settled = true;
+      clearTimeout(timer); el.removeAttribute('src'); el.load?.();
+      if (!ok) { item.broken = true; item.why = 'this browser cannot play this video (often HEVC inside .mov)'; }
+      resolve(ok);
+    };
+    const timer = setTimeout(() => finish(true), 12000);   // slow file: let it through
+    el.onerror = () => finish(false);
+    el.onloadedmetadata = () => {
+      if (!el.videoWidth) return finish(false);
+      el.onseeked = () => {   // one frame, small, for the library
+        try {
+          const c = document.createElement('canvas'), scale = 140 / Math.max(el.videoWidth, el.videoHeight);
+          c.width = Math.max(1, Math.round(el.videoWidth * scale)); c.height = Math.max(1, Math.round(el.videoHeight * scale));
+          c.getContext('2d').drawImage(el, 0, 0, c.width, c.height);
+          c.toBlob(blob => { if (blob && !thumbs.has(item.id)) { thumbs.set(item.id, URL.createObjectURL(blob)); D.onThumb?.(); } finish(true); }, 'image/jpeg', .8);
+        } catch { finish(true); }
+      };
+      try { el.currentTime = Math.min(1, (el.duration || 2) / 3); } catch { finish(true); }
+    };
+    el.src = backend.url(item.id);
+    el.load();
+  });
+}
 function hasAlpha(entry) {
   const c = document.createElement('canvas'), s = 80 / Math.max(entry.w, entry.h);
   c.width = Math.max(1, Math.round(entry.w * s)); c.height = Math.max(1, Math.round(entry.h * s));
@@ -870,6 +929,7 @@ const D = window.SonogramaDirector = {
   url: id => backend.url(id), hear, refresh, addFiles, remove, toggle, clearAll, recut, playVideos,
   hasMedia: () => lib.photos.length + lib.videos.length > 0,
   debug: () => ({scene: SCENES[sceneIndex], dark, flash, a: Object.assign({}, a), cells: (S.cells || []).map(c => !!source(c.a)), A: !!source(S.A), B: !!source(S.B), cache: cache.size, pending: pending.size, queue: decodeQueue.length}),
-  counts: () => ({photos: lib.photos.length, videos: lib.videos.length, elements: lib.elements.length, cutting: cutQueue.length + (cutting ? 1 : 0)})
+  counts: () => ({photos: lib.photos.length, videos: lib.videos.length, elements: lib.elements.length, broken: lib.broken.length, cutting: cutQueue.length + (cutting ? 1 : 0)}),
+  summary
 };
 })();

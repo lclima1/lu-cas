@@ -56,7 +56,6 @@ async function samples() {
   const files = await Promise.all(names.map(async ([name, type]) => new File([await (await fetch('samples/' + name)).blob()], name, {type})));
   await add(files);
 }
-$('add').onclick = () => $('files').click();
 $('files').onchange = () => { const files = [...$('files').files]; $('files').value = ''; if (files.length) add(files); };
 $('samples').onclick = () => samples();
 addEventListener('dragover', event => event.preventDefault());
@@ -138,7 +137,6 @@ function buttons() {
   $('loop').classList.toggle('on', player?.loop && !usingMic);
   $('cut').classList.toggle('on', silenced);
 }
-$('audioButton').onclick = () => $('audioFile').click();
 $('audioFile').onchange = () => { const files = [...$('audioFile').files]; $('audioFile').value = ''; if (files.length) addAudio(files); };
 $('micButton').onclick = () => (usingMic ? (stopMic(), choose(song)) : listen());
 $('track').onchange = () => { const value = $('track').value; choose(value === 'mic' ? 'mic' : Number(value)); };
@@ -268,6 +266,9 @@ function renderLibrary() {
   $('libMedia').replaceChildren(...items.filter(i => i.role !== 'element' && !i.alpha).map(i => tile(i, false)));
   $('libElements').replaceChildren(...items.filter(i => i.role === 'element' || i.alpha).map(i => tile(i, true)));
   $('libCounts').textContent = `${c.photos} photos · ${c.videos} videos · ${c.elements} elements${c.cutting ? ` · finding elements in ${c.cutting} photos` : ''}`;
+  const broken = D.lib.broken || [];
+  $('libBrokenHead').hidden = $('libBroken').hidden = !broken.length;
+  $('libBroken').replaceChildren(...broken.map(item => { const li = document.createElement('li'); li.textContent = `${item.name} — ${item.why || 'unsupported file'}`; return li; }));
 }
 D.onThumb = () => { clearTimeout(renderLibrary.t); renderLibrary.t = setTimeout(renderLibrary, 400); };
 setInterval(() => { if (!$('library').hidden && D.counts().cutting) renderLibrary(); }, 2000);
@@ -278,6 +279,6 @@ $('libRecut').onclick = async () => { await D.recut(); renderLibrary(); };
 // ---- start
 listSongs(); buttons();
 $('startSamples').onclick = async () => { $('start').hidden = true; await choose(0); await samples(); };
-$('startOwn').onclick = () => { $('start').hidden = true; audio(); ctx.resume(); $('files').click(); status('ADD PICTURES, THEN ADD AUDIO OR PRESS PLAY'); };
+$('startOwn').onclick = () => { $('start').hidden = true; audio(); ctx.resume(); status('CHOOSE PICTURES · THEN ADD AUDIO OR PRESS PLAY'); };
 status(h ? 'READY' : $('status').textContent);
 }
