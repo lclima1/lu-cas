@@ -520,7 +520,7 @@ const mutedBefore = [null, null, null, null];
 // ---------------------------------------------------------------- stage: camera, light, darkness
 const cam = {punch: 0, shake: 0, x: 0, y: 0};
 const beams = [], pops = [];
-let dark = 0, flash = 0, flashRGB = [1, 1, 1], strobeGate = 1;
+let dark = 0, darkHold = 0, flash = 0, flashRGB = [1, 1, 1], strobeGate = 1;
 function beam(x, color, strength = 1) {
   beams.push({x, angle: rand(-.35, .35), width: rand(.04, .12) * W, color, life: 1, decay: rand(1.4, 2.6), strength});
   if (beams.length > 14) beams.shift();
@@ -777,7 +777,7 @@ function frame(now) {
   if (!scene || (manual >= 0 && sceneIndex !== manual % scenes.length)) enter(choose(manual));
   for (const e of events.splice(0)) {
     if (e.type === 'impact') {
-      flash = 1; flashRGB = Math.random() < .6 ? [1, 1, 1] : color(); cam.punch = .14; cam.shake = 1; dark = 0;
+      flash = 1; flashRGB = Math.random() < .6 ? [1, 1, 1] : color(); cam.punch = .14; cam.shake = 1; dark = 0; darkHold = 0;
       for (let k = 0; k < 4; k++) beam(clamp(W * (.5 + e.pan * .45) + rand(-.2, .2) * W, 0, W), Math.random() < .5 ? color() : [1, 1, 1], 1);
       if (manual < 0 && clock - sceneStart > 1.5) enter(choose(-1)); else scene.cut?.(true);
       chooseLook(true);
@@ -790,16 +790,17 @@ function frame(now) {
     } else if (e.type === 'drop') {
       dark = 1; flash = 0; // sudden silence: hard blackout
     } else if (e.type === 'unmute') {
-      flash = .8; flashRGB = TRACK_RGB[e.track]; cam.punch = .1; scene.cut?.(true);
+      flash = .9; flashRGB = TRACK_RGB[e.track]; cam.punch = .12; dark = 0; darkHold = 0; scene.cut?.(true);
       beam(W * (.2 + .2 * e.track), TRACK_RGB[e.track], 1);
     } else if (e.type === 'mute') {
-      dark = Math.max(dark, .7); scene.cut?.(false);
+      darkHold = .45; scene.cut?.(false); // a channel switched off: a short blackout, whatever the frame rate
     }
   }
   if (manual < 0 && clock - sceneStart > sceneDur + 4) enter(choose(-1)); // no attack came: move on anyway
   // Silence darkens slowly; a sudden drop has already gone black.
-  const targetDark = a.silent ? mix(.5, .8, a.silence) - (a.silence > .9 ? .12 * (1 + Math.sin(real * 1.3)) / 2 : 0) : 0;
-  dark += (targetDark - dark) * Math.min(1, dt * (a.silent ? .9 : 9));
+  darkHold = Math.max(0, darkHold - dt);
+  const targetDark = a.silent ? mix(.5, .8, a.silence) - (a.silence > .9 ? .12 * (1 + Math.sin(real * 1.3)) / 2 : 0) : (darkHold > 0 ? .78 : 0);
+  dark += (targetDark - dark) * Math.min(1, dt * (a.silent ? .9 : darkHold > 0 ? 14 : 6));
   if (ended()) dark = Math.min(1, dark + dt);
   cam.punch *= Math.exp(-dt * 7); cam.shake *= Math.exp(-dt * 5); flash *= Math.exp(-dt * 7);
   cam.x = (Math.random() - .5) * cam.shake * W * .03; cam.y = (Math.random() - .5) * cam.shake * H * .03;

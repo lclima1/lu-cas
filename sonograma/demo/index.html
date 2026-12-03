@@ -5,7 +5,7 @@
 <link rel="icon" href="../apple-touch-icon.png">
 <style>
 :root{color-scheme:dark;--acid:#d6f278;--ink:#ecf0df;--bg:#030406;--line:#384232;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
-*{box-sizing:border-box}
+*{box-sizing:border-box;min-width:0}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:12px var(--mono)}
 #hydra{position:fixed;inset:0;width:100vw;height:100vh;display:block}
 header{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;background:#030406c9;letter-spacing:.5px}
@@ -15,13 +15,24 @@ label{color:#a8b2a5}
 button,select{font:11px var(--mono);color:var(--ink);background:#142017;border:1px solid var(--line);border-radius:3px;padding:8px 10px;cursor:pointer}
 button:hover,select:hover,button:focus-visible,select:focus-visible{border-color:var(--acid);outline:none}
 button.on{border-color:var(--acid);color:var(--acid)}
-#effects{position:fixed;z-index:3;left:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:8px 16px;padding:12px 14px;background:#030406d8;border:1px solid var(--line);border-radius:4px}
-#effects label{display:grid;gap:4px}#effects input{width:100%;accent-color:var(--acid)}
-#meter{position:fixed;z-index:3;right:14px;bottom:14px;width:260px;padding:10px 12px;background:#030406d8;border:1px solid var(--line);border-radius:4px;line-height:1.7}
+input[type=range]{accent-color:var(--acid)}
+#transport{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 14px 12px;background:#030406e8;border-top:1px solid var(--line)}
+#transport #seek{flex:1 1 180px;min-width:120px}
+#time{color:#a8b2a5;white-space:nowrap}
+#channels{display:flex;gap:8px;margin-left:auto}
+.ch{display:grid;grid-template-columns:auto 56px;grid-template-rows:auto 3px;gap:3px 6px;align-items:center}
+.ch button{padding:5px 8px;border-color:#2a3326}
+.ch button.live{border-color:var(--c);color:var(--c)}
+.ch input{width:56px;margin:0}
+.ch i{grid-column:1/3;display:block;height:3px;background:#1b2419}
+.ch i b{display:block;height:100%;width:0;background:var(--c)}
+#effects{position:fixed;z-index:3;left:14px;bottom:calc(var(--tr,76px) + 10px);display:grid;grid-template-columns:repeat(3,minmax(110px,1fr));gap:8px 16px;padding:12px 14px;background:#030406d8;border:1px solid var(--line);border-radius:4px}
+#effects label{display:grid;gap:4px}#effects input{width:100%}
+#meter{position:fixed;z-index:3;right:14px;bottom:calc(var(--tr,76px) + 10px);width:240px;padding:10px 12px;background:#030406d8;border:1px solid var(--line);border-radius:4px;line-height:1.7}
 .bar{height:4px;background:#1b2419;margin:2px 0 6px}.bar i{display:block;height:100%;background:var(--acid);width:0}
 #panPos{position:relative;height:10px;background:#1b2419;margin-top:2px}#panPos i{position:absolute;top:0;bottom:0;width:4px;left:50%;background:var(--acid)}
-#code{position:fixed;z-index:3;left:3%;right:3%;bottom:3%;height:52vh;margin:0;padding:14px 18px;overflow:auto;background:#030406e8;border:1px solid var(--line);border-radius:5px;white-space:pre-wrap;font:12px/1.5 var(--mono)}
-#library{position:fixed;z-index:4;top:64px;left:3%;right:3%;bottom:3%;overflow:auto;padding:14px 18px;background:#030406f2;border:1px solid var(--line);border-radius:5px}
+#code{position:fixed;z-index:3;left:3%;right:3%;bottom:calc(var(--tr,76px) + 10px);height:42vh;margin:0;padding:14px 18px;overflow:auto;background:#030406e8;border:1px solid var(--line);border-radius:5px;white-space:pre-wrap;font:12px/1.5 var(--mono)}
+#library{position:fixed;z-index:4;top:64px;left:3%;right:3%;bottom:calc(var(--tr,76px) + 10px);overflow:auto;padding:14px 18px;background:#030406f2;border:1px solid var(--line);border-radius:5px}
 .libHead{display:flex;align-items:center;gap:10px}.libHead span{flex:1;color:var(--acid)}
 #library h3{margin:14px 0 8px;font:10px var(--mono);letter-spacing:1px;color:#a8b2a5;text-transform:uppercase}
 .libGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
@@ -31,30 +42,30 @@ button.on{border-color:var(--acid);color:var(--acid)}
 .tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:2px 4px;background:#030406c0;font-size:9px;color:#a8b2a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile button{position:absolute;top:2px;right:2px;padding:1px 6px;opacity:0;background:#030406d0}.tile:hover button{opacity:1}.tile.off{opacity:.25}
 #start{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 40%,#16200f 0,#030406 70%)}
-#start div{max-width:620px;font:15px/1.6 var(--mono)}
+#start div{max-width:640px;font:15px/1.6 var(--mono)}
 #start h1{margin:0 0 6px;font:32px/1.1 Georgia,serif;letter-spacing:-.5px}
 #start p{color:#c6cdbd}#start small{display:block;color:#8d988a;margin-top:18px;line-height:1.5}
 #start a{color:var(--acid)}
 #start button{font-size:13px;padding:12px 16px;margin:8px 8px 0 0}
 #start .go{background:var(--acid);color:#0b0f0b;border-color:var(--acid)}
 [hidden]{display:none!important}
-body.bare header,body.bare #effects,body.bare #meter,body.bare #code{display:none}
-@media(max-width:760px){#effects{grid-template-columns:1fr 1fr;right:14px}#meter{display:none}#status{max-width:100%;margin-left:0}}
+body.bare header,body.bare #effects,body.bare #meter,body.bare #code,body.bare #transport{display:none}
+body.bare #library{bottom:3%}
+@media(max-width:860px){#meter{display:none}#channels{margin-left:0}#effects{grid-template-columns:1fr 1fr}#status{max-width:100%;margin-left:0}}
 </style></head>
 <body>
 <canvas id="hydra" aria-label="Visual output"></canvas>
 <header>
   <b>SONOGRAMA · VISUAL DIRECTOR</b>
   <button id="samples" title="Load a few sample photos, a video and a transparent PNG">Sample pictures</button>
-  <button id="add" title="Photos, videos and transparent PNG elements, any number">Add files</button>
+  <button id="add" title="Photos, videos and transparent PNG elements, any number">Add pictures</button>
   <input id="files" type="file" accept="image/*,video/*" multiple hidden>
   <button id="libraryButton">Library</button>
+  <button id="audioButton" title="Add one or more audio files; they stay in this browser">Add audio</button>
+  <input id="audioFile" type="file" accept="audio/*" multiple hidden>
+  <button id="micButton" title="Listen to the microphone instead of a file">Microphone</button>
   <label for="scene">Scene</label><select id="scene" title="Keys 1-8 hold a scene, 0 returns to Auto"><option value="-1">Auto</option><option value="0">1 · Full frame</option><option value="1">2 · Panels</option><option value="2">3 · Grid</option><option value="3">4 · Monolith</option><option value="4">5 · Swarm</option><option value="5">6 · Slices</option><option value="6">7 · Echo</option><option value="7">8 · Strobe</option></select>
   <label for="look">Look</label><select id="look" title="Shift+1-6 hold a look, Shift+0 returns to Auto"><option value="-1">Auto</option><option value="0">1 · Natural</option><option value="1">2 · Full colour</option><option value="2">3 · Monochrome</option><option value="3">4 · Duotone</option><option value="4">5 · Thermal</option><option value="5">6 · Elements</option></select>
-  <label for="sound">Sound</label><select id="sound"><option value="demo">Sample track</option><option value="file">My audio file…</option><option value="mic">Microphone</option></select>
-  <input id="audioFile" type="file" accept="audio/*" hidden>
-  <button id="play">Play</button>
-  <button id="cut" title="Space: cut the sound (sudden silence), press again for the explosion">Cut sound · Space</button>
   <button id="fxButton">Effects</button>
   <button id="codeButton">Code</button>
   <label for="quality">Quality</label><select id="quality" title="Lower it if the picture stutters"><option value="high">High</option><option value="fast">Fast</option></select>
@@ -80,13 +91,23 @@ body.bare header,body.bare #effects,body.bare #meter,body.bare #code{display:non
   <h3>Photos and videos</h3><div id="libMedia" class="libGrid"></div>
   <h3>Elements · cut automatically from the photos, or your transparent PNGs · click one to switch it off</h3><div id="libElements" class="libGrid"></div>
 </section>
+<section id="transport" aria-label="Sound">
+  <button id="play" title="Play or pause">▶ Play</button>
+  <select id="track" title="Choose the sound"></select>
+  <span id="time">0:00 / 0:00</span>
+  <input id="seek" type="range" min="0" max="1000" value="0" title="Position">
+  <button id="loop" class="on" title="Play again at the end">Loop</button>
+  <label for="vol">Vol</label><input id="vol" type="range" min="0" max="1" step="0.01" value="1" style="width:70px">
+  <button id="cut" title="Space: cut the sound, press again for the explosion">Cut · Space</button>
+  <div id="channels" aria-label="Four channels, as the tracks in Sonograma"></div>
+</section>
 <section id="start">
   <div>
     <h1>Sonograma · visual director</h1>
     <p>An online demo of the projection: it builds scenes from photos, videos and elements cut out of the photos, and plays them with the sound — left and right, attacks, silences and explosions.</p>
     <p>Everything happens in this browser. Your files are not uploaded anywhere and are forgotten when the page closes.</p>
     <button class="go" id="startSamples">Start with sample pictures and sound</button><button id="startOwn">Use my own photos and videos</button>
-    <small>Then choose the sound: the sample track, your own audio file (a recording of the piece), or the microphone. Space cuts the sound; H hides the controls; keys 1-8 and Shift+1-6 hold a scene or a look.<br>The full instrument, with the SuperCollider engine, is the <a href="../">Sonograma app for macOS</a>. Visuals by <a href="https://hydra.ojack.xyz">Hydra</a> (AGPL, <a href="HYDRA-LICENSE.txt">licence</a>).</small>
+    <small><b>Add audio</b> loads your own recordings of the piece; the four channels below split it as the four tracks in Sonograma, and switching one on or off drives the picture. Space cuts the sound, H hides the controls, keys 1-8 and Shift+1-6 hold a scene or a look.<br>The full instrument, with the SuperCollider engine, is the <a href="../">Sonograma app for macOS</a>. Visuals by <a href="https://hydra.ojack.xyz">Hydra</a> (AGPL, <a href="HYDRA-LICENSE.txt">licence</a>).</small>
   </div>
 </section>
 <script src="hydra-synth.js"></script>
