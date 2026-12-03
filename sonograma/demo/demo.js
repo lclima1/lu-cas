@@ -7,7 +7,7 @@
 {
 const $ = id => document.getElementById(id);
 const D = window.SonogramaDirector;
-const status = text => { $('status').textContent = text; };
+const status = text => { $('status').textContent = text; const s = $('startStatus'); if (s) s.textContent = text; };
 const CHANNELS = [
   {name: 'Low', color: '#d6f278', band: [0, 220]},
   {name: 'Low mid', color: '#83d6ff', band: [220, 900]},
@@ -56,7 +56,7 @@ async function samples() {
   const files = await Promise.all(names.map(async ([name, type]) => new File([await (await fetch('samples/' + name)).blob()], name, {type})));
   await add(files);
 }
-$('files').onchange = () => { const files = [...$('files').files]; $('files').value = ''; if (files.length) add(files); };
+$('files').onchange = () => { const files = [...$('files').files]; $('files').value = ''; if (files.length) { enter(); add(files); } };
 $('samples').onclick = () => samples();
 addEventListener('dragover', event => event.preventDefault());
 addEventListener('drop', event => {
@@ -232,6 +232,7 @@ setInterval(() => {
 // ---- controls
 $('scene').onchange = () => { v.sceneMode = Number($('scene').value); };
 $('look').onchange = () => { v.lookMode = Number($('look').value); };
+$('pace').onchange = () => { v.pace = Number($('pace').value); };
 for (const input of document.querySelectorAll('#effects input')) input.oninput = () => { for (const t of tracks) t[input.dataset.key] = Number(input.value); };
 $('fxButton').onclick = () => { $('effects').hidden = !$('effects').hidden; $('fxButton').classList.toggle('on', !$('effects').hidden); };
 $('codeButton').onclick = () => { $('code').hidden = !$('code').hidden; $('codeButton').classList.toggle('on', !$('code').hidden); };
@@ -278,7 +279,10 @@ $('libRecut').onclick = async () => { await D.recut(); renderLibrary(); };
 
 // ---- start
 listSongs(); buttons();
-$('startSamples').onclick = async () => { $('start').hidden = true; await choose(0); await samples(); };
-$('startOwn').onclick = () => { $('start').hidden = true; audio(); ctx.resume(); status('CHOOSE PICTURES · THEN ADD AUDIO OR PRESS PLAY'); };
+const enter = () => { $('start').hidden = true; try { audio(); ctx.resume(); } catch {} };
+$('startSamples').onclick = async () => { try { enter(); await choose(0); await samples(); } catch (error) { $('start').hidden = false; status('COULD NOT START: ' + error.message); } };
+// The file dialog opens through the label; the start screen stays until files arrive, so nothing hides the control mid-click.
+$('startOwn').addEventListener('click', () => { try { audio(); ctx.resume(); } catch {} status('CHOOSE PICTURES AND VIDEOS'); });
+$('startEmpty').onclick = () => { enter(); status('ADD PICTURES, THEN AUDIO OR PRESS PLAY'); };
 status(h ? 'READY' : $('status').textContent);
 }

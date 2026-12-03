@@ -51,6 +51,8 @@ input[type=range]{accent-color:var(--acid)}
 #start button,#start .btn{font-size:13px;padding:12px 16px;margin:8px 8px 0 0}
 #start .go{background:var(--acid);color:#0b0f0b;border-color:var(--acid)}
 [hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;left:0;top:0}
+#startStatus{display:block;min-height:1.4em;margin-top:12px;color:var(--acid);font-size:12px}
 body.bare header,body.bare #effects,body.bare #meter,body.bare #code,body.bare #transport{display:none}
 body.bare #library{bottom:3%}
 @media(max-width:860px){#meter{display:none}#channels{margin-left:0}#effects{grid-template-columns:1fr 1fr}#status{max-width:100%;margin-left:0}}
@@ -61,13 +63,13 @@ body.bare #library{bottom:3%}
   <b>SONOGRAMA · VISUAL DIRECTOR</b>
   <button id="samples" title="Load a few sample photos, a video and a transparent PNG">Sample pictures</button>
   <label class="btn" id="add" for="files" title="Photos, videos and transparent PNG elements, any number">Add pictures</label>
-  <input id="files" type="file" accept="image/*,video/*" multiple hidden>
+  <input id="files" class="vh" type="file" accept="image/*,video/*" multiple>
   <button id="libraryButton">Library</button>
   <label class="btn" id="audioButton" for="audioFile" title="Add one or more audio files; they stay in this browser">Add audio</label>
-  <input id="audioFile" type="file" accept="audio/*" multiple hidden>
+  <input id="audioFile" class="vh" type="file" accept="audio/*" multiple>
   <button id="micButton" title="Listen to the microphone instead of a file">Microphone</button>
   <label for="scene">Scene</label><select id="scene" title="Keys 1-8 hold a scene, 0 returns to Auto"><option value="-1">Auto</option><option value="0">1 · Full frame</option><option value="1">2 · Panels</option><option value="2">3 · Grid</option><option value="3">4 · Monolith</option><option value="4">5 · Swarm</option><option value="5">6 · Slices</option><option value="6">7 · Echo</option><option value="7">8 · Strobe</option></select>
-  <label for="look">Look</label><select id="look" title="Shift+1-6 hold a look, Shift+0 returns to Auto"><option value="-1">Auto</option><option value="0">1 · Natural</option><option value="1">2 · Full colour</option><option value="2">3 · Monochrome</option><option value="3">4 · Duotone</option><option value="4">5 · Thermal</option><option value="5">6 · Elements</option></select>
+  <label for="pace" title="How fast things happen: scene changes, motion and video speed">Pace</label><select id="pace" title="How fast things happen: scene changes, motion and video speed"><option value="0.4">Slow</option><option value="0.7">Calm</option><option value="1" selected>Normal</option><option value="1.6">Fast</option><option value="2.4">Frantic</option></select><label for="look">Look</label><select id="look" title="Shift+1-6 hold a look, Shift+0 returns to Auto"><option value="-1">Auto</option><option value="0">1 · Natural</option><option value="1">2 · Full colour</option><option value="2">3 · Monochrome</option><option value="3">4 · Duotone</option><option value="4">5 · Thermal</option><option value="5">6 · Elements</option></select>
   <button id="fxButton">Effects</button>
   <button id="codeButton">Code</button>
   <label for="quality">Quality</label><select id="quality" title="Lower it if the picture stutters"><option value="high">High</option><option value="fast">Fast</option></select>
@@ -109,7 +111,7 @@ body.bare #library{bottom:3%}
     <h1>Sonograma · visual director</h1>
     <p>An online demo of the projection: it builds scenes from photos, videos and elements cut out of the photos, and plays them with the sound — left and right, attacks, silences and explosions.</p>
     <p>Everything happens in this browser. Your files are not uploaded anywhere and are forgotten when the page closes.</p>
-    <button class="go" id="startSamples">Start with sample pictures and sound</button><label class="btn" id="startOwn" for="files">Use my own photos and videos</label>
+    <button class="go" id="startSamples">Start with sample pictures and sound</button><label class="btn" id="startOwn" for="files">Use my own photos and videos</label><button id="startEmpty">Enter without pictures</button><span id="startStatus" role="status"></span>
     <small><b>Add audio</b> loads your own recordings of the piece; the four channels below split it as the four tracks in Sonograma, and switching one on or off drives the picture. Space cuts the sound, H hides the controls, keys 1-8 and Shift+1-6 hold a scene or a look.<br>The full instrument, with the SuperCollider engine, is the <a href="../">Sonograma app for macOS</a>. Visuals by <a href="https://hydra.ojack.xyz">Hydra</a> (AGPL, <a href="HYDRA-LICENSE.txt">licence</a>).</small>
   </div>
 </section>

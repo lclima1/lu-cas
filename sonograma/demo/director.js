@@ -829,7 +829,10 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(.1, (now - last) / 1000); last = now;
   if (!v || !active()) return;
-  clock += dt * (1 - (fxTrack('freeze') * .9)); real = now / 1000;
+  const pace = clamp(Number(v.pace) || 1, .25, 3);
+  clock += dt * pace * (1 - (fxTrack('freeze') * .9)); real = now / 1000;
+  const rate = clamp(pace, .5, 2.5);
+  for (const p of pool) if (p.el && Math.abs(p.el.playbackRate - rate) > .01) { try { p.el.playbackRate = rate; } catch {} }
   listen(dt);
   // Scene changes: manual choice, an impact, or the scene's time running out on an attack.
   const manual = v.sceneMode ?? -1;
