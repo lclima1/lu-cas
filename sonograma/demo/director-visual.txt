@@ -1,0 +1,55 @@
+// SONOGRAMA · Hydra · Director
+// director.js reads the sound and the whole library, then composes two pictures every frame:
+//   s0  photos and videos, stage light (scene: v.a.scene)
+//   s1  cut-out elements and photo cards, transparent
+// This code grades and breaks them with the sound:
+//   v.a     level, left, right, pan (-1 left … +1 right), onset, impact, silence, bright, noise
+//   v.fx    trail, warp, split, pixel, posterize, flash, contrast (from the scene, the sound and the track controls)
+//   v.lookW weights of six colour looks, crossfaded by the director:
+//           natural · full colour · monochrome · duotone (v.duo) · thermal · elements
+
+const A = () => v.a, F = () => v.fx, look = k => () => v.lookW[k];
+const duo = k => () => v.duo[k];
+
+// 1 · o2 — the pictures, colour channels pulled apart on attacks
+h.src(h.s0).scrollX(() => F().split).r().color(1, 0, 0)
+  .add(h.src(h.s0).g().color(0, 1, 0))
+  .add(h.src(h.s0).scrollX(() => -F().split).b().color(0, 0, 1))
+  .out(h.o2);
+
+// 2 · o3 — six colour looks, mixed by weight
+const picture = () => h.src(h.o2);
+const grey = () => picture().saturate(0);
+const bent = () => picture().modulate(h.noise(() => 2 + A().bright * 5, 0.2), () => 0.03 + A().level * 0.1 + A().onset * 0.06);
+const bright = () => bent().saturate(0).thresh(() => 0.6 - A().level * 0.15, 0.08);
+h.solid(0, 0, 0)
+  .add(picture().contrast(() => F().contrast).saturate(1.3), look(0))
+  .add(picture().hue(() => v.time * 0.03 + A().bright * 0.5 + A().impact * 0.3).saturate(1.7).contrast(1.15), look(1))
+  .add(grey().contrast(() => 1.5 + A().level * 0.8), look(2))
+  .add(grey().contrast(1.3).color(duo(3), duo(4), duo(5))
+    .add(grey().contrast(1.3).invert().color(duo(0), duo(1), duo(2))), look(3))
+  .add(grey().colorama(() => 0.5 + A().bright * 0.25 + v.time * 0.01).saturate(1.5), look(4))
+  .add(picture().contrast(1.15).mult(bright().invert())
+    .add(bent().pixelate(() => 90 + A().noise * 400, () => 50 + A().noise * 230).saturate(1.6).mult(bright())), look(5))
+  .posterize(() => F().posterize, 0.6)
+  .out(h.o3);
+
+// 3 · o1 — feedback trails, warp, pixels, and the elements layered on top
+h.src(h.o1)
+  .scale(() => 1.006 + A().level * 0.012 + A().onset * 0.02)
+  .modulate(h.noise(2, 0.1), () => 0.002 + F().warp * 0.02)
+  .blend(h.src(h.o3)
+      .modulate(h.noise(() => 1.5 + A().bright * 6, 0.15), () => F().warp)
+      .pixelate(() => F().pixel, () => F().pixel * innerHeight / innerWidth)
+      .layer(h.src(h.s1)
+        .saturate(() => 1 - v.lookW[2] * 0.9)
+        .hue(() => v.lookW[1] * (v.time * 0.03 + A().bright * 0.5))
+        .modulate(h.noise(4, 0.3), () => F().elementWarp)),
+    () => 1 - F().trail)
+  .out(h.o1);
+
+// 4 · o0 — stage flash and strobe
+h.solid(0, 0, 0)
+  .add(h.src(h.o1), () => F().gain)
+  .add(h.solid(() => F().flashRGB[0], () => F().flashRGB[1], () => F().flashRGB[2]), () => F().flash)
+  .out(h.o0);
