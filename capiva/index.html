@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capiva (beta) · Lucas Correia Lima</title>
+  <meta name="description" content="Capiva: a guitar book with a companion app, in development. A small preview." />
+  <style>
+    :root {
+      --bg: #000000;
+      --text: #f5f5f5;
+      --muted: #9d9d9d;
+      --line: #232323;
+      --soft: #0d0d0d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Courier New", Courier, monospace;
+      line-height: 1.6;
+      letter-spacing: -0.02em;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 56px 24px 90px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 34px;
+      margin-bottom: 52px;
+    }
+
+    .topline {
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 24px;
+    }
+
+h1 {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  font-weight: 400;
+  margin: 0 0 18px;
+  max-width: 900px;
+}
+    .subtitle {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    nav {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.95rem;
+    }
+
+    nav a,
+    a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--text);
+    }
+
+    nav a:hover,
+    a:hover {
+      color: var(--muted);
+      border-bottom-color: var(--muted);
+    }
+
+    section {
+      border-bottom: 1px solid var(--line);
+      padding: 42px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr;
+      gap: 34px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .content p:first-child {
+      margin-top: 0;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 1rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      font-weight: 400;
+      font-size: 1.05rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      padding: 22px;
+      min-height: 190px;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    ul {
+      margin-top: 0;
+      padding-left: 1.2rem;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .download-list li {
+      margin-bottom: 22px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .video {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      padding: 14px;
+    }
+
+    .video iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    .video p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 12px 0 0;
+    }
+
+    footer {
+      padding-top: 34px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .typebar::after {
+      content: "_";
+      animation: blink 1s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      0%, 45% { opacity: 1; }
+      46%, 100% { opacity: 0; }
+    }
+
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      section {
+        padding: 32px 0;
+      }
+
+      .page {
+        padding-top: 36px;
+      }
+    }
+
+    .headline {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .mark {
+      width: 72px;
+      height: 72px;
+      flex: none;
+      border-radius: 18px;
+    }
+
+    @media (max-width: 500px) {
+      .mark {
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+      }
+    }
+      .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:start}
+    .shots a{border:0}
+    .shots img,.cover{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);padding:10px}
+    .cover{max-width:260px;padding:0}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="topline"><a href="/">Lucas Correia Lima</a> / book and app</div>
+      <h1 class="typebar">Capiva (beta)</h1>
+      <p class="subtitle">A guitar book you can play with. Capy the capybara travels the world: each chapter visits a place, with its music, a story and a quiz. The companion app listens while you play. Learning with a teacher remains essential. Work in progress; versions for electric guitar and ukulele are planned.</p>
+    </header>
+    <section class="grid">
+      <div class="label">01 / app</div>
+      <div class="content">
+        <h2>Try it</h2>
+        <p><a href="try/">Open the preview (chapters 1 and 2)</a></p>
+        <div class="shots"><a href="img/app-lesson.webp" target="_blank" rel="noopener"><img src="img/app-lesson.webp" alt="A lesson in the Capiva app: Capy, the staff and the guitar neck" loading="lazy"></a></div>
+      </div>
+    </section>
+    <section class="grid">
+      <div class="label">02 / book</div>
+      <div class="content">
+        <h2>A few pages</h2>
+        <p><img class="cover" src="img/cover.webp" alt="Cover of Capiva, Guitar, Book 1"></p>
+        <div class="shots"><a href="img/page-brazil.webp" target="_blank" rel="noopener"><img src="img/page-brazil.webp" alt="Book page: Capy's journey starts in Brazil" loading="lazy"></a><a href="img/page-first-note.webp" target="_blank" rel="noopener"><img src="img/page-first-note.webp" alt="Book page: the first note, G" loading="lazy"></a><a href="img/page-piece.webp" target="_blank" rel="noopener"><img src="img/page-piece.webp" alt="Book page: Marcha soldado, a duet" loading="lazy"></a></div>
+        <p class="muted">Text, exercises, arrangements and illustrations © Lucas Correia Lima.</p>
+      </div>
+    </section>
+    <section class="grid">
+      <div class="label">03 / contact</div>
+      <div class="content"><p>Teachers and music schools: <a href="mailto:correialimalucas@gmail.com?subject=Capiva%20beta">correialimalucas@gmail.com</a></p></div>
+    </section>
+    <footer><a href="/#app">Back to lu-cas.org</a></footer>
+  </main>
+</body>
+</html>
