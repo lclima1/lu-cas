@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucas Correia Lima da Silva</title>
+  <meta name="description" content="Lucas Correia Lima da Silva: musician, music teacher and researcher. Research on music education, a guitar book and app in development, and electroacoustic tools." />
+
+  <style>
+    :root {
+      --bg: #000000;
+      --text: #f5f5f5;
+      --muted: #9d9d9d;
+      --line: #232323;
+      --soft: #0d0d0d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Courier New", Courier, monospace;
+      line-height: 1.6;
+      letter-spacing: -0.02em;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 56px 24px 90px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 34px;
+      margin-bottom: 52px;
+    }
+
+    .topline {
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 24px;
+    }
+
+h1 {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  font-weight: 400;
+  margin: 0 0 18px;
+  max-width: 900px;
+}
+    .subtitle {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    nav {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.95rem;
+    }
+
+    nav a,
+    a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--text);
+    }
+
+    nav a:hover,
+    a:hover {
+      color: var(--muted);
+      border-bottom-color: var(--muted);
+    }
+
+    section {
+      border-bottom: 1px solid var(--line);
+      padding: 42px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr;
+      gap: 34px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .content p:first-child {
+      margin-top: 0;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 1rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      font-weight: 400;
+      font-size: 1.05rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      padding: 22px;
+      min-height: 190px;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    ul {
+      margin-top: 0;
+      padding-left: 1.2rem;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .download-list li {
+      margin-bottom: 22px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .video {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      padding: 14px;
+    }
+
+    .video iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    .video p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 12px 0 0;
+    }
+
+    footer {
+      padding-top: 34px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .typebar::after {
+      content: "_";
+      animation: blink 1s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      0%, 45% { opacity: 1; }
+      46%, 100% { opacity: 0; }
+    }
+
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      section {
+        padding: 32px 0;
+      }
+
+      .page {
+        padding-top: 36px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <header>
+
+      <div class="topline">
+        MUSICIAN / MUSIC TEACHER / RESEARCHER
+      </div>
+
+      <h1 class="typebar">
+        Lucas Correia Lima da Silva
+      </h1>
+
+      <p class="subtitle">
+        Musician, music teacher and researcher working between music education,
+        critical theory, coloniality, and computational approaches to musical
+        analysis. I also develop apps that support my students’ practice at home.
+      </p>
+
+      <nav>
+        <a href="#profile">Profile</a>
+        <a href="#performance">Performance</a>
+        <a href="#education">Education</a>
+        <a href="#research">Research</a>
+        <a href="#texts">Texts</a>
+        <a href="#app">Apps</a>
+        <a href="#videos">Videos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+    </header>
+
+    <section id="profile" class="grid">
+
+      <div class="label">01 / profile</div>
+
+      <div class="content">
+        <p>
+          My work moves across three connected practices: music making, teaching,
+          and research. As a musician, I play the guitar and compose
+          electroacoustic pieces. As a teacher, I focus on helping students
+          develop confidence, autonomy, and long-term musical growth. As a
+          researcher, I investigate how institutional norms shape musical
+          learning, and how music registers broader historical, cultural, and
+          economic transformations.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="cards">
+
+      <article class="card" id="performance">
+
+        <h3>Musician</h3>
+
+        <p>
+          Guitarist trained at the Mozarteum in Salzburg with Marco Tamayo, with
+          further artistic influence from Fabio Zanon and Elena Casoli.
+          Electroacoustic composition and live coding.
+        </p>
+
+        <a href="#videos">Watch videos</a>
+
+      </article>
+
+      <article class="card" id="education">
+
+        <h3>Music teacher</h3>
+
+        <p>
+          Guitar and electric guitar teacher at Musikschule Steinhausen with a
+          Master’s degree in
+          Music Pedagogy from the Hochschule der Künste Bern. My teaching is
+          informed by constructivist pedagogy, self-efficacy theory, and
+          collaborative learning.
+        </p>
+
+        <a href="#contact">Teaching inquiries</a>
+
+      </article>
+
+      <article class="card" id="musicology">
+
+        <h3>Researcher</h3>
+
+        <p>
+          Research on music education, remote and intercultural learning, musical
+          identity and coloniality, Adorno, Schoenberg, and computational music
+          analysis.
+        </p>
+
+        <a href="#texts">Read texts</a>
+
+      </article>
+
+    </section>
+
+    <section class="grid">
+
+      <div class="label">02 / performance</div>
+
+      <div class="content">
+
+        <p>
+          I studied music theory and guitar performance at the Conservatório
+          Federal de Pelotas in Brazil with Prof. Maurício Machado Nunes.
+          Later, I studied with Prof. Luiz Cláudio Ribas Ferreira in Curitiba
+          before continuing my musical education at the Universidade Federal
+          do Rio Grande do Sul, where I studied with Prof. Paulo Inda
+          and Prof. Marcos Vinícius Araújo.
+        </p>
+
+        <p>
+          During this period, I also took private lessons with Prof. Fabio Zanon
+          and participated in festivals and competitions across South America.
+          I received several prizes, including 3rd prize at the Peru International
+          Guitar Competition (2015), 1st prize at the Uruguay International Guitar
+          Competition (2015), and the Guitar Coop Award (2017).
+        </p>
+
+        <p>
+          My repertoire includes solo and chamber music by composers from different
+          centuries and countries, including Johann Sebastian Bach, Franz Schubert,
+          Mauro Giuliani, Luigi Legnani, and composers from Latin America and Europe.
+        </p>
+
+      </div>
+
+    </section>
+
+    <section class="grid">
+
+      <div class="label">03 / education</div>
+
+      <div class="content">
+
+        <p>
+          My teaching focuses on technical clarity, musical imagination, and
+          student autonomy. I work with score reading, tablature, chords,
+          harmony, counterpoint, arpeggios, scales, systematic technique,
+          body awareness, sight-reading, performance training, and ear training.
+        </p>
+
+        <p>
+          My pedagogical research explores how technology can connect music schools
+          across different countries, creating spaces for intercultural learning,
+          teacher exchange, and student motivation. This approach is shaped by
+          social learning theory, the development of self-efficacy, and the belief
+          that students learn not only from instruction, but also through observation,
+          collaboration, and performance.
+        </p>
+
+        <p>
+          Online lessons are available by request.
+        </p>
+
+      </div>
+
+    </section>
+
+    <section id="research" class="grid">
+
+      <div class="label">04 / research areas</div>
+
+      <div class="content">
+
+        <ul>
+          <li>Adorno’s concept of <em>Vermittlung</em> and tonal mediation</li>
+          <li>Schoenberg, serialism, and triadic presence</li>
+          <li>Music, monetary instability, inflation, and trust</li>
+          <li>Computational analysis of musical structures</li>
+          <li>Remote music education and intercultural learning</li>
+          <li>Musical identity, coloniality, and institutional norms in music education</li>
+        </ul>
+
+        <p class="muted">Presentation</p>
+        <ul>
+          <li>
+            Computational analysis of triadic events in Schoenberg’s piano works,
+            10th Conference of the RMA Music and Philosophy Study Group, Dublin
+            City University, July 2026
+          </li>
+        </ul>
+
+      </div>
+
+    </section>
+
+    <section id="texts" class="grid">
+
+      <div class="label">05 / texts</div>
+
+      <div class="content">
+
+        <p>
+          Selected essays, drafts, articles, and research materials.
+        </p>
+
+        <ul class="download-list">
+
+          <li>
+            <strong>Musical and Monetary Vermittlung:</strong>
+            Trust, Coherence, and Adorno’s Critique
+            <br />
+            <a href="texts/musical-monetary-vermittlung.pdf"
+               target="_blank"
+               rel="noopener">
+              Read
+            </a>
+          </li>
+
+          <li>
+            <strong>Schoenberg, Adorno, and the Collapse of Vermittlung:</strong>
+            Quantifying the Erosion of Tonal Mediation through Triadic Presence
+            <br />
+            <a href="texts/schoenberg-adorno-triadic-presence.pdf"
+               target="_blank"
+               rel="noopener">
+              Read
+            </a>
+          </li>
+
+          <li>
+            <strong>Fernunterricht:</strong>
+            Wie Technologie Musikschulen auf verschiedenen Kontinenten verbinden kann
+            <br />
+            <a href="texts/fernunterricht-musikschulen.pdf"
+               target="_blank"
+               rel="noopener">
+              Read
+            </a>
+          </li>
+
+        </ul>
+
+        <p class="muted" style="margin-top: 28px;">
+          For full drafts, conference papers, or unpublished materials,
+          please contact me directly by email.
+        </p>
+
+      </div>
+
+    </section>
+
+    <section id="app" class="grid">
+
+      <div class="label">06 / apps</div>
+
+      <div class="content">
+
+        <h2>Capiva <span class="muted">(beta)</span></h2>
+
+        <p>
+          A guitar book with a companion app, in development: playing by ear,
+          reading, and music from many cultures. Versions for electric guitar and
+          ukulele are planned. Learning with a teacher remains essential.
+        </p>
+
+        <p style="margin-bottom: 34px;">
+          <a href="/capiva/">Small preview of the book and app</a>
+        </p>
+
+        <h2>Tactus <span class="muted">(beta)</span></h2>
+
+        <p>
+          A home-practice app for guitar and singing: pulse, chord changes,
+          rhythm reading and singing. In German.
+        </p>
+
+        <p style="margin-bottom: 34px;">
+          <a href="/tactus/">Open Tactus</a>
+        </p>
+
+        <h2>Sonograma</h2>
+
+        <p>
+          An electroacoustic live coding instrument for macOS, with four tracks,
+          autopilot, a live visual projection and output for up to ten channels.
+          Requires Python 3.10 or later and SuperCollider.
+        </p>
+
+        <p style="margin-bottom: 34px;">
+          <a href="/sonograma/">Requirements and download</a>
+          &nbsp; <a href="/sonograma/demo/">Online visual demo</a>
+        </p>
+
+        <h2>Triad Analysis</h2>
+
+        <p>
+          A computational tool developed for the analysis of explicit triadic
+          simultaneities in MusicXML scores. The application was created in
+          connection with research on Schoenberg, Adorno, tonal mediation,
+          and computational approaches to musical analysis.
+        </p>
+
+        <p>
+          <a href="https://triad-analysis.streamlit.app"
+             target="_blank"
+             rel="noopener">
+            Open Triad Analysis App
+          </a>
+        </p>
+
+        <p>
+          <a href="/schoenberg-triads/">
+            View supplementary datasets and source code
+          </a>
+        </p>
+
+        <p class="muted" style="margin-top: 14px;">
+          Built with Python, music21, and Streamlit.
+        </p>
+
+      </div>
+
+    </section>
+
+    <section id="videos" class="grid">
+
+      <div class="label">07 / videos</div>
+
+      <div class="content">
+
+        <p>
+          <a href="https://youtu.be/mDovBY4nuPM" target="_blank" rel="noopener">Elegie</a>,
+          electroacoustic composition (2020)<br />
+          <a href="https://youtu.be/YuY45ItWw4M" target="_blank" rel="noopener">Guitar duo at the Mozarteum</a>,
+          Albéniz and Falla, with Chinnawat Themkumkwun (2020)
+        </p>
+
+        <div class="video-grid">
+
+          <div class="video">
+
+            <iframe
+              src="https://www.youtube.com/embed/ovTUQOPASxs"
+              title="Performance video"
+              allowfullscreen>
+            </iframe>
+
+            <p>Performance / guitar</p>
+
+          </div>
+
+          <div class="video">
+
+            <iframe
+              src="https://www.youtube.com/embed/rSIVQSgBIxE"
+              title="Performance video"
+              allowfullscreen>
+            </iframe>
+
+            <p>Performance / guitar</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section id="contact" class="grid">
+
+      <div class="label">08 / contact</div>
+
+      <div class="content">
+
+        <p>
+          For teaching, performance, research, or collaboration inquiries:
+        </p>
+
+        <p>
+          <a href="mailto:correialimalucas@gmail.com">
+            correialimalucas@gmail.com
+          </a>
+        </p>
+
+      </div>
+
+    </section>
+
+    <footer>
+      © <span id="year"></span> Lucas Correia Lima da Silva
+    </footer>
+
+  </main>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
