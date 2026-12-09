@@ -642,9 +642,8 @@ var W=0,H=0,narrow=false,reduce=!!(window.matchMedia&&window.matchMedia("(prefer
 var mode="space",s=0,w=0,wp=1,hoverIdx=-1,lastHover=-2,inTimer=0,hopTimer=0,hopping=false,hopDip=false,camIdx=0,hopA=null;
 function mod(a,m){return((a%m)+m)%m;}
 function cur(){return mod(s,NS);}
-function hopTween(from,to,dur,then){hopA={from:from,to:to,t0:performance.now(),dur:dur,then:then};}
 function goStage(i){
-  if(mode==="in"){if(i===cur())return;s=i;chime(i,true);body.classList.remove("cin");ui();hopTween(w,0.3,800,function(){camIdx=cur();buildInside(cur());hopTween(w,1,800,null);});return;}
+  if(mode==="in"){if(i===cur())return;s=i;chime(i,true);body.classList.remove("cin");ui();hopA={A:hopA?hopA.B:camIdx,B:cur(),t0:performance.now(),dur:1700,mid:false};return;}
   s=i;enter();
 }
 function step(dir){goStage(mod(cur()+dir,NS));}
@@ -747,16 +746,21 @@ var CM={cx:0,cy:0,cz:0,rx:1,rz:0,ux:0,uy:1,uz:0,fx:0,fy:0,fz:-1,F:500,sx:0,sy:0,
 function sm(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x);}
 function lerp3(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
 var FA=null;
+var hopP=0;
 function setCam(t){
-  var L=LAY[camIdx],c=[L.c[0],L.c[1]+L.hy*L.sc,L.c[2]],n=L.n,a=sm(w/0.55),b=sm((w-0.45)/0.55),dn=2.3;
-  var yo=smx*0.32+Math.sin(t*0.04)*0.06,dX=CBASE[0]-TBASE[0],dZ=(CBASE[2]-TBASE[2])*(narrow?1.12:1),Co=[TBASE[0]+dX*Math.cos(yo)+dZ*Math.sin(yo),CBASE[1]-smy*0.9+Math.sin(t*0.07)*0.08,TBASE[2]-dX*Math.sin(yo)+dZ*Math.cos(yo)],To=TBASE;
-  var Cn=[c[0]+n[0]*dn+smx*0.25,c[1]+0.35-smy*0.15,c[2]+n[2]*dn],Tn=[c[0],c[1],c[2]];
-  var Ci=[c[0]+n[0]*0.1,c[1],c[2]+n[2]*0.1],Ti=[c[0]-n[0],c[1],c[2]-n[2]];
-  var C=lerp3(lerp3(Co,Cn,a),Ci,b),T=lerp3(lerp3(To,Tn,a),Ti,b);
+  var CT=camAt(hopA?hopA.A:camIdx,t),C=CT[0],T=CT[1],a=CT[2],b=CT[3];
+  if(hopA){var CT2=camAt(hopA.B,t);C=lerp3(C,CT2[0],hopP);T=lerp3(T,CT2[1],hopP);}
   var fx=T[0]-C[0],fy=T[1]-C[1],fz=T[2]-C[2],fl=Math.hypot(fx,fy,fz);fx/=fl;fy/=fl;fz/=fl;
   var rx=-fz,rz=fx,rl=Math.hypot(rx,rz)||1;rx/=rl;rz/=rl;
   CM.ux=-rz*fy;CM.uy=rz*fx-rx*fz;CM.uz=rx*fy;CM.cx=C[0];CM.cy=C[1];CM.cz=C[2];CM.fx=fx;CM.fy=fy;CM.fz=fz;CM.rx=rx;CM.rz=rz;
   var fO=narrow?W*1.02:Math.min(W*0.62,H*1.12)*1.35;CM.F=fO*(1+b*0.8)*(1-0.25*a);CM.Zref=10+(2.6-10)*a;CM.sx=W*0.5;CM.sy=H*(0.48+0.02*a);
+}
+function camAt(idx,t){
+  var L=LAY[idx],c=[L.c[0],L.c[1]+L.hy*L.sc,L.c[2]],n=L.n,a=sm(w/0.55),b=sm((w-0.45)/0.55),dn=2.3;
+  var yo=smx*0.32+Math.sin(t*0.04)*0.06,dX=CBASE[0]-TBASE[0],dZ=(CBASE[2]-TBASE[2])*(narrow?1.12:1),Co=[TBASE[0]+dX*Math.cos(yo)+dZ*Math.sin(yo),CBASE[1]-smy*0.9+Math.sin(t*0.07)*0.08,TBASE[2]-dX*Math.sin(yo)+dZ*Math.cos(yo)],To=TBASE;
+  var Cn=[c[0]+n[0]*dn+smx*0.25,c[1]+0.35-smy*0.15,c[2]+n[2]*dn],Tn=[c[0],c[1],c[2]];
+  var Ci=[c[0]+n[0]*0.1,c[1],c[2]+n[2]*0.1],Ti=[c[0]-n[0],c[1],c[2]-n[2]];
+  return [lerp3(lerp3(Co,Cn,a),Ci,b),lerp3(lerp3(To,Tn,a),Ti,b),a,b];
 }
 var PR=[0,0,0];
 function projW(x,y,z){var dx=x-CM.cx,dy=y-CM.cy,dz=z-CM.cz,Z=dx*CM.fx+dy*CM.fy+dz*CM.fz;PR[2]=Z;if(Z<0.3){PR[0]=PR[1]=-9999;return PR;}
@@ -773,7 +777,9 @@ function frame(now){
   if(!running)return;raf=requestAnimationFrame(frame);
   var t=(now-t0)/1000,tm=reduce?t*0.15:t,I0=reduce?1:sm((t-0.15)/2.4);
   smx+=(mx-smx)*0.04;smy+=(my-smy)*0.04;SMX=smx;SMY=smy;energy*=0.955;
-  if(hopA){var k=Math.min(1,(now-hopA.t0)/hopA.dur),e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;w=hopA.from+(hopA.to-hopA.from)*e;if(k>=1){var hf=hopA.then;hopA=null;if(hf)hf();}}
+  if(hopA){var k=Math.min(1,(now-hopA.t0)/hopA.dur),u=0.5-0.5*Math.cos(Math.PI*k);w=1-0.6*Math.sin(Math.PI*u);hopP=u*u*(3-2*u);
+    if(!hopA.mid&&k>=0.5){hopA.mid=true;camIdx=hopA.B;buildInside(hopA.B);}
+    if(k>=1){camIdx=hopA.B;hopA=null;hopP=0;w=1;}}
   else{w+=((mode==="in"?1:0)-w)*0.04;}
   wp+=(1-wp)*0.035;
   setCam(t);
