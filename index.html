@@ -643,7 +643,7 @@ var mode="space",s=0,w=0,wp=1,hoverIdx=-1,lastHover=-2,inTimer=0,hopTimer=0,hopp
 function mod(a,m){return((a%m)+m)%m;}
 function cur(){return mod(s,NS);}
 function goStage(i){
-  if(mode==="in"){if(i===cur())return;s=i;chime(i,true);body.classList.remove("cin");ui();hopA={A:hopA?hopA.B:camIdx,B:cur(),t0:performance.now(),dur:1700,mid:false};return;}
+  if(mode==="in"){if(i===cur())return;s=i;chime(i,true);body.classList.remove("cin");ui();hopA={A:hopA?hopA.B:camIdx,B:cur(),t0:performance.now(),dur:2300,mid:false};return;}
   s=i;enter();
 }
 function step(dir){goStage(mod(cur()+dir,NS));}
