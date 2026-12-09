@@ -1,615 +1,834 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lucas Correia Lima da Silva</title>
-  <meta name="description" content="Lucas Correia Lima da Silva: musician, music teacher and researcher. Research on music education, a guitar book and app in development, and electroacoustic tools." />
-
-  <style>
-    :root {
-      --bg: #000000;
-      --text: #f5f5f5;
-      --muted: #9d9d9d;
-      --line: #232323;
-      --soft: #0d0d0d;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Courier New", Courier, monospace;
-      line-height: 1.6;
-      letter-spacing: -0.02em;
-    }
-
-    .page {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 56px 24px 90px;
-    }
-
-    header {
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 34px;
-      margin-bottom: 52px;
-    }
-
-    .topline {
-      color: var(--muted);
-      font-size: 0.88rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin-bottom: 24px;
-    }
-
-h1 {
-  font-size: 1.2rem;
-  line-height: 1.4;
-  font-weight: 400;
-  margin: 0 0 18px;
-  max-width: 900px;
-}
-    .subtitle {
-      max-width: 760px;
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
-
-    nav {
-      margin-top: 34px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 0.95rem;
-    }
-
-    nav a,
-    a {
-      color: var(--text);
-      text-decoration: none;
-      border-bottom: 1px solid var(--text);
-    }
-
-    nav a:hover,
-    a:hover {
-      color: var(--muted);
-      border-bottom-color: var(--muted);
-    }
-
-    section {
-      border-bottom: 1px solid var(--line);
-      padding: 42px 0;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 2.2fr;
-      gap: 34px;
-    }
-
-    .label {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .content p:first-child {
-      margin-top: 0;
-    }
-
-    h2 {
-      margin: 0 0 20px;
-      font-size: 1rem;
-      font-weight: 400;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    h3 {
-      margin: 0 0 12px;
-      font-weight: 400;
-      font-size: 1.05rem;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      border: 1px solid var(--line);
-      background: var(--soft);
-      padding: 22px;
-      min-height: 190px;
-    }
-
-    .card p {
-      color: var(--muted);
-      margin-bottom: 14px;
-      font-size: 0.95rem;
-    }
-
-    ul {
-      margin-top: 0;
-      padding-left: 1.2rem;
-    }
-
-    li {
-      margin-bottom: 10px;
-    }
-
-    .download-list li {
-      margin-bottom: 22px;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      margin-top: 18px;
-    }
-
-    .video {
-      border: 1px solid var(--line);
-      background: var(--soft);
-      padding: 14px;
-    }
-
-    .video iframe {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 0;
-      display: block;
-      background: #000;
-    }
-
-    .video p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin: 12px 0 0;
-    }
-
-    footer {
-      padding-top: 34px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .typebar::after {
-      content: "_";
-      animation: blink 1s steps(2, start) infinite;
-    }
-
-    @keyframes blink {
-      0%, 45% { opacity: 1; }
-      46%, 100% { opacity: 0; }
-    }
-
-    @media (max-width: 760px) {
-      .grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      section {
-        padding: 32px 0;
-      }
-
-      .page {
-        padding-top: 36px;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Correia Lima da Silva</title>
+<meta name="description" content="Lucas Correia Lima da Silva: musician, music educator and researcher. Classical guitar, electroacoustic works, music education research and apps for practising at home.">
+<meta property="og:title" content="Lucas Correia Lima da Silva">
+<meta property="og:description" content="Lucas Correia Lima da Silva: musician, music educator and researcher. Classical guitar, electroacoustic works, music education research and apps for practising at home.">
+<meta property="og:url" content="https://lu-cas.org/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://lu-cas.org/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--bg:#000;--fg:#f2f2f2;--dim:rgba(242,242,242,.55);--faint:rgba(242,242,242,.16);--sans:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:radial-gradient(ellipse 95% 75% at 50% 62%,#0b1016 0%,#05070a 48%,#000 82%) fixed;color:var(--fg);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}</style>
+<noscript><style>html,body{overflow:auto!important;height:auto!important}#c,#top,#foot,#hud,#cap,#prog,#inside,#back,#vig{display:none!important}#static{position:static;width:auto;height:auto;clip:auto;clip-path:none;white-space:normal;max-width:720px;margin:0 auto;padding:40px 24px;line-height:1.6}#static a{color:inherit}</style></noscript>
 </head>
-
 <body>
-
-  <main class="page">
-
-    <header>
-
-      <div class="topline">
-        MUSICIAN / MUSIC TEACHER / RESEARCHER
-      </div>
-
-      <h1 class="typebar">
-        Lucas Correia Lima da Silva
-      </h1>
-
-      <p class="subtitle">
-        Musician, music teacher and researcher working between music education,
-        critical theory, coloniality, and computational approaches to musical
-        analysis. I also develop apps that support my students’ practice at home.
-      </p>
-
-      <nav>
-        <a href="#profile">Profile</a>
-        <a href="#performance">Performance</a>
-        <a href="#education">Education</a>
-        <a href="#research">Research</a>
-        <a href="#texts">Texts</a>
-        <a href="#app">Apps</a>
-        <a href="#videos">Videos</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
-    </header>
-
-    <section id="profile" class="grid">
-
-      <div class="label">01 / profile</div>
-
-      <div class="content">
-        <p>
-          My work moves across three connected practices: music making, teaching,
-          and research. As a musician, I play the guitar and compose
-          electroacoustic pieces. As a teacher, I focus on helping students
-          develop confidence, autonomy, and long-term musical growth. As a
-          researcher, I investigate how institutional norms shape musical
-          learning, and how music registers broader historical, cultural, and
-          economic transformations.
-        </p>
-      </div>
-
-    </section>
-
-    <section class="cards">
-
-      <article class="card" id="performance">
-
-        <h3>Musician</h3>
-
-        <p>
-          Guitarist trained at the Mozarteum in Salzburg with Marco Tamayo, with
-          further artistic influence from Fabio Zanon and Elena Casoli.
-          Electroacoustic composition and live coding.
-        </p>
-
-        <a href="#videos">Watch videos</a>
-
-      </article>
-
-      <article class="card" id="education">
-
-        <h3>Music teacher</h3>
-
-        <p>
-          Guitar and electric guitar teacher at Musikschule Steinhausen with a
-          Master’s degree in
-          Music Pedagogy from the Hochschule der Künste Bern. My teaching is
-          informed by constructivist pedagogy, self-efficacy theory, and
-          collaborative learning.
-        </p>
-
-        <a href="#contact">Teaching inquiries</a>
-
-      </article>
-
-      <article class="card" id="musicology">
-
-        <h3>Researcher</h3>
-
-        <p>
-          Research on music education, remote and intercultural learning, musical
-          identity and coloniality, Adorno, Schoenberg, and computational music
-          analysis.
-        </p>
-
-        <a href="#texts">Read texts</a>
-
-      </article>
-
-    </section>
-
-    <section class="grid">
-
-      <div class="label">02 / performance</div>
-
-      <div class="content">
-
-        <p>
-          I studied music theory and guitar performance at the Conservatório
-          Federal de Pelotas in Brazil with Prof. Maurício Machado Nunes.
-          Later, I studied with Prof. Luiz Cláudio Ribas Ferreira in Curitiba
-          before continuing my musical education at the Universidade Federal
-          do Rio Grande do Sul, where I studied with Prof. Paulo Inda
-          and Prof. Marcos Vinícius Araújo.
-        </p>
-
-        <p>
-          During this period, I also took private lessons with Prof. Fabio Zanon
-          and participated in festivals and competitions across South America.
-          I received several prizes, including 3rd prize at the Peru International
-          Guitar Competition (2015), 1st prize at the Uruguay International Guitar
-          Competition (2015), and the Guitar Coop Award (2017).
-        </p>
-
-        <p>
-          My repertoire includes solo and chamber music by composers from different
-          centuries and countries, including Johann Sebastian Bach, Franz Schubert,
-          Mauro Giuliani, Luigi Legnani, and composers from Latin America and Europe.
-        </p>
-
-      </div>
-
-    </section>
-
-    <section class="grid">
-
-      <div class="label">03 / education</div>
-
-      <div class="content">
-
-        <p>
-          My teaching focuses on technical clarity, musical imagination, and
-          student autonomy. I work with score reading, tablature, chords,
-          harmony, counterpoint, arpeggios, scales, systematic technique,
-          body awareness, sight-reading, performance training, and ear training.
-        </p>
-
-        <p>
-          My pedagogical research explores how technology can connect music schools
-          across different countries, creating spaces for intercultural learning,
-          teacher exchange, and student motivation. This approach is shaped by
-          social learning theory, the development of self-efficacy, and the belief
-          that students learn not only from instruction, but also through observation,
-          collaboration, and performance.
-        </p>
-
-        <p>
-          Online lessons are available by request.
-        </p>
-
-      </div>
-
-    </section>
-
-    <section id="research" class="grid">
-
-      <div class="label">04 / research areas</div>
-
-      <div class="content">
-
-        <ul>
-          <li>Adorno’s concept of <em>Vermittlung</em> and tonal mediation</li>
-          <li>Schoenberg, serialism, and triadic presence</li>
-          <li>Music, monetary instability, inflation, and trust</li>
-          <li>Computational analysis of musical structures</li>
-          <li>Remote music education and intercultural learning</li>
-          <li>Musical identity, coloniality, and institutional norms in music education</li>
-        </ul>
-
-        <p class="muted">Presentation</p>
-        <ul>
-          <li>
-            Computational analysis of triadic events in Schoenberg’s piano works,
-            10th Conference of the RMA Music and Philosophy Study Group, Dublin
-            City University, July 2026
-          </li>
-        </ul>
-
-      </div>
-
-    </section>
-
-    <section id="texts" class="grid">
-
-      <div class="label">05 / texts</div>
-
-      <div class="content">
-
-        <p>
-          Selected essays, drafts, articles, and research materials.
-        </p>
-
-        <ul class="download-list">
-
-          <li>
-            <strong>Musical and Monetary Vermittlung:</strong>
-            Trust, Coherence, and Adorno’s Critique
-            <br />
-            <a href="texts/musical-monetary-vermittlung.pdf"
-               target="_blank"
-               rel="noopener">
-              Read
-            </a>
-          </li>
-
-          <li>
-            <strong>Schoenberg, Adorno, and the Collapse of Vermittlung:</strong>
-            Quantifying the Erosion of Tonal Mediation through Triadic Presence
-            <br />
-            <a href="texts/schoenberg-adorno-triadic-presence.pdf"
-               target="_blank"
-               rel="noopener">
-              Read
-            </a>
-          </li>
-
-          <li>
-            <strong>Fernunterricht:</strong>
-            Wie Technologie Musikschulen auf verschiedenen Kontinenten verbinden kann
-            <br />
-            <a href="texts/fernunterricht-musikschulen.pdf"
-               target="_blank"
-               rel="noopener">
-              Read
-            </a>
-          </li>
-
-        </ul>
-
-        <p class="muted" style="margin-top: 28px;">
-          For full drafts, conference papers, or unpublished materials,
-          please contact me directly by email.
-        </p>
-
-      </div>
-
-    </section>
-
-    <section id="app" class="grid">
-
-      <div class="label">06 / apps</div>
-
-      <div class="content">
-
-        <h2>Capiva <span class="muted">(beta)</span></h2>
-
-        <p>
-          A guitar book with a companion app, in development: playing by ear,
-          reading, and music from many cultures. Versions for electric guitar and
-          ukulele are planned. Learning with a teacher remains essential.
-        </p>
-
-        <p style="margin-bottom: 34px;">
-          <a href="/capiva/">Small preview of the book and app</a>
-        </p>
-
-        <h2>Tactus <span class="muted">(beta)</span></h2>
-
-        <p>
-          A home-practice app for guitar and singing: pulse, chord changes,
-          rhythm reading and singing. In German.
-        </p>
-
-        <p style="margin-bottom: 34px;">
-          <a href="/tactus/">Open Tactus</a>
-        </p>
-
-        <h2>Sonograma</h2>
-
-        <p>
-          An electroacoustic live coding instrument for macOS, with four tracks,
-          autopilot, a live visual projection and output for up to ten channels.
-          Requires Python 3.10 or later and SuperCollider.
-        </p>
-
-        <p style="margin-bottom: 34px;">
-          <a href="/sonograma/">Requirements and download</a>
-          &nbsp; <a href="/sonograma/demo/">Online visual demo</a>
-        </p>
-
-        <h2>Triad Analysis</h2>
-
-        <p>
-          A computational tool developed for the analysis of explicit triadic
-          simultaneities in MusicXML scores. The application was created in
-          connection with research on Schoenberg, Adorno, tonal mediation,
-          and computational approaches to musical analysis.
-        </p>
-
-        <p>
-          <a href="https://triad-analysis.streamlit.app"
-             target="_blank"
-             rel="noopener">
-            Open Triad Analysis App
-          </a>
-        </p>
-
-        <p>
-          <a href="/schoenberg-triads/">
-            View supplementary datasets and source code
-          </a>
-        </p>
-
-        <p class="muted" style="margin-top: 14px;">
-          Built with Python, music21, and Streamlit.
-        </p>
-
-      </div>
-
-    </section>
-
-    <section id="videos" class="grid">
-
-      <div class="label">07 / videos</div>
-
-      <div class="content">
-
-        <p>
-          <a href="https://youtu.be/mDovBY4nuPM" target="_blank" rel="noopener">Elegie</a>,
-          electroacoustic composition (2020)<br />
-          <a href="https://youtu.be/YuY45ItWw4M" target="_blank" rel="noopener">Guitar duo at the Mozarteum</a>,
-          Albéniz and Falla, with Chinnawat Themkumkwun (2020)
-        </p>
-
-        <div class="video-grid">
-
-          <div class="video">
-
-            <iframe
-              src="https://www.youtube.com/embed/ovTUQOPASxs"
-              title="Performance video"
-              allowfullscreen>
-            </iframe>
-
-            <p>Performance / guitar</p>
-
-          </div>
-
-          <div class="video">
-
-            <iframe
-              src="https://www.youtube.com/embed/rSIVQSgBIxE"
-              title="Performance video"
-              allowfullscreen>
-            </iframe>
-
-            <p>Performance / guitar</p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <section id="contact" class="grid">
-
-      <div class="label">08 / contact</div>
-
-      <div class="content">
-
-        <p>
-          For teaching, performance, research, or collaboration inquiries:
-        </p>
-
-        <p>
-          <a href="mailto:correialimalucas@gmail.com">
-            correialimalucas@gmail.com
-          </a>
-        </p>
-
-      </div>
-
-    </section>
-
-    <footer>
-      © <span id="year"></span> Lucas Correia Lima da Silva
-    </footer>
-
-  </main>
-
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
-
+<main id="static" class="sr">
+<h1>Lucas Correia Lima</h1>
+<p>Musician, music educator and researcher.</p>
+<section><h2>Profile</h2>
+<p>Musician, music educator and researcher working across music education, critical theory, coloniality and computational musical analysis.</p>
+<h3>Musician</h3>
+<p>Classical guitarist trained in Brazil, Austria and Switzerland. He also composes electroacoustic pieces and performs live coding.</p>
+<h3>Music educator</h3>
+<p>Teaches guitar and electric guitar at Musikschule Steinhausen. Master’s in Music Pedagogy from the Hochschule der Künste Bern. He builds apps so his students can keep practising at home.</p>
+<h3>Researcher</h3>
+<p>Music education, coloniality, Adorno, Schoenberg and computational analysis.</p>
+<h3>Contact</h3>
+<p>For teaching, performance, research or collaboration inquiries:</p><p><a href="mailto:correialimalucas@gmail.com">correialimalucas@gmail.com</a></p><p>© Lucas Correia Lima da Silva</p>
+</section>
+<section><h2>Performance</h2>
+<p>Studies in Brazil, Austria and Switzerland; festivals and competitions across South America.</p>
+<h3>Studies</h3>
+<ul><li>Classical guitar<em>Universidade Federal do Rio Grande do Sul, Brazil</em></li><li>Master’s in Performance<em>Mozarteum Salzburg, Austria</em></li><li>Master’s in Music Pedagogy<em>Hochschule der Künste Bern, Switzerland</em></li></ul>
+<h3>Prizes</h3>
+<ul><li>1st prize<em>Uruguay International Guitar Competition · 2015</em></li><li>3rd prize<em>Peru International Guitar Competition · 2015</em></li><li>Guitar Coop Award<em>2017</em></li></ul><p>Festival and competition appearances across South America.</p>
+<h3>Videos</h3>
+<ul><li>Guitar duo at the Mozarteum<em>Albéniz and Falla · with Chinnawat Themkumkwun · 2020</em><a href="https://youtu.be/YuY45ItWw4M">Watch</a></li><li>Guitar performance<em>YouTube</em><a href="https://www.youtube.com/watch?v=ovTUQOPASxs">Watch</a></li><li>Guitar performance<em>YouTube</em><a href="https://www.youtube.com/watch?v=rSIVQSgBIxE">Watch</a></li></ul>
+</section>
+<section><h2>Works</h2>
+<p>Pieces built from historical archives and questions of coloniality, and live coding.</p>
+<h3>Fazendas</h3>
+<p>On the 1896 voyage of the Moravia from Montréal to Santos.</p>
+<h3>Caduti in schiavitù</h3>
+<p>On the 1836 wreck of the Madonna di Montenero and the ransom raised in Ticino.</p>
+<h3>Elegie</h3>
+<p>Electroacoustic work, 2020.</p><a href="https://youtu.be/mDovBY4nuPM">Watch</a>
+<h3>Live coding</h3>
+<p>Performs live with Sonograma, his own live coding instrument for macOS, with output for up to ten channels.</p>
+</section>
+<section><h2>Education</h2>
+<p>Technical clarity, musical imagination and student autonomy.</p>
+<h3>Approach</h3>
+<h4>Clarity, imagination, autonomy</h4><p>Lessons start with listening: students learn to hear a melody and find it on the guitar before they read it, with songs from many cultures.</p>
+<h3>In lessons</h3>
+<div class="chips"><span>Score reading</span><span>Tablature</span><span>Chords</span><span>Harmony</span><span>Counterpoint</span><span>Arpeggios</span><span>Scales</span><span>Systematic technique</span><span>Body awareness</span><span>Sight-reading</span><span>Performance training</span><span>Ear training</span></div>
+<h3>Where</h3>
+<p>Guitar and electric guitar at Musikschule Steinhausen. Online lessons on request.</p><p><a href="mailto:correialimalucas@gmail.com">correialimalucas@gmail.com</a></p>
+<h3>Research on teaching</h3>
+<p>How technology can connect music schools across countries for intercultural learning, teacher exchange and student motivation.</p><p>Grounded in social learning theory and self-efficacy: learning through observation, collaboration and performance.</p><a href="/texts/fernunterricht-musikschulen.pdf">Fernunterricht (PDF)</a>
+<h3>Training</h3>
+<ul><li>Master’s in Music Pedagogy<em>Hochschule der Künste Bern</em></li><li>Master’s in Performance<em>Mozarteum Salzburg</em></li><li>Classical guitar<em>Universidade Federal do Rio Grande do Sul</em></li></ul>
+<h3>Practice at home</h3>
+<p>Capiva and Tactus keep practice going between lessons.</p>
+</section>
+<section><h2>Research</h2>
+<p>Adorno, Schoenberg, music and money, computational analysis, remote education, coloniality.</p>
+<h3>Research areas</h3>
+<ul><li>Adorno’s concept of Vermittlung and tonal mediation</li><li>Schoenberg, serialism and triadic presence</li><li>Music, monetary instability, inflation and trust</li><li>Computational analysis of musical structures</li><li>Remote music education and intercultural learning</li><li>Musical identity, coloniality and institutional norms in music education</li></ul>
+<h3>Presentation</h3>
+<h4>Computational analysis of triadic events in Schoenberg’s piano works</h4><p>10th Conference of the RMA Music and Philosophy Study Group · Dublin City University · July 2026</p><a href="/schoenberg-triads/">Datasets and source code</a>
+<h3>Text · English</h3>
+<h4>Musical and Monetary Vermittlung</h4><p>Trust, Coherence, and Adorno’s Critique</p><a href="/texts/musical-monetary-vermittlung.pdf">Read</a>
+<h3>Text · English</h3>
+<h4>Schoenberg, Adorno, and the Collapse of Vermittlung</h4><p>Quantifying the Erosion of Tonal Mediation through Triadic Presence</p><a href="/texts/schoenberg-adorno-triadic-presence.pdf">Read</a>
+<h3>Text · Deutsch</h3>
+<h4>Fernunterricht</h4><p>Wie Technologie Musikschulen auf verschiedenen Kontinenten verbinden kann</p><a href="/texts/fernunterricht-musikschulen.pdf">Read</a>
+<h3>Drafts</h3>
+<p>Full drafts are available by email.</p><p><a href="mailto:correialimalucas@gmail.com">correialimalucas@gmail.com</a></p>
+</section>
+<section><h2>Apps</h2>
+<p>Tools for practice at home, live electronics and analysis.</p>
+<h3>Capiva · beta</h3>
+<p>A guitar book with a companion app, in development: playing by ear, reading, and music from many cultures. Electric guitar and ukulele versions are planned.</p><a href="/capiva/">Preview</a>
+<h3>Tactus · beta</h3>
+<p>A home-practice app for guitar and singing: pulse, chord changes, rhythm reading and singing. In German.</p><a href="/tactus/">Open Tactus</a>
+<h3>Sonograma</h3>
+<p>An electroacoustic live coding instrument for macOS: four tracks, autopilot, live visual projection and output for up to ten channels.</p><p>Requires Python 3.10+ and SuperCollider.</p><a href="/sonograma/">Requirements and download</a><a href="/sonograma/demo/">Online visual demo</a>
+<h3>Triad Analysis</h3>
+<p>Analyses explicit triadic simultaneities in MusicXML scores. Built with Python, music21 and Streamlit.</p><a href="https://triad-analysis.streamlit.app">Open the app</a><a href="/schoenberg-triads/">Datasets and code</a>
+</section>
+</main>
+
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="vig"></div>
+<style>
+#foot{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:18;display:flex;align-items:center;gap:14px;white-space:nowrap;color:var(--dim)}
+#foot a{color:var(--fg);text-decoration:none;font-size:14px;letter-spacing:.01em;border-bottom:1px solid rgba(242,242,242,.3);padding-bottom:1px}
+#foot a:hover{border-color:var(--fg)}
+#copy{border:1px solid var(--faint);border-radius:999px;padding:5px 10px;color:var(--dim)}
+#copy:hover{color:var(--fg);border-color:var(--dim)}
+#foot .cr{opacity:.75}
+@media (max-width:760px){#foot{flex-direction:column;gap:6px;bottom:14px}}
+</style>
+<footer id="foot"><a href="mailto:correialimalucas@gmail.com">correialimalucas@gmail.com</a><button id="copy" class="mono" type="button">Copy</button><span class="cr mono">© 2026 Lucas Correia Lima da Silva</span></footer>
+
+<style>
+#top{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:26px 32px;z-index:15;pointer-events:none}
+#home{pointer-events:auto;text-align:left}
+#home h1{margin:0;font-weight:400;font-size:19px;letter-spacing:.01em}
+#home p{margin:7px 0 0;color:var(--dim)}
+#nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 22px;pointer-events:auto;padding-top:3px}
+#nav button{color:var(--dim);transition:color .2s}
+#nav button:hover,#nav button.on{color:var(--fg)}
+#nav button span{opacity:.45;margin-right:7px}
+@media (max-width:760px){#top{flex-direction:column;padding:18px 20px;gap:12px}#nav{justify-content:flex-start;gap:6px 14px}}
+</style>
+<header id="top">
+  <button id="home" aria-label="Overview"><h1>Lucas Correia Lima</h1><p class="mono">Musician · music educator · researcher</p></button>
+  <nav id="nav" class="mono" aria-label="Sections"></nav>
+</header>
+
+<style>
+.lab{position:fixed;z-index:9;pointer-events:none;transform:translate(-50%,-50%);color:var(--dim);white-space:nowrap;transition:color .25s}
+.lab.on{color:var(--fg)}
+@media (max-width:759px){.lab .ln{display:none}.lab.on .ln{display:inline}}
+@media (max-width:759px){#foot{transition:opacity .4s}body.in #foot{opacity:0;pointer-events:none}}
+</style>
+<div id="labs" class="mono"></div>
+
+<style>
+.arw{position:fixed;top:50%;transform:translateY(-50%);z-index:16;display:flex;align-items:center;gap:13px;color:var(--dim);transition:color .2s,opacity .35s}
+.arw:hover{color:var(--fg)}
+.arw b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--faint);font-family:var(--sans);font-weight:300;font-size:18px;letter-spacing:0;transition:border-color .2s,background .2s;background:rgba(0,0,0,.35)}
+.arw:hover b{border-color:var(--fg);background:rgba(255,255,255,.05)}
+#prev{left:26px}
+.arw{opacity:0;pointer-events:none}
+body.in .arw{opacity:1;pointer-events:auto}
+#prog{display:none!important}
+#capb{display:none}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:8;background:radial-gradient(ellipse 80% 75% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.lab{transition:color .25s,opacity .3s}
+#next{right:26px;flex-direction:row-reverse}
+body.in .arw span{display:none}
+body.in #prev{left:16px}body.in #next{right:16px}
+@media (max-width:760px){#prev{left:10px}#next{right:10px}.arw span{display:none}.arw b{width:40px;height:40px}body.in .arw{display:none}}
+</style>
+<button id="prev" class="arw mono" aria-label="Previous section"><b>←</b><span></span></button>
+<button id="next" class="arw mono" aria-label="Next section"><b>→</b><span></span></button>
+
+<style>
+#cap{position:fixed;left:32px;bottom:72px;z-index:11;max-width:400px;pointer-events:none;transition:opacity .3s}
+#cap .k{color:var(--dim)}
+#cap h2{font-weight:400;font-size:30px;line-height:1.1;margin:9px 0 8px;letter-spacing:-.01em}
+#cap p{font-size:14px;line-height:1.55;color:rgba(242,242,242,.72);margin:0 0 15px;font-weight:300}
+#cap button{border:1px solid var(--faint);border-radius:999px;padding:8px 14px;color:var(--fg);transition:border-color .2s}
+#cap button:hover{border-color:var(--fg)}
+body.in #cap{opacity:0;pointer-events:none}
+@media (max-width:760px){#cap{left:20px;right:20px;bottom:20px}#cap h2{font-size:24px}}
+#prog{position:fixed;left:50%;bottom:38px;transform:translateX(-50%);display:flex;gap:6px;z-index:11;transition:opacity .35s}
+#prog button{width:26px;height:16px;display:grid;place-items:center}
+#prog i{display:block;width:100%;height:1px;background:var(--dim);transition:background .2s,height .2s}
+#prog button:hover i{background:var(--fg)}
+#prog button.on i{background:var(--fg);height:2px}
+#hud{position:fixed;right:32px;bottom:26px;z-index:11;text-align:right;color:var(--dim);transition:opacity .35s}
+#hud b{font-weight:400;color:var(--fg)}
+#hud div+div{margin-top:5px}
+#snd{display:inline-block;margin-top:13px;border:1px solid var(--faint);border-radius:999px;padding:7px 13px;color:var(--dim);transition:border-color .2s,color .2s}
+#snd:hover{border-color:var(--dim);color:var(--fg)}
+#snd.on{color:var(--fg);border-color:var(--fg)}
+#hud .d{opacity:.6}
+#hud .rd{display:none}
+body.in #prog,body.in #hud .rd{opacity:0;pointer-events:none}
+@media (max-width:760px){#prog,#hud{display:none}}
+</style>
+<div id="cap" aria-live="polite"><div class="k mono" id="capk"></div><h2 id="capt"></h2><p id="capl"></p><button class="mono" id="capb"></button></div>
+<div id="prog" aria-label="Sections"></div>
+<div id="hud" class="mono">
+  <div class="rd">fs <b>48 kHz</b> · ch <b>10</b> · <b id="db">−48.0</b> dBFS</div>
+  <div class="rd"><b id="clk">--:--:--</b> <span id="tz">CET</span></div>
+  <button id="snd" class="mono" aria-pressed="false">Sound · off</button>
+</div>
+
+<style>
+#inside{position:fixed;inset:0;z-index:12;pointer-events:none;opacity:0;transition:opacity .7s}
+body.in #inside{opacity:1}
+#inHead{position:absolute;left:84px;top:132px;width:min(340px,28vw);pointer-events:none}
+body.in #inHead,body.in #cards{pointer-events:auto}
+#inHead .k{color:var(--dim)}
+#inHead h2{font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1.05;margin:12px 0 14px;letter-spacing:-.015em}
+#inHead p{font-size:15px;line-height:1.6;color:rgba(242,242,242,.75);font-weight:300;margin:0 0 22px}
+#back{position:fixed;left:32px;bottom:28px;z-index:17;display:flex;align-items:center;gap:10px;background:var(--fg);color:#000;border-radius:999px;padding:11px 20px 11px 15px;opacity:0;pointer-events:none;transition:opacity .4s,transform .2s}
+body.in #back{opacity:1;pointer-events:auto}
+#back:hover{transform:translateX(-3px)}
+#back b{font-family:var(--sans);font-size:17px;font-weight:400;letter-spacing:0}
+#cards{position:absolute;left:calc(84px + min(340px,28vw) + 44px);right:84px;top:118px;bottom:76px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;align-content:start;padding:6px 6px 40px;pointer-events:none;scrollbar-width:thin;scrollbar-color:rgba(242,242,242,.25) transparent;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.card{position:relative;background:rgba(0,0,0,.55);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid var(--faint);padding:18px 18px 16px;opacity:0;transform:translateY(14px);transition:border-color .25s,opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+body.cin .card{opacity:1;transform:none;transition-delay:0s,calc(var(--i)*70ms + 200ms),calc(var(--i)*70ms + 200ms)}
+.card:hover{border-color:rgba(242,242,242,.42)}
+.card::before,.card::after{content:"";position:absolute;width:9px;height:9px;border:0 solid var(--fg);opacity:.75}
+.card::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+.card::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.card h3{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+.card h4{font-weight:400;font-size:18px;margin:0 0 6px;letter-spacing:-.005em}
+.card p{font-size:14px;line-height:1.6;color:rgba(242,242,242,.84);font-weight:300;margin:0 0 10px}
+.card p:last-child{margin-bottom:0}
+.card ul{list-style:none;padding:0;margin:0}
+.card li{font-size:14px;line-height:1.5;color:rgba(242,242,242,.84);font-weight:300;padding:8px 0;border-top:1px solid var(--faint)}
+.card li:last-child{padding-bottom:0}
+.card li em{display:block;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:3px}
+.card a,.card .go{display:inline-block;color:var(--fg);text-decoration:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid rgba(242,242,242,.3);padding-bottom:2px;margin:6px 14px 0 0}
+.card a:hover,.card .go:hover{border-color:var(--fg)}
+.card a::after{content:" ↗"}
+.card .go::after{content:" →"}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--faint);padding:5px 8px;color:rgba(242,242,242,.82)}
+.mail{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--fg)}
+@media (max-width:900px){#inHead{left:24px;right:24px;width:auto;top:150px}#inHead p{display:none}#cards{left:16px;right:16px;top:290px;bottom:80px;grid-template-columns:1fr}#back{left:20px;bottom:20px}}
+</style>
+<button id="back" class="mono" aria-label="Back"><b>←</b>Back · esc</button>
+<section id="inside" aria-live="polite">
+  <div id="inHead"><p class="k mono" id="ink"></p><h2 id="int"></h2><p id="inl"></p></div>
+  <div id="cards"></div>
+</section>
+
+<script>
+(function(){
+"use strict";
+var TAU=Math.PI*2,NS=6,STEP=TAU/NS,R=3.2,GA=2.39996323;
+try{var fl=document.createElement("link");fl.rel="stylesheet";fl.href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&family=Space+Grotesk:wght@300;400;500&display=swap";document.head.appendChild(fl);}catch(e){}
+
+/* ================= conteúdo ================= */
+function A(href,t){return '<a href="'+href+'" target="_blank" rel="noopener">'+t+'</a>';}
+function G(i,t){return '<button class="go" data-go="'+i+'">'+t+'</button>';}
+var MAIL='<span class="mail">correialimalucas@gmail.com</span>';
+var SECTIONS=[
+ {key:"profile",num:"01",label:"Profile",inside:"inside the head",title:"Lucas Correia Lima",
+  line:"Musician, music educator and researcher working across music education, critical theory, coloniality and computational musical analysis.",
+  cards:[
+   {h:"Musician",b:'<p>Classical guitarist trained in Brazil, Austria and Switzerland. He also composes electroacoustic pieces and performs live coding.</p>'+G(1,"Performance")+G(2,"Works")},
+   {h:"Music educator",b:'<p>Teaches guitar and electric guitar at Musikschule Steinhausen. Master’s in Music Pedagogy from the Hochschule der Künste Bern. He builds apps so his students can keep practising at home.</p>'+G(3,"Education")+G(5,"Apps")},
+   {h:"Researcher",b:'<p>Music education, coloniality, Adorno, Schoenberg and computational analysis.</p>'+G(4,"Research and texts")},
+   {h:"Contact",b:'<p>For teaching, performance, research or collaboration inquiries:</p><p>'+MAIL+'</p><p style="color:var(--dim);font-size:12px">© Lucas Correia Lima da Silva</p>'}
+  ]},
+ {key:"performance",num:"02",label:"Performance",inside:"through the sound hole",title:"Classical guitar",
+  line:"Studies in Brazil, Austria and Switzerland; festivals and competitions across South America.",
+  cards:[
+   {h:"Studies",b:'<ul><li>Classical guitar<em>Universidade Federal do Rio Grande do Sul, Brazil</em></li><li>Master’s in Performance<em>Mozarteum Salzburg, Austria</em></li><li>Master’s in Music Pedagogy<em>Hochschule der Künste Bern, Switzerland</em></li></ul>'},
+   {h:"Prizes",b:'<ul><li>1st prize<em>Uruguay International Guitar Competition · 2015</em></li><li>3rd prize<em>Peru International Guitar Competition · 2015</em></li><li>Guitar Coop Award<em>2017</em></li></ul><p style="margin-top:12px">Festival and competition appearances across South America.</p>'},
+   {h:"Videos",b:'<ul><li>Guitar duo at the Mozarteum<em>Albéniz and Falla · with Chinnawat Themkumkwun · 2020</em>'+A("https://youtu.be/YuY45ItWw4M","Watch")+'</li><li>Guitar performance<em>YouTube</em>'+A("https://www.youtube.com/watch?v=ovTUQOPASxs","Watch")+'</li><li>Guitar performance<em>YouTube</em>'+A("https://www.youtube.com/watch?v=rSIVQSgBIxE","Watch")+'</li></ul>'}
+  ]},
+ {key:"works",num:"03",label:"Works",inside:"inside the sound wave",title:"Electroacoustic works",
+  line:"Pieces built from historical archives and questions of coloniality, and live coding.",
+  cards:[
+   {h:"Fazendas",b:'<p>On the 1896 voyage of the Moravia from Montréal to Santos.</p>'},
+   {h:"Caduti in schiavitù",b:'<p>On the 1836 wreck of the Madonna di Montenero and the ransom raised in Ticino.</p>'},
+   {h:"Elegie",b:'<p>Electroacoustic work, 2020.</p>'+A("https://youtu.be/mDovBY4nuPM","Watch")},
+   {h:"Live coding",b:'<p>Performs live with Sonograma, his own live coding instrument for macOS, with output for up to ten channels.</p>'+G(5,"Sonograma")}
+  ]},
+ {key:"education",num:"04",label:"Education",inside:"inside the spiral",title:"Teaching",
+  line:"Technical clarity, musical imagination and student autonomy.",
+  cards:[
+   {h:"Approach",b:'<h4>Clarity, imagination, autonomy</h4><p>Lessons start with listening: students learn to hear a melody and find it on the guitar before they read it, with songs from many cultures.</p>'},
+   {h:"In lessons",b:'<div class="chips"><span>Score reading</span><span>Tablature</span><span>Chords</span><span>Harmony</span><span>Counterpoint</span><span>Arpeggios</span><span>Scales</span><span>Systematic technique</span><span>Body awareness</span><span>Sight-reading</span><span>Performance training</span><span>Ear training</span></div>'},
+   {h:"Where",b:'<p>Guitar and electric guitar at Musikschule Steinhausen. Online lessons on request.</p><p>'+MAIL+'</p>'},
+   {h:"Research on teaching",b:'<p>How technology can connect music schools across countries for intercultural learning, teacher exchange and student motivation.</p><p>Grounded in social learning theory and self-efficacy: learning through observation, collaboration and performance.</p>'+A("/texts/fernunterricht-musikschulen.pdf","Fernunterricht (PDF)")},
+   {h:"Training",b:'<ul><li>Master’s in Music Pedagogy<em>Hochschule der Künste Bern</em></li><li>Master’s in Performance<em>Mozarteum Salzburg</em></li><li>Classical guitar<em>Universidade Federal do Rio Grande do Sul</em></li></ul>'},
+   {h:"Practice at home",b:'<p>Capiva and Tactus keep practice going between lessons.</p>'+G(5,"Apps")}
+  ]},
+ {key:"research",num:"05",label:"Research",inside:"inside the library",title:"Research and texts",
+  line:"Adorno, Schoenberg, music and money, computational analysis, remote education, coloniality.",
+  cards:[
+   {h:"Research areas",b:'<ul><li>Adorno’s concept of Vermittlung and tonal mediation</li><li>Schoenberg, serialism and triadic presence</li><li>Music, monetary instability, inflation and trust</li><li>Computational analysis of musical structures</li><li>Remote music education and intercultural learning</li><li>Musical identity, coloniality and institutional norms in music education</li></ul>'},
+   {h:"Presentation",b:'<h4>Computational analysis of triadic events in Schoenberg’s piano works</h4><p>10th Conference of the RMA Music and Philosophy Study Group · Dublin City University · July 2026</p>'+A("/schoenberg-triads/","Datasets and source code")},
+   {h:"Text · English",b:'<h4>Musical and Monetary Vermittlung</h4><p>Trust, Coherence, and Adorno’s Critique</p>'+A("/texts/musical-monetary-vermittlung.pdf","Read")},
+   {h:"Text · English",b:'<h4>Schoenberg, Adorno, and the Collapse of Vermittlung</h4><p>Quantifying the Erosion of Tonal Mediation through Triadic Presence</p>'+A("/texts/schoenberg-adorno-triadic-presence.pdf","Read")},
+   {h:"Text · Deutsch",b:'<h4>Fernunterricht</h4><p>Wie Technologie Musikschulen auf verschiedenen Kontinenten verbinden kann</p>'+A("/texts/fernunterricht-musikschulen.pdf","Read")},
+   {h:"Drafts",b:'<p>Full drafts are available by email.</p><p>'+MAIL+'</p>'}
+  ]},
+ {key:"apps",num:"06",label:"Apps",inside:"inside the monitor",title:"Apps and tools",
+  line:"Tools for practice at home, live electronics and analysis.",
+  cards:[
+   {h:"Capiva · beta",b:'<p>A guitar book with a companion app, in development: playing by ear, reading, and music from many cultures. Electric guitar and ukulele versions are planned.</p>'+A("/capiva/","Preview")},
+   {h:"Tactus · beta",b:'<p>A home-practice app for guitar and singing: pulse, chord changes, rhythm reading and singing. In German.</p>'+A("/tactus/","Open Tactus")},
+   {h:"Sonograma",b:'<p>An electroacoustic live coding instrument for macOS: four tracks, autopilot, live visual projection and output for up to ten channels.</p><p style="color:var(--dim);font-size:12px">Requires Python 3.10+ and SuperCollider.</p>'+A("/sonograma/","Requirements and download")+A("/sonograma/demo/","Online visual demo")},
+   {h:"Triad Analysis",b:'<p>Analyses explicit triadic simultaneities in MusicXML scores. Built with Python, music21 and Streamlit.</p>'+A("https://triad-analysis.streamlit.app","Open the app")+A("/schoenberg-triads/","Datasets and code")}
+  ]}
+];
+var LINES=["Musician, music educator and researcher.","Studies, prizes and videos.","Electroacoustic works and live coding.","Clarity, imagination and autonomy.","Adorno, Schoenberg, coloniality, computation.","Capiva, Tactus, Sonograma, Triad Analysis."];
+
+/* ================= utilitários ================= */
+function mk(n,sz){var F={n:n,P:new Float32Array(n*3),E:new Float32Array(n)};if(sz)F.SZ=new Float32Array(n);return F;}
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+function hash(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+var SMX=0,SMY=0,PHI=0;
+/* percurso 3D irregular; ty = alvo da câmara, bot/top = base e topo de cada forma (unidades locais) */
+var STG=[{sc:1.1,roll:0,ty:-0.02,bot:-0.6,top:0.7},{sc:1.0,roll:-0.06,ty:0,bot:-0.45,top:0.35},{sc:0.95,roll:0.0,ty:0,bot:-0.4,top:0.42},{sc:1.05,roll:0,ty:0,bot:-0.6,top:0.55},{sc:0.95,roll:0,ty:0,bot:-0.6,top:0.45},{sc:1.0,roll:0,ty:0.05,bot:-0.62,top:0.6}];
+var FLOOR=-1.0;
+var LAY=[
+ {c:[-1.0,FLOOR+2.85,-3.55],sc:1.2,yf:1,hy:0.03,hw:0.6,hh:0.66},
+ {c:[0.9,FLOOR+1.35,-2.25],sc:1.0,yf:0.7,hy:0,hw:0.95,hh:0.5},
+ {c:[2.7,FLOOR+2.55,-2.95],sc:0.95,yf:0.7,hy:0,hw:1.05,hh:0.45},
+ {c:[2.5,FLOOR+0.9,-0.4],sc:0.62,yf:0.7,hy:0,hw:0.6,hh:0.6},
+ {c:[4.0,FLOOR+1.45,-0.66],sc:0.82,yf:0.55,hy:0,hw:0.95,hh:0.45},
+ {c:[-3.4,FLOOR+1.04,0.6],sc:0.95,yf:0.7,hy:-0.05,hw:0.45,hh:0.55}];
+var CBASE=[0,3.3,8.9],TBASE=[0.2,0.55,-1.0];
+LAY.forEach(function(L){var nx=CBASE[0]-L.c[0],nz=CBASE[2]-L.c[2],nl=Math.hypot(nx,nz);L.n=[nx/nl,0,nz/nl];var yw=Math.atan2(L.n[0],L.n[2])*L.yf;L.cy=Math.cos(yw);L.sy=Math.sin(yw);});
+function pr(a){return R*(1+0.11*Math.sin(2*a+0.6)+0.05*Math.sin(3*a-0.4));}
+function ph(a){return 0.3*Math.sin(2*a+1.1)+0.12*Math.sin(3*a+0.3);}
+var GROUND=-1.95;
+
+
+/* ================= formas no anel ================= */
+var HEAD_B64="0v8+AnYANQHf/z4CewA5Aez/PgKAAFsB+f8+AoAAUwEHAD4CggB0ARQAPgKDAJgBqv8xAn0ApgG3/zECggBFAcX/MQKIACYB0v8xAo4AfwDf/zECkgB3AOz/MQKVAJEA+f8xApoA5wAHADECmwDkABQAMQKZALkAIQAxApgAiwEuADEClACSATsAMQKQALUBkP8kAnsAjgGd/yQChgBVAar/JAKQAJ8At/8kApgAmgDF/yQCoQDBANL/JAKmAMUA3/8kAqoAwQDs/yQCqwCzAPn/JAKpAHYABwAkAqoAnwAUACQCrgDyACEAJAKsAOMALgAkAqsAEQE7ACQCowDhAEkAJAKdAJ4BVgAkApYAzgF1/xcCdQCRAYP/FwKBAEcBkP8XApEAvACd/xcCnAC1AKr/FwKhAHsAt/8XAqgAaQDF/xcCrwBqANL/FwK1AJUA3/8XAroAswDs/xcCuwCJAPn/FwK/ANAABwAXArsAlQAUABcCuQCEACEAFwK7AOsALgAXArwADAE7ABcCuAAUAUkAFwKuANgAVgAXAqgA7wBjABcCoAClAXAAFwKYAOsBaP8JAncATwF1/wkChwA4AYP/CQKYALUAkP8JAqIAigCd/wkCrwC3AKr/CQK3ALAAt/8JAr0AqADF/wkCwQCJANL/CQLEAH0A3/8JAsYAVgDs/wkCywCrAPn/CQLNALgABwAJAs4A0QAUAAkCygCnACEACQLHAIsALgAJAscA1AA7AAkCxwAMAUkACQLCABkBVgAJArsAKAFjAAkCsQDxAHAACQKnAJMBfQAJAp0AqAFb//wBewB1AWj//AGNAKEAdf/8AZ4AugCD//wBqgCnAJD//AGzAJoAnf/8AbwAjwCq//wBwwCQALf//AHMAMUAxf/8AdAAsQDS//wB0gBxAN///AHVAHIA7P/8AdYAVgD5//wB2QClAAcA/AHZAI0AFAD8AdoAuQAhAPwB1ABnAC4A/AHUAKgAOwD8AdMA/gBJAPwBzgDlAFYA/AHFAL8AYwD8AcMAHwFwAPwBuQD1AH0A/AGvAAABiwD8AaMAvgFO/+8BfQCIAVv/7wGPALkAaP/vAaIA1AB1/+8BsADkAIP/7wG6ANoAkP/vAcIAmwCd/+8BygB/AKr/7wHRAHQAt//vAdUAXADF/+8B2gBnANL/7wHiALEA3//vAeMAjQDs/+8B4wB7APn/7wHjAF4ABwDvAeYAoQAUAO8B4wBoACEA7wHiAIcALgDvAd8AegA7AO8B3ACOAEkA7wHZALsAVgDvAdMAqQBjAO8BzADaAHAA7wHJAC8BfQDvAbwA+wCLAO8BswAEAZgA7wGnANEBpQDvAZQApwFB/+IBfgDBAU7/4gGPAHQBW//iAaYAHQFo/+IBsQD4AHX/4gG4AHoAg//iAcMASwCQ/+IBzABLAJ3/4gHVAGQAqv/iAdwAUQC3/+IB4QBLAMX/4gHmAFMA0v/iAeoAaADf/+IB7gB+AOz/4gHxAIcA+f/iAfAAigAHAOIB7wBnABQA4gHwAH0AIQDiAewAWwAuAOIB6gBoADsA4gHnAHIASQDiAeIAbwBWAOIB4AC8AGMA4gHVAHgAcADiAdEA1QB9AOIBxQChAIsA4gHFAGsBmADiAbcAHAGlAOIBpwDLATP/1QF3AKEBQf/VAYsAfQFO/9UBpAAYAVv/1QGvAM0AaP/VAboAZAB1/9UBxQBQAIP/1QHQAGEAkP/VAdoAhQCd/9UB4ABcAKr/1QHnAGoAt//VAe4AtwDF/9UB9wAnAdL/1QH8AEUB3//VAf4ANgHs/9UB/wAPAfn/1QH/APkABwDVAQABJQEUANUB/wAdASEA1QH+AC8BLgDVAfsAKwE7ANUB9QD6AEkA1QHuAKMAVgDVAekAjgBjANUB4ABbAHAA1QHbAJ4AfQDVAdIAlgCLANUBygDqAJgA1QHEADkBpQDVAbQABQGyANUBpQDDATP/xwGIAJ4BQf/HAaEAOwFO/8cBrgDrAFv/xwG6AHAAaP/HAccAagB1/8cB0gBfAIP/xwHcAG4AkP/HAeUAlgCd/8cB7wD1AKr/xwH7AIMBt//HAQgBBQLF/8cBEwFZAtL/xwEaAYEC3//HARwBfALs/8cBHAFuAvn/xwEaAUUCBwDHARgBIQIUAMcBGQFDAiEAxwEYAUoCLgDHARgBdQI7AMcBEQFAAkkAxwEDAbABVgDHAfgAMAFjAMcB8AD0AHAAxwHnAKoAfQDHAdsAbwCLAMcB0gB9AJgAxwHLAOUApQDHAcAA6gCyAMcBsADjAL8AxwGiAMkBJv+6AYMAygEz/7oBlgDaAEH/ugGvACgBTv+6AbgApQBb/7oByACpAGj/ugHTAH4Adf+6Ad0ApACD/7oB7QBSAZD/ugH+AO0Bnf+6AQ4BbgKq/7oBGgG1Arf/ugEkAdQCxf+6ASoBxwLS/7oBLAGhAt//ugEvAZ0C7P+6ATEBuAL5/7oBMgHRAgcAugExAdsCFAC6ATIB3wIhALoBMQHlAi4AugEvAdkCOwC6ASoB0AJJALoBIgHIAlYAugEUAXECYwC6AQcBBwJwALoB+ABxAX0AugHpAPkAiwC6Ad4AqACYALoB0wCJAKUAugHLAOMAsgC6AbsAxwC/ALoBrgC1ASb/rQGPAJkBM/+tAagAIAFB/60BugAsAU7/rQHEAJAAW/+tAdEAlgBo/60B4AAVAXX/rQH4AAgCg/+tAQ4BuQKQ/60BHQHlAp3/rQElAdYCqv+tASwByAK3/60BMQG7AsX/rQE1AbgC0v+tATcBsALf/60BOAGgAuz/rQE7AbIC+f+tAT4ByQIHAK0BPgHQAhQArQE+AdUCIQCtAT0B0wIuAK0BOgHSAjsArQE1AcMCSQCtATEBzwJWAK0BKgHZAmMArQEgAcoCcACtARUBrgJ9AK0BBgFRAosArQHyAK0BmACtAeEAFAGlAK0B1ADdALIArQHEAJMAvwCtAbYAtQDNAK0BpQCIASb/oAGcAJQBM/+gAbgAegFB/6ABvwC6AE7/oAHSAN4AW/+gAd4AAAFo/6AB/QBlAnX/oAEVARwDg/+gASQBHwOQ/6ABKgHtAp3/oAEvAc4Cqv+gATQBvQK3/6ABOQG3AsX/oAE9AbcC0v+gAT8BrwLf/6ABQQGvAuz/oAFDAb4C+f+gAUUBxwIHAKABRgHPAhQAoAFGAc0CIQCgAUQB0wIuAKABQgHeAjsAoAE/AesCSQCgAT0BBANWAKABOAEQA2MAoAEzATUDcACgASsBLQN9AKABHgEPA4sAoAETAQUDmACgAQABmAKlAKAB6QDrAbIAoAHWAIEBvwCgAb8AsgDNAKABsACNARn/kwGRAJIBJv+TAagA8AAz/5MBwQA9AUH/kwHOAPoATv+TAdgAywBb/5MB+ABDAmj/kwEaAVsDdf+TAScBNgOD/5MBLQELA5D/kwEzAeoCnf+TATcB0AKq/5MBPAHBArf/kwFAAbUCxf+TAUMBrwLS/5MBRgGvAt//kwFJAbwC7P+TAUwByQL5/5MBTQHMAgcAkwFOAdgCFACTAU0B0QIhAJMBTAHbAi4AkwFKAeoCOwCTAUkB+QJJAJMBRQH6AlYAkwFBAQUDYwCTAT4BMQNwAJMBOAE9A30AkwEwAVADiwCTAScBYwOYAJMBGwFmA6UAkwENAVgDsgCTAfAAdgK/AJMB1AB6Ac0AkwHDAAYCGf+FAZ4AfgEm/4UBswDtADP/hQHMAFIBQf+FAdEAnwBO/4UB5wB3AVv/hQEQARwDaP+FASYBSQN1/4UBLgEtA4P/hQE0AQwDkP+FATgB6QKd/4UBPQHGAqr/hQFCAboCt/+FAUYBrgLF/4UBSgGuAtL/hQFMAawC3/+FAU8BtgLs/4UBUgHIAvn/hQFTAdECBwCFAVQB2QIUAIUBVAHeAiEAhQFSAecCLgCFAVIB+QI7AIUBTwH9AkkAhQFMAfwCVgCFAUgBBQNjAIUBQwEVA3AAhQE+AToDfQCFATcBNAOLAIUBLwEvA5gAhQEmATEDpQCFARcBZgOyAIUB9gBWAr8AhQHeAFoBzQCFAc0A/gHaAIUBuwAKAhn/eAGnAGsBJv94AcEALgEz/3gBzADNAEH/eAHgABYBTv94AfUA4wFb/3gBHAFPA2j/eAEsATkDdf94ATMBGAOD/3gBOQH9ApD/eAE9AdMCnf94AUIBtgKq/3gBSAG1Arf/eAFMAbYCxf94AVABsgLS/3gBUwG3At//eAFVAbkC7P94AVcBvwL5/3gBWQHQAgcAeAFaAdcCFAB4AVoB5wIhAHgBWQHwAi4AeAFYAQMDOwB4AVYBDgNJAHgBVAElA1YAeAFQATgDYwB4AUoBMANwAHgBQwEdA30AeAE+ATkDiwB4ATYBNAOYAHgBLAEwA6UAeAEdAWIDsgB4AfsAJQK/AHgB5ABqAc0AeAHTADoB2gB4AcQAZQHnAHgBsQAdAhn/awGzAKcBJv9rAcYA8QAz/2sB1gDcAEH/awHnAB4BTv9rAQIBQAJb/2sBIgFHA2j/awEzATQDdf9rATgBEQOD/2sBPwHzApD/awFDAdUCnf9rAUoB3gKq/2sBTwHVArf/awFTAccCxf9rAVYBvgLS/2sBWQG/At//awFbAcQC7P9rAV0BxgL5/2sBXgHHAgcAawFfAdcCFABrAV8B5QIhAGsBXgHqAi4AawFeAQYDOwBrAVwBEwNJAGsBWgEuA1YAawFWATcDYwBrAVEBNwNwAGsBSgFBA30AawFDAS8DiwBrATwBMAOYAGsBMwEwA6UAawEmAW4DsgBrAQIBRwK/AGsB6QA4Ac0AawHYAAQB2gBrAcYA9QDnAGsBtwD+ARn/XgG8ALQBJv9eAc0A3wAz/14B3gDuAEH/XgHxAHIBTv9eAQsBawJb/14BKQFOA2j/XgE4ATIDdf9eAT0BAAOD/14BRQH5ApD/XgFKAeICnf9eAVAB4AKq/14BVAHZArf/XgFXAcQCxf9eAVoBvQLS/14BXQG3At//XgFgAcsC7P9eAWIB0AL5/14BYgHGAgcAXgFjAdcCFABeAWQB4wIhAF4BYwHoAi4AXgFhAfcCOwBeAWABFQNJAF4BXgEoA1YAXgFbAToDYwBeAVUBNANwAF4BUAEqA30AXgFJATUDiwBeAUEBMAOYAF4BOAE7A6UAXgEqAU0DsgBeAQsBbwK/AF4B7gAxAc0AXgHdAOkA2gBeAcsAygDnAF4BugDyAPQAXgGqAA8CGf9RAcQAwQEm/1EB0wDXADP/UQHmADcBQf9RAf0AvAFO/1EBEwGGAlv/UQExAVkDaP9RATwBLgN1/1EBQwEIA4P/UQFKAQoDkP9RAU8B7wKd/1EBUwHaAqr/UQFWAbcCt/9RAVoBswLF/1EBXgGxAtL/UQFhAbcC3/9RAWQBzQLs/1EBZgHKAvn/UQFnAcUCBwBRAWcB1gIUAFEBaAHeAiEAUQFnAeICLgBRAWUB5QI7AFEBYQHrAkkAUQFgAQwDVgBRAV4BLANjAFEBWgE4A3AAUQFUASgDfQBRAU0BLwOLAFEBRgEqA5gAUQE9AUUDpQBRASwBIAOyAFEBFAGZAr8AUQH4AI8BzQBRAeAAqQDaAFEB0wAIAecAUQHGAEgB9ABRAa4AwAEZ/0MByQCsASb/QwHbABMBM/9DAfEAjwFB/0MBBgECAk7/QwEeAe0CW/9DATcBXgNo/0MBQQFAA3X/QwFIAVMDg/9DAUwBMQOQ/0MBUAEJA53/QwFUAegCqv9DAVkB3gK3/0MBXQHrAsX/QwFhAdoC0v9DAWUBzALf/0MBaQHQAuz/QwFqAcsC+f9DAWoBxAIHAEMBawHSAhQAQwFsAeQCIQBDAWoB9gIuAEMBaAEGAzsAQwFlAf8CSQBDAWMBCANWAEMBXwEVA2MAQwFdAUADcABDAVcBOgN9AEMBUQEuA4sAQwFJATMDmABDAUEBTAOlAEMBLwEsA7IAQwEUAS0CvwBDAf0AmQHNAEMB5wDWANoAQwHZAO4A5wBDAcoAEQH0AEMBswCWARn/NgHOAKoBJv82AeIARwEz/zYB/ADuAUH/NgEQAXMCTv82AS4BaANb/zYBPAFfA2j/NgE7ASwDdf82ATQBZQKD/zYBOQFLApD/NgE+AVECnf82AUQBWQKq/zYBSAFFArf/NgFLAR4Cxf82AVUBbgLS/zYBYwHYAt//NgFrAeEC7P82AW4B1gL5/zYBbgHMAgcANgFuAcsCFAA2AWwBBQMhADYBYgG6Ai4ANgFbAXQCOwA2AV8B9gJJADYBVwHVAlYANgFZARgDYwA2AVkBUgNwADYBUwFbA30ANgFRAXEDiwA2AUwBQAOYADYBRQFNA6UANgE2AVwDsgA2ARYBEwK/ADYBBgGsAc0ANgHwADcB2gA2Ad4A1gDnADYBzwADAfQANgG5AJwBGf8pAdUAywEm/ykB6ABrATP/KQEBAQICQf8pAR0BEQNO/ykBNQFeA1v/KQExAQMDaP8pAScB0gF1/ykBKAFVAYP/KQEsAUcBkP8pASsB/gCd/ykBMAECAar/KQE4AR8Bt/8pAUMBegHF/ykBTwHXAdL/KQFdAVMC3/8pAWoB1ALs/ykBcAHYAvn/KQFxAc0CBwApAXIB5wIUACkBawHjAiEAKQFeAUgCLgApAVsBPgI7ACkBTAHVAUkAKQFCAXUBVgApAT8BrQFjACkBPgEMAnAAKQE+AVICfQApAUIB0AKLACkBRwFcA5gAKQFHAV4DpQApAT4BdgOyACkBIQGuAr8AKQEKAaEBzQApAfsApAHaACkB5AD9AOcAKQHSAOUA9AApAcAApAEZ/xwB2gAbAib/HAHtAFoBM/8cAQQBIgJB/xwBKAFeA07/HAE2AV8DW/8cASwBiQJo/xwBLQEdAnX/HAE1AUoCg/8cATgBOwKQ/xwBPwFmAp3/HAFCAVgCqv8cAUEB/AG3/xwBSwEZAsX/HAFWAUgC0v8cAV8BUgLf/xwBZwGXAuz/HAFvAccC+f8cAXMB2wIHABwBdwENAxQAHAFzARIDIQAcAW4B/QIuABwBZAHVAjsAHAFVAW8CSQAcAUYB5AFWABwBPwHgAWMAHAE3AcgBcAAcATgBDQJ9ABwBOAEqAosAHAE4AV8CmAAcAUIBXgOlABwBQQFIA7IAHAEzAWYDvwAcAQ8B6wHNABwB/wCXAdoAHAHqAB0B5wAcAdkA0wEm/w8B8AALAjP/DwEKAWQCQf8PAS8BcANO/w8BNwFiA1v/DwEzAY4CaP8PATgBbgJ1/w8BOgFsAoP/DwE2ARoCkP8PATcBFgKd/w8BOAH9Aar/DwE0AXYBt/8PATwBbQHF/w8BRwG1AdL/DwFWASEC3/8PAWMBbgLs/w8BbAGMAvn/DwFyAdcCBwAPAXkBGQMUAA8BdgEVAyEADwFsAfwCLgAPAVwBiwI7AA8BSAHhAUkADwE9AZMBVgAPAToB3QFjAA8BPQFeAnAADwFEAdoCfQAPAUMB1gKLAA8BPwGwApgADwE9Ad8CpQAPAUIBYQOyAA8BOQFrA78ADwEbAaYCzQAPAQEBlAHaAA8B7QAzAecADwHgAAkCJv8BAfYASwIz/wEBEwHGAkH/AQExAVcDTv8BATgBWgNb/wEBNgGtAmj/AQEzAV0Cdf8BATIBCAKD/wEBLgH+AZD/AQEoAbQBnf8BASkBjgGq/wEBMgGHAbf/AQE4AUoBxf8BAUABHgHS/wEBTAFiAd//AQFdATcC7P8BAWsBdwL5/wEBcwHZAgcAAQF5AQsDFAABAXMBBQMhAAEBYQFpAi4AAQFQAcEBOwABAUABKQFJAAEBOAFGAVYAAQEvAXIBYwABATAB5QFwAAEBMwEzAn0AAQE4AW4CiwABAUEB3wKYAAEBPwHBAqUAAQFAAV4DsgABATsBOwO/AAEBKAE0A80AAQEIAfUB2gABAfYAjgHnAAEB5AAhAib/9AD9AKgCM//0AB0BKANB//QAMwFLA07/9AA4AU8DW//0ADMBqAJo//QALAHkAXX/9AAoAbEBg//0ACsBAQKQ//QAHQEZAZ3/9AAhARwBqv/0ADMBBAK3//QAPAH5AcX/9AA+ARoB0v/0AE4BfwHf//QAXQFDAuz/9ABwAawC+f/0AHcB8QIHAPQAfAEjAxQA9ABxAfMCIQD0AF8BPAIuAPQATwGXATsA9ABDAYEBSQD0ADsB5wFWAPQAIQG3AGMA9AAiAUYBcAD0ACUBsgF9APQAMgFGAosA9AA2AXcCmAD0AD8B4AKlAPQAQQFBA7IA9AA9ATkDvwD0ADIBbgPNAPQAEgGYAtoA9AD7ALgB5wD0AOcAJgIm/+cAAQHgAjP/5wAkAWEDQf/nADQBXQNO/+cANAEQA1v/5wAvAUUCaP/nAC4BCAJ1/+cAMwFWAoP/5wAwARMCkP/nACYBnwGd/+cAKgHIAar/5wA1AecBt//nADsBlQHF/+cARAFqAdL/5wBSAb0B3//nAGgBwALs/+cAcwGxAvn/5wB5AfoCBwDnAH8BTQMUAOcAdwFEAyEA5wBmAXkCLgDnAFIBwwE7AOcARgGQAUkA5wA/AeoBVgDnACsBdwFjAOcAKwHTAXAA5wA3AYACfQDnAC4BFgKLAOcAMgEaApgA5wA5AZ4CpQDnAD8BHQOyAOcAPgFSA78A5wA0AU4DzQDnABsB/gLaAOcAAwHcAib/2gABAdoCM//aACgBcANB/9oANQFcA07/2gA2AfgCW//aADYBkAJo/9oAPQGXAnX/2gBAAYQCg//aADoBSAKQ/9oAOAEQAp3/2gA6AQ8Cqv/aADcBlwG3/9oAPwF/AcX/2gBMAcYB0v/aAFwBZQLf/9oAcwEbA+z/2gB2AcsC+f/aAHsBBwMHANoAgQFXAxQA2gB9AWkDIQDaAGwB2QIuANoAWgEvAjsA2gBMAbMBSQDaAEMBrgFWANoAQQFEAmMA2gBAAY8CcADaAEEBswJ9ANoARgHwAosA2gBCAdYCmADaAD4BuwKlANoAQQEiA7IA2gA/AVcDvwDaADUBNQPNANoAIAE3A9oA2gABAcECDP/NAPEA3AMZ/80A/gBvAyb/zQAKAUwDM//NACoBZwNB/80ANQFBA07/zQA6AQYDW//NAD4BqgJo/80AQwGjAnX/zQBCAXUCg//NAEABTgKQ/80APwEbAp3/zQBCARYCqv/NAEYBHwK3/80ATwE5AsX/zQBcAWcC0v/NAGsB5ALf/80AeQH+Auz/zQB5Ac0C+f/NAH0BGAMHAM0AhAFWAxQAzQCCAVADIQDNAHkBMAMuAM0AbQH+AjsAzQBdAagCSQDNAFEBWgJWAM0ASQE7AmMAzQBGAU8CcADNAEcBhgJ9AM0ASQG0AosAzQBLAekCmADNAEoBFwOlAM0ARwE/A7IAzQBAAUIDvwDNADYBLgPNAM0AJQFeA9oAzQAHAVMD5wDNAAgB6AMM/78A4gDpAhn/vwABAeMCJv+/ABIBBAMz/78AKgFJA0H/vwA2ATcDTv+/AD0BGQNb/78AQgHaAmj/vwBFAakCdf+/AEoBpwKD/78ATAGKApD/vwBMAWECnf+/AFABbAKq/78AWAGMArf/vwBeAW0Cxf+/AGQBZALS/78AdAHyAt//vwB6AeUC7P+/AHsBxQL5/78AgAEaAwcAvwCHAVsDFAC/AIUBUAMhAL8AfwErAy4AvwB2Ae0COwC/AG0B5AJJAL8AZQHsAlYAvwBbAcQCYwC/AFUBwAJwAL8AUwHiAn0AvwBSAewCiwC/AFIBFQOYAL8AUAEvA6UAvwBJAT0DsgC/AEEBNQO/AL8ANgEmA80AvwAoAVUD2gC/ABkBNgPnAL8AAwH/AvQAvwDlADUDDP+yAOEA6QIZ/7IAAgHqAib/sgAUARgDM/+yACkBOwNB/7IANgEyA07/sgA/ATADW/+yAEQB+AJo/7IASwHnAnX/sgBOAa8Cg/+yAFEBiAKQ/7IAVQGDAp3/sgBaAYMCqv+yAF0BXgK3/7IAYwFUAsX/sgBrAX8C0v+yAHgB+ALf/7IAhAFFA+z/sgB/AcYC+f+yAIMBAgMHALIAjAFrAxQAsgCKAVADIQCyAIUBQQMuALIAfAH/AjsAsgBzAdQCSQCyAGsByAJWALIAZQHHAmMAsgBgAdMCcACyAF0B/gJ9ALIAXAE7A4sAsgBYAUQDmACyAFEBOQOlALIASgE3A7IAsgBBAS4DvwCyADYBLwPNALIAJwFOA9oAsgAVAeoC5wCyAAMB9QL0ALIA4wAHA//+pQDNAB4DDP+lAOUAkwIZ/6UA/gCvAib/pQAOAd4CM/+lACgBUwNB/6UANQEsA07/pQA/AS4DW/+lAEYBCwNo/6UATAHnAnX/pQBQAbICg/+lAFUBpgKQ/6UAWgGdAp3/pQBdAXwCqv+lAGEBUAK3/6UAZwFfAsX/pQBwAbcC0v+lAIEBNgPf/6UAiAEnA+z/pQCGAbkC+f+lAIsB/AIHAKUAkwF6AxQApQCRAUQDIQClAIsBXQMuAKUAgAEZAzsApQB2Ac4CSQClAG0BqQJWAKUAaQHLAmMApQBmAfACcAClAGMBEAN9AKUAXgEoA4sApQBaAToDmAClAFIBMQOlAKUASgEuA7IApQBAATADvwClADUBNgPNAKUAJAE8A9oApQATAd0C5wClAAUBFgP0AKUA4gAXAwz/mADmAGADGf+YAPoAswIm/5gABAF2AjP/mAAmAWoDQf+YADMBLgNO/5gAPgEvA1v/mABFARMDaP+YAEoB2QJ1/5gAUAGrAoP/mABWAaUCkP+YAFoBkwKd/5gAXgFqAqr/mABjAWECt/+YAGUBOQLF/5gAfAFGA9L/mACLAUUD3/+YAI8BPwPs/5gAjgGcAvn/mACUAcUCBwCYAJkBMwMUAJgAmgFnAyEAmACTAVMDLgCYAIcBXQM7AJgAdwGsAkkAmABvAZUCVgCYAGoBxQJjAJgAZgHmAnAAmABiAQIDfQCYAF8BLgOLAJgAWQEyA5gAmABSAS8DpQCYAEkBKwOyAJgAPwEsA78AmAAzAUMDzQCYAB0BFQPaAJgADgHiAucAmAADAQQD9ACYAOEAKwMM/4sA5QBgAxn/iwDwAEoCJv+LAP0AFAIz/4sAIAFXA0H/iwAxASYDTv+LAD0BLgNb/4sAQwEMA2j/iwBJAdkCdf+LAE4BrAKD/4sAVAGfApD/iwBZAYECnf+LAF4BbwKq/4sAYgFcArf/iwBkARECxf+LAH4BOwPS/4sAigFEA9//iwCUAS8D7P+LAJsByAL5/4sAogHcAgcAiwCoATIDFACLAKQBawMhAIsAmgFvAy4AiwCNAUoDOwCLAHsBpgJJAIsAcAGLAlYAiwBpAaQCYwCLAGUBywJwAIsAYAHnAn0AiwBcAQwDiwCLAFcBMQOYAIsAUAE6A6UAiwBHASoDsgCLAD0BMAO/AIsAMAFVA80AiwAXAcwC2gCLAAkBrQLnAIsA+wDQAvQAiwDlAGoDDP99AOAAagMZ/30A5wDqASb/fQD/AGQCM/99ABYBDQNB/30ALwE0A07/fQA5ASoDW/99AEEBCgNo/30ARgHXAnX/fQBLAaMCg/99AFEBhwKQ/30AVwGEAp3/fQBaAV8Cqv99AF4BGAK3/30AZwEVAsX/fQBzAT8C0v99AHgB6gHf/30AhAHuAez/fQClAe4C+f99AKwB0QIHAH0ArwEyAxQAfQCWAVcCIQB9AJEBqAIuAH0AjgH3AjsAfQCBAeICSQB9AHIBoAJWAH0AaAGQAmMAfQBjAccCcAB9AF8B4QJ9AH0AWQHuAosAfQBTAQsDmAB9AEwBLwOlAH0ARQE6A7IAfQA6ASsDvwB9ACsBWgPNAH0AEQGyAtoAfQAJAQED5wB9APAAgQL0AH0A6ACmAwz/cADhAKoDGf9wAOQACwIm/3AA9wAtAjP/cAAIAWcCQf9wACsBWgNO/3AANgEvA1v/cAA8AesCaP9wAEMBxQJ1/3AASAGjAoP/cABOAYoCkP9wAFEBcQKd/3AAVAEPAqr/cABeASkCt/9wAGkBVwLF/3AAcAEuAtL/cAB2Ac8B3/9wAIgB/QHs/3AAnwGLAvn/cACsAcYCBwBwAKoBugIUAHAAmwFNAiEAcACaAekCLgBwAJUBSAM7AHAAhAEJA0kAcAByAbECVgBwAGcBkQJjAHAAYAG7AnAAcABbAdoCfQBwAFYB4gKLAHAATgHiApgAcABGAf4CpQBwAEEBQAOyAHAAOAExA78AcAAiASoDzQBwAA0BqQLaAHAAAwHkAucAcADsAD8DDP9jANoAVgMZ/2MA8gARAyb/YwD7AMoCM/9jAPsA4wFB/2MAIgE7A07/YwAuAREDW/9jADUB2QJo/2MAQAHVAnX/YwBHAckCg/9jAEkBmAKQ/2MASQFPAp3/YwBMASECqv9jAE8B6gG3/2MAUwF4AcX/YwBaAe0A0v9jAGYBfQDf/2MAdQF6AOz/YwCHAfoA+f9jAJcBnwEHAGMAjgHsABQAYwCLARoBIQBjAIEBfwEuAGMAewEwAjsAYwBzAZsCSQBjAGoBwAJWAGMAYwHaAmMAYwBZAb8CcABjAFUB0gJ9AGMAUQHZAosAYwBLAfgCmABjAD0B2wKlAGMAOwE4A7IAYwAzAVEDvwBjABcBywLNAGMACAGUAtoAYwADAR0D5wBjAPYA4QMZ/1YA7QCkAyb/VgD7AAYDM/9WAPQAqgFB/1YAFAHFAk7/VgAiAcACW/9WACUBewJo/1YAPAEMA3X/VgBAAdECg/9WAD0BWAKQ/1YANgGDAZ3/VgA2AdsAqv9WAD8B4QC3/1YATQE0AcX/VgBWAQYB0v9WAGYBMAHf/1YAeAFeAez/VgCGAXMB+f9WAIwBSAEHAFYAiAETARQAVgCGAVwBIQBWAHoBZgEuAFYAaQFFATsAVgBdAWoBSQBWAFEBXAFWAFYARgFxAWMAVgBAAbYBcABWAEYBiQJ9AFYATQH8AosAVgBIASADmABWAC8BcgKlAFYAMAHlArIAVgAnAeUCvwBWABABhwLNAFYABAGtAtoAVgAEAUAD5wBWAPEA0QMZ/0kA7ADDAyb/SQD5ABoDM/9JAO4AlwFB/0kABwEoAk7/SQAVAUMCW/9JABQBvgFo/0kAMwHsAnX/SQA0AZcCg/9JACsBmAGQ/0kAKwG7AJ3/SQA4AVEBqv9JAEsBDgK3/0kAVAHOAcX/SQBgAd8B0v9JAG8B7wHf/0kAewHiAez/SQCIAfcB+f9JAJABKgIHAEkAkwFfAhQASQCNAWYCIQBJAIIBXgIuAEkAdAFRAjsASQBoAXICSQBJAFcBSQJWAEkAPwEwAWMASQA2AfwAcABJADMBhAF9AEkAPAGYAosASQBFAUgDmABJACMBDgKlAEkAJAGYArIASQAbAYgCvwBJAAcBLALNAEkABAHtAtoASQD/ANQDGf87AOQAtQMm/zsA8wAaAzP/OwDpAIwBQf87APwAugFO/zsABgHCAVv/OwAGARcBaP87ACIBSgJ1/zsAKQE0AoP/OwAgAewAkP87ACkB3gCd/zsALgHiAKr/OwA4AUQBt/87AEoBlwHF/zsAVAGlAdL/OwBhAcUB3/87AG4B6AHs/zsAegEUAvn/OwCAASICBwA7AIIBSgIUADsAfQFHAiEAOwByASsCLgA7AGYBBAI7ADsAWQEUAkkAOwBDAXoBVgA7ADcBGQFjADsAMAHXAHAAOwAsAVUBfQA7ADcBkAKLADsAOAHwApgAOwASAUUBpQA7ABYB8AGyADsAEAEhAr8AOwABARYCzQA7AAMBMgPaADsA+QDmAyb/LgDlAHcDM/8uAOMAOwJB/y4A9ACSAU7/LgD7AE4BW/8uAAAB0gBo/y4AFQHRAXX/LgAfAdsBg/8uABoByACQ/y4AIgHMAJ3/LgAwAWIBqv8uADoBvQG3/y4ARgH6AcX/LgBSARUC0v8uAFsBFgLf/y4AYwETAuz/LgBqARsC+f8uAG4BIQIHAC4AbwE0AhQALgBvAYcCIQAuAGsBsgIuAC4AYwGlAjsALgBXAYoCSQAuAE8BhgJWAC4APwEJAmMALgAoAdkAcAAuACEB4gB9AC4ALQFIAosALgArAZACmAAuAA4BPwGlAC4AEQHoAbIALgAKARQCvwAuAPYAgALNAC4A+QCoA9oALgDxAOgDM/8hANoA9wFB/yEA6QBKAU7/IQDzACABW/8hAPgArABo/yEABgEXAXX/IQATAV4Bg/8hABMBmQCQ/yEAGgGfAJ3/IQArAXgBqv8hADoB5QG3/yEARwFKAsX/IQBNATgC0v8hAFIBDwLf/yEAVwEJAuz/IQBeAT8C+f8hAGQBbQIHACEAYwFYAhQAIQBkAZECIQAhAGQBxQIuACEAYAHxAjsAIQBYAeoCSQAhAEYBVAJWACEANwH2AWMAIQAhAc8AcAAhABsB2gB9ACEAJgEUAosAIQAYAckBmAAhAAcBJQGlACEACAHGAbIAIQD8AM4BvwAhAO8AWAJB/xQA3gCwAU7/FADrAP0AW/8UAPMAywBo/xQA+wCaAHX/FAAIAdUAg/8UAA4BrwCQ/xQAEwGFAJ3/FAAjAV4Bqv8UADABsgG3/xQANQG4AcX/FAA5AcgB0v8UAEAB+QHf/xQARwElAuz/FABLAT4C+f8UAFABaQIHABQATgFaAhQAFABQAYsCIQAUAEwBggIuABQATAGfAjsAFABIAXYCSQAUADwBPAJWABQAJwFsAWMAFAAaAYsAcAAUABYB3QB9ABQAFwF0AYsAFAAMAT8BmAAUAP8A/QClABQA+wBJAbIAFADuAOQBQf8HANYArwFO/wcA4QDWAFv/BwDqAJIAaP8HAPUAmgB1/wcA/wCzAIP/BwAEAXoAkP8HAA0BkwCd/wcAFQGzAKr/BwAiAVEBt/8HACoBUwHF/wcALwFsAdL/BwAuARkB3/8HADABDAHs/wcALwHcAPn/BwAuAcsABwAHADIB9AAUAAcAMgEYASEABwA4Ab8BLgAHAD4BAwI7AAcAOAEiAkkABwArAb0BVgAHABoBwwBjAAcAFAGAAHAABwAPAb8AfQAHAAwBCAGLAAcAAwH0AJgABwD7AAQBpQAHAO8A+wCyAAcA5gDYAUH/+f/KAJwBTv/5/9cAvgBb//n/4QCGAGj/+f/sAJYAdf/5//UAggCD//n//QBmAJD/+f8GAZEAnf/5/wsBbACq//n/FAHUALf/+f8hAVUBxf/5/ygBcAHS//n/JwEtAd//+f8kAbwA7P/5/yUBpQD5//n/JgHDAAcA+f8pAdoAFAD5/y0BUwEhAPn/MgGuAS4A+f8xAeoBOwD5/yQBhAFJAPn/FwGeAFYA+f8TAaEAYwD5/w8BxwBwAPn/CAHDAH0A+f8EAfcAiwD5//wAAgGYAPn/8gD4AKUA+f/nAPQAsgD5/9sA2wFO/+z/zQBlAVv/7P/aAKkAaP/s/+IAdAB1/+z/7ABfAIP/7P/4ALwAkP/s//wAagCd/+z/BAFvAKr/7P8KAXMAt//s/xMB6gDF/+z/GQECAdL/7P8cAQEB3//s/xsBoADs/+z/HwHIAPn/7P8lAUcBBwDs/yAB5gAUAOz/JQFNASEA7P8mAYIBLgDs/x0BMAE7AOz/FgHOAEkA7P8TAdIAVgDs/w8B7QBjAOz/CQHhAHAA7P8BAcAAfQDs/wABPgGLAOz/8wACAZgA7P/oAOoApQDs/98A3AFO/9//xACQAVv/3//QAKsAaP/f/9oAjQB1/9//5gCgAIP/3//wALUAkP/f//QAdwCd/9///gCxAKr/3/8DAZoAt//f/wYBaQDF/9//DAGSANL/3/8PAYoA3//f/xUB1wDs/9//FgHAAPn/3/8bAR0BBwDf/xkB5QAUAN//GwEhASEA3/8YARsBLgDf/xMB6AA7AN//CwGaAEkA3/8PARwBVgDf/woBFQFjAN///QCmAHAA3//7AOwAfQDf//EAwwCLAN//6QD2AJgA3//hABcBpQDf/9cAOAJb/9L/xwCTAWj/0v/TALsAdf/S/9wApQCD/9L/5ACHAJD/0v/tAJYAnf/S//QAowCq/9L/+wC7ALf/0v//AIwAxf/S/wIBbQDS/9L/BwGNAN//0v8JAYwA7P/S/w8B0wD5/9L/DwHfAAcA0v8MAbUAFADS/xEB/QAhANL/DAHVAC4A0v8MAQsBOwDS/wYByABJANL/BgEYAVYA0v/9ANIAYwDS//YAxQBwANL/9AAUAX0A0v/mALcAiwDS/+AA5QCYANL/0wDcAKUA0v/ZAAQDW//F/8AAPQJo/8X/xQC2AHX/xf/QAIMAg//F/9kAiwCQ/8X/5wDxAJ3/xf/pAHoAqv/F//EAkAC3/8X/9wC7AMX/xf/6AKAA0v/F//0AgQDf/8X//QBMAOz/xf8DAakA+f/F/wMBjgAHAMX/AQF8ABQAxf8HAfoAIQDF/wIBrwAuAMX/AwEOATsAxf/8AMwASQDF//wAFgFWAMX/8wC8AGMAxf/yAB0BcADF/+YA2wB9AMX/2gCZAIsAxf/UANUAmADF/88ApwGlAMX/4wDoA1v/t//NAL8DaP+3/8EAlQF1/7f/xACtAIP/t//PAJ4AkP+3/9YAhwCd/7f/3wCEAKr/t//nAJQAt/+3/+0AoQDF/7f/8QCZANL/t//yAGoA3/+3//QASwDs/7f/9gBmAPn/t//3AF4ABwC3//cAaQAUALf/+QCeACEAt//4AL8ALgC3//YAywA7ALf/8QC5AEkAt//yAAYBVgC3/+kA0gBjALf/4gDAAHAAt//cAPAAfQC3/9MA6gCLALf/xwAHAZgAt//ZAPcCpQC3/9kA6ANb/6r/yADoA2j/qv/JAN8Cdf+q/7oAMQGD/6r/wQB5AJD/qv/MAJ8Anf+q/9IAcgCq/6r/3ACjALf/qv/iAKQAxf+q/+UAiQDS/6r/6ACCAN//qv/pAFQA7P+q/+sARAD5/6r/7QBoAAcAqv/sAFsAFACq/+4AlgAhAKr/6gB5AC4Aqv/qAKAAOwCq/+gA1ABJAKr/5ADeAFYAqv/cAMQAYwCq/9gA2gBwAKr/0ADyAH0Aqv/CALoAiwCq/8YABwKYAKr/1QBWA6UAqv/JAOgDW/+d/7cA6ANo/53/wwAuA3X/nf+9AGECg/+d/7MAtQCQ/53/vwCWAJ3/nf/HAJYAqv+d/88AoAC3/53/0wB6AMX/nf/XAHMA0v+d/9sAbQDf/53/3QBQAOz/nf/fAEMA+f+d/+AATgAHAJ3/4QB1ABQAnf/gAHQAIQCd/94AYAAuAJ3/3ACCADsAnf/aAKwASQCd/9YAuwBWAJ3/0ADFAGMAnf/IAKwAcACd/78AugB9AJ3/vQCVAYsAnf/PAC8DmACd/8cALwOlAJ3/twA8A7IAnf+iAOgDW/+Q/6EA6ANo/5D/sgATA3X/kP+7AAMDg/+Q/68AwQGQ/5D/rQCOAJ3/kP+6AMAAqv+Q/8AAlwC3/5D/xgCiAMX/kP/JAFUA0v+Q/84AYADf/5D/0QBcAOz/kP/SAEIA+f+Q/9MATwAHAJD/1QCDABQAkP/SAF0AIQCQ/9EAawAuAJD/0ACMADsAkP/LAJcASQCQ/8QAbABWAJD/wACPAGMAkP+6ALkAcACQ/7kAqAF9AJD/ygAhA4sAkP/CAAsDmACQ/7MAEQOlAJD/ogA+A7IAkP+JAOgDW/+D/+0A4wNo/4P/8gAYA3X/g//tANICg/+D/+kA1QKQ/4P/0wC6AZ3/g//KANIAqv+D/8oAqAC3/4P/zADQAMX/g//IAFgA0v+D/8gATwDf/4P/yABCAOz/g//IAEYA+f+D/8gAVQAHAIP/yQBwABQAg//IAGEAIQCD/8kAXQAuAIP/ygCXADsAg//JAIcASQCD/8kAiwBWAIP/yACxAGMAg//UALoBcACD/+4AGAN9AIP/8gD7AosAg//yAPUCmACD//MAFQOlAIP/9QA+A7IAg//0AOgDvwCD/9wALgNO/3X/yADdAVv/df/iAG0DaP91//IAGgN1/3X/7QDLAoP/df/sAKICkP91/+kAuAKd/3X/4gCCAqr/df/ZAAcCt/91/8wADQHF/3X/yACRANL/df/IAGMA3/91/8gAYwDs/3X/yABsAPn/df/JAHkABwB1/8kAiwAUAHX/yABrACEAdf/IAIAALgB1/8gAlQA7AHX/ygDXAEkAdf/TAKgBVgB1/+QAowJjAHX/8AARA3AAdf/yAOgCfQB1//IA6gKLAHX/8wABA5gAdf/zABIDpQB1//QAPAOyAHX/9AAyA78Adf/xAG8DzQB1/88AdgLaAHX/1gDaAjP/aP/WAH0CQf9o/80AMwJO/2j/1QAQAlv/aP/0AHQDaP9o//IAKwN1/2j/7QDNAoP/aP/sAKACkP9o/+sAiwKd/2j/7ACOAqr/aP/rAKQCt/9o/+gArALF/2j/3gA7AtL/aP/aAAsC3/9o/9cA2AHs/2j/2gAIAvn/aP/aAAUCBwBo/9sAFQIUAGj/3gA4AiEAaP/iAHoCLgBo/+gAyAI7AGj/6wDnAkkAaP/zACwDVgBo//IA8wJjAGj/8gDUAnAAaP/yAOUCfQBo//IA9AKLAGj/8wAEA5gAaP/zABADpQBo//QANwOyAGj/9AA4A78AaP/zADUDzQBo/+oARgPaAGj/ywCCAecAaP/XANsC9ABo/9oABgMBAWj/1AClAhn/W//TAJICJv9b/9EAbgIz/1v/zwB+AUH/W//JAC0BTv9b/+sANgNb/1v/9QBBA2j/W//yACgDdf9b/+4A1gKD/1v/7QCwApD/W//sAJsCnf9b/+sAfQKq/1v/7ACNArf/W//tAKECxf9b/+0AsQLS/1v/6wCCAt//W//pAHEC7P9b/+sAjAL5/1v/7ACgAgcAW//tAK4CFABb//AA4QIhAFv/9gAaAy4AW//2AA4DOwBb//YACgNJAFv/9QDxAlYAW//zAOACYwBb//IA3QJwAFv/8wD1An0AW//0AP8CiwBb//QABwOYAFv/9AATA6UAW//1ADEDsgBb//QAOQO/AFv/8wAvA80AW//sAFoD2gBb/8kAUwHnAFv/0ACnAfQAW//RAO0BAQFb/9QAxwIPAVv/0gCmAgz/Tv/PAIsCGf9O/8oAFAIm/07/yAAeATP/Tv/KABgBQf9O/8oALAFO/07/6wAvA1v/Tv/1ADwDaP9O//IAHgN1/07/7wDdAoP/Tv/tAKoCkP9O/+wAnQKd/07/7ACJAqr/Tv/tAJkCt/9O/+0AlQLF/07/7QCUAtL/Tv/rAGoC3/9O/+wAfQLs/07/7gCZAvn/Tv/uAKICBwBO//EA3gIUAE7/9QADAyEATv/1AO0CLgBO//UA6gI7AE7/9QDsAkkATv/1AO4CVgBO//MA3wJjAE7/9AD8AnAATv/0APgCfQBO//QAAwOLAE7/9AAJA5gATv/0ABMDpQBO//UALQOyAE7/9AA2A78ATv/zAD4DzQBO/+IA6QLaAE7/ygBDAecATv/NAGgB9ABO/8wAbgEBAU7/ygB/AQ8BTv/LAMUBHAFO/9EAxgIpAU7/zgCWAvH+Qf/PAIQC//5B/8kATQIM/0H/xQAfARn/Qf/FAO0AJv9B/8UA0AAz/0H/xwDrAEH/Qf/IAAYBTv9B/+QA3wJb/0H/9QBLA2j/Qf/zAB4Ddf9B/+8A4AKD/0H/7QCwApD/Qf/tAKgCnf9B/+wAlQKq/0H/7QCTArf/Qf/uAJsCxf9B/+wAhALS/0H/6wBoAt//Qf/sAH4C7P9B/+8ArwL5/0H/8gDfAgcAQf/1APsCFABB//YA/AIhAEH/9QDvAi4AQf/2APoCOwBB//UA8QJJAEH/9QDvAlYAQf/0APcCYwBB//UA/gJwAEH/9QAKA30AQf/1ABMDiwBB//QADAOYAEH/9AASA6UAQf/1AC0DsgBB//QANAO/AEH/8gBwA80AQf/RAOQB2gBB/8wAPAHnAEH/ygA2AfQAQf/IACoBAQFB/8YAKwEPAUH/xgBTARwBQf/IAJoBKQFB/80AugI2AUH/zQCeAtf+M//LAJoC5P4z/8QAKQLx/jP/xgBTAf/+M//BAPYADP8z/8IAxQAZ/zP/wgC1ACb/M//DAJ8AM/8z/8UAuABB/zP/yADiAE7/M//VABICW/8z//MAXgNo/zP/8wAcA3X/M//vAN4Cg/8z/+4AswKQ/zP/7gCvAp3/M//tAKECqv8z/+0AlQK3/zP/7wCpAsX/M//tAJUC0v8z/+wAewLf/zP/7QB+Auz/M//tAJYC+f8z//QA+QIHADP/9gD8AhQAM//3AAIDIQAz//cACAMuADP/9wAKAzsAM//2AAEDSQAz//YA+gJWADP/9gACA2MAM//2AAYDcAAz//UACAN9ADP/9QAMA4sAM//0AAsDmAAz//QAEQOlADP/9QAsA7IAM//0ADwDvwAz/+cAFAPNADP/ygA5AdoAM//JABgB5wAz/8gAEAH0ADP/xwAYAQEBM//BAOMADwEz/8YARwEcATP/xABPASkBM/+/ADsBNgEz/8YAzAFDATP/ygCqAlEBM//KAKYCvf4m/8kAmALK/ib/xABmAtf+Jv++AC0B5P4m/78A+QDx/ib/wwAgAf/+Jv/AAL0ADP8m/8IAugAZ/yb/wACOACb/Jv/CAI4AM/8m/8MAmQBB/yb/xwDJAE7/Jv/KAEQBW/8m/+cA+QJo/yb/8wAoA3X/Jv/vAN0Cg/8m/+4AuAKQ/yb/7wCxAp3/Jv/uAKsCqv8m/+4AnQK3/yb/7gCbAsX/Jv/uAJQC0v8m/+8ApgLf/yb/7wC0Auz/Jv/vAKsC+f8m//EA0AIHACb/9gADAxQAJv/3AAYDIQAm//gADwMuACb/+AAWAzsAJv/3AA0DSQAm//YA/QJWACb/9QD8AmMAJv/1AAIDcAAm//UABwN9ACb/9QAMA4sAJv/0AAsDmAAm//QAEgOlACb/9QAwA7IAJv/xAGcDvwAm/84ApAHNACb/yQD9ANoAJv/IAPgA5wAm/8YA7gD0ACb/xADsAAEBJv/CANoADwEm/8QAJwEcASb/wgAuASkBJv+8AMEANgEm/7wACwFDASb/vwBgAVEBJv/BALkBXgEm/8YAvwJrASb/xgCgAqL+Gf/HAK4Cr/4Z/8MAhwK9/hn/vABdAcr+Gf+5ANYA1/4Z/7kAoADk/hn/wwAzAfH+Gf/AAPIA//4Z/8AAtAAM/xn/vwCVABn/Gf/AAIgAJv8Z/8AAcAAz/xn/wgB9AEH/Gf/EAIcATv8Z/8YAvwBb/xn/0gDaAWj/Gf/sABkDdf8Z//AA5gKD/xn/7gC8ApD/Gf/uAKsCnf8Z/+8ArQKq/xn/7wCnArf/Gf/uAJ0Cxf8Z/+4AmQLS/xn/7wCkAt//Gf/wAKwC7P8Z//EAvAL5/xn/8wDiAgcAGf/3AAoDFAAZ//gACwMhABn/+AALAy4AGf/4ABMDOwAZ//cACwNJABn/9wAGA1YAGf/2AAgDYwAZ//YABgNwABn/9QAGA30AGf/1AAsDiwAZ//QACQOYABn/9AAVA6UAGf/zAGgDsgAZ/9UADQK/ABn/yQATAc0AGf/GAMYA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";
+function stHead(){
+  var bin=atob(HEAD_B64),n=bin.length/8,dv=new DataView(new ArrayBuffer(bin.length)),F=mk(n,true),K=new Float32Array(n*2),Wt=new Float32Array(n);
+  for(var j=0;j<bin.length;j++)dv.setUint8(j,bin.charCodeAt(j));
+  for(var i=0;i<n;i++){var x=dv.getInt16(i*8,true)/1000,y=dv.getInt16(i*8+2,true)/1000,w=dv.getInt16(i*8+6,true)/1000,f=(y+0.6)/0.32;
+    K[i*2]=x;K[i*2+1]=y;Wt[i]=w*(f<0?0:f>1?1:f);F.SZ[i]=0.45+1.15*Wt[i];F.E[i]=Wt[i]<0.04?-9:-0.52+Wt[i]*1.05;}
+  F.upd=function(t){var tilt=SMX*0.1,ct=Math.cos(tilt),st=Math.sin(tilt);
+    for(var i=0;i<n;i++){var x=K[i*2],y=K[i*2+1],rr=Math.sqrt(x*x+(y-0.18)*(y-0.18)),z=0.008*Math.sin(rr*15-t*2.2);
+      F.P[i*3]=x*ct+z*st;F.P[i*3+1]=y;F.P[i*3+2]=-x*st+z*ct;}};
+  F.upd(0);return F;
+}
+function stGuitar(){
+  var NSTR=6,SP=170,RINGS=[0.16,0.19,0.215,0.24,0.27,0.3],RIP=4,RIPN=90,rn=0;
+  RINGS.forEach(function(r){rn+=Math.round(TAU*r/0.012);});
+  var F=mk(rn+NSTR*SP+RIP*RIPN,true);
+  F.upd=function(t){var i=0,c_=Math.cos(0.55),s_=Math.sin(0.55),yaw=Math.sin(t*0.2)*0.6,cw=Math.cos(yaw),sw=Math.sin(yaw),hx=-0.05;
+    function put(x,y,z,e,sz){var y1=y*c_-z*s_,z1=y*s_+z*c_;F.P[i*3]=x*cw+z1*sw;F.P[i*3+1]=y1;F.P[i*3+2]=-x*sw+z1*cw;F.E[i]=e;F.SZ[i]=sz;i++;}
+    RINGS.forEach(function(r,ri){var m=Math.round(TAU*r/0.012);for(var q=0;q<m;q++){var a=q/m*TAU,pat=Math.sin(a*(12+ri*6)+ri+t*0.3*(ri%2?1:-1)),e=(ri===0||ri===5)?0.35:(pat>0.3?0.15:-0.35);put(hx+r*Math.cos(a),r*Math.sin(a),-0.02*ri,e,1);}});
+    for(var k=0;k<RIP;k++){var ph2=(t*0.35+k/RIP)%1,rr=0.32+ph2*0.42,e2=0.12-1.0*ph2;for(var q2=0;q2<RIPN;q2++){var a2=q2/RIPN*TAU;put(hx+rr*Math.cos(a2),rr*Math.sin(a2),-0.12,e2,0.8);}}
+    for(var st=0;st<NSTR;st++){var ya=(st-2.5)*0.045,yb=(st-2.5)*0.022,om=2.3+st*0.5;
+      for(var q3=0;q3<SP;q3++){var u=q3/(SP-1),xx=-0.62+u*1.72,env=Math.sin(Math.PI*u),dz=0.035*env*Math.sin(t*om+st*1.3)+0.01*Math.sin(2*Math.PI*u)*Math.sin(t*om*2.1+st),fd=u>0.8?1-(u-0.8)*3:1;
+        put(xx,ya+(yb-ya)*u,0.08+dz,(0.3+Math.abs(dz)*8)*fd-(1-fd)*0.5,1.05);}}
+  };
+  F.upd(0);return F;
+}
+function stWaves(){
+  var NX=120,NW=6,RB=3,SX=60,SZn=9,F=mk(RB*NX*NW+SX*SZn);
+  function cyv(rb,x,t,env){return [0.27,0.22,0.18][rb]*Math.sin(x*3.4-t*1.1+rb*0.9)*env;}
+  F.upd=function(t){var i=0,yaw=-0.5+Math.sin(t*0.18)*0.3,cy=Math.cos(yaw),sy=Math.sin(yaw);
+    function put(x,y,z,e){F.P[i*3]=x*cy+z*sy;F.P[i*3+1]=y;F.P[i*3+2]=-x*sy+z*cy;F.E[i]=e;i++;}
+    for(var rb=0;rb<RB;rb++){var zo=(rb-1)*0.26;
+      for(var a=0;a<NX;a++){var s=a/(NX-1),x=s*2-1,env=Math.pow(Math.sin(Math.PI*s),0.6),y0=cyv(rb,x,t,env),p=x*2.2-t*0.5+rb,w=0.12*env,cp=Math.cos(p),sp=Math.sin(p);
+        for(var b=0;b<NW;b++){var u=b/(NW-1)*2-1;put(x,y0+u*w*cp,zo+u*w*sp,(Math.abs(u)>0.85?0.45:0)-rb*0.08);}}}
+    for(var a2=0;a2<SX;a2++){var s2=a2/(SX-1),x2=s2*2-1,env2=Math.pow(Math.sin(Math.PI*s2),0.6);
+      for(var c=0;c<SZn;c++){var f=c/(SZn-1)*2,r0=Math.min(1,Math.floor(f)),fr=f-r0,ya=cyv(r0,x2,t,env2),yb=cyv(r0+1,x2,t,env2);put(x2,ya+(yb-ya)*fr,(f-1)*0.26,-0.48);}}
+  };
+  F.upd(0);return F;
+}
+function stEducation(){
+  var N=900,NC=160,F=mk(N+NC,true);
+  F.upd=function(t){var yaw=t*0.2,cy=Math.cos(yaw),sy=Math.sin(yaw),ct=Math.cos(0.4),st=Math.sin(0.4),yp=Math.cos(t*0.6);
+    for(var i=0;i<N+NC;i++){var core=i>=N,k=core?i-N:i,M=core?NC:N,yy=1-2*(k+0.5)/M,r=Math.sqrt(1-yy*yy),th=k*GA+(core?-t*0.3:0),R0=(core?0.17:0.5)*(1+0.04*Math.sin(t*1.3-yy*4));
+      var x=r*Math.cos(th)*R0,y=yy*R0,z=r*Math.sin(th)*R0,x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*ct-z1*st,z2=y*st+z1*ct;
+      var arm=core?0:((k%21===0||k%34===0)?0.3:0),d=(yy-yp)/0.14,pulse=core?0:Math.exp(-d*d);
+      F.P[i*3]=x1;F.P[i*3+1]=y1;F.P[i*3+2]=z2;F.E[i]=(core?-0.1:-0.32)+arm+pulse*0.6;F.SZ[i]=0.85+arm+pulse*0.6;}};
+  F.upd(0);return F;
+}
+var TXT=[[0.22,0.14,0.3,0.1,0.18],[0.12,0.26,0.16,0.2,0.1,0.22],[0.3,0.12,0.18,0.24,0.14],[0.16,0.2,0.1,0.28,0.18],[0.24,0.12,0.2]];
+function stResearch(){
+  var pts=[],words=0;
+  for(var L=0;L<5;L++){var xo=(L-2)*0.06,yo=(2-L)*0.03,zo=(2-L)*0.18,w0=0;
+    TXT.forEach(function(ln,li){var x=-0.86+xo,y=0.3-li*0.15+yo;ln.forEach(function(w){for(var p=0;p<=w+1e-4;p+=0.02)pts.push(x+p,y,zo,w0,L);x+=w+0.06;w0++;});});words=w0;}
+  var n=pts.length/5,F=mk(n);
+  F.upd=function(t){var ry=-0.55+Math.sin(t*0.2)*0.2,cy=Math.cos(ry),sy=Math.sin(ry);
+    for(var j=0;j<n;j++){var L=pts[j*5+4],cur=Math.floor(t*2.4+L*7)%(words+4),w=pts[j*5+3],e=w===cur?0.75:(w<cur?0.05:-0.4);
+      var x=pts[j*5],y=pts[j*5+1]+0.008*Math.sin(x*6+t*1.5+L),z=pts[j*5+2];
+      F.P[j*3]=x*cy+z*sy;F.P[j*3+1]=y;F.P[j*3+2]=-x*sy+z*cy;F.E[j]=e-L*0.08;}};
+  F.upd(0);return F;
+}
+function stMonitor(){
+  var L=[];
+  function pt(x,y,z,e,sz){L.push(x,y,z,e,sz||1);}
+  function line(ax,ay,az,qx,qy,qz,sp,e){var d=Math.hypot(qx-ax,qy-ay,qz-az),c=Math.max(1,Math.round(d/sp));for(var q=0;q<=c;q++){var f=q/c;pt(ax+(qx-ax)*f,ay+(qy-ay)*f,az+(qz-az)*f,e);}}
+  function rrect(cx,cy,z,hw,hh,r,sp,e){
+    var n=Math.round((4*(hw+hh))/sp);for(var k=0;k<n;k++){var f=k/n*4*(hw+hh),x,y;
+      if(f<2*hw){x=-hw+f;y=-hh;}else if(f<2*hw+2*hh){x=hw;y=-hh+(f-2*hw);}else if(f<4*hw+2*hh){x=hw-(f-2*hw-2*hh);y=hh;}else{x=-hw;y=hh-(f-4*hw-2*hh);}
+      var ex=Math.max(0,Math.abs(x)-(hw-r)),ey=Math.max(0,Math.abs(y)-(hh-r));if(ex>0&&ey>0){var l=Math.hypot(ex,ey);x=Math.sign(x)*((hw-r)+ex/l*r);y=Math.sign(y)*((hh-r)+ey/l*r);}
+      pt(cx+x,cy+y,z,e);}}
+  var FZ=0.18,BZ=-0.45;
+  rrect(0,0,FZ,0.34,0.44,0.05,0.011,0.35);
+  rrect(0,-0.02,BZ,0.28,0.38,0.05,0.016,-0.3);
+  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(c){line(c[0]*0.33,c[1]*0.43,FZ,c[0]*0.27,-0.02+c[1]*0.37,BZ,0.014,0.0);});
+  for(var sx=-0.3;sx<=0.3;sx+=0.06)for(var sz=BZ+0.05;sz<FZ;sz+=0.06){pt(sx,0.44-(sz-FZ)*0.1,sz,-0.48,0.8);}
+  for(var sy=-0.4;sy<=0.4;sy+=0.06)for(var sz2=BZ+0.05;sz2<FZ;sz2+=0.06){pt(0.34-(FZ-sz2)*0.1,sy,sz2,-0.5,0.8);pt(-0.34+(FZ-sz2)*0.1,sy,sz2,-0.5,0.8);}
+  rrect(0,0.17,FZ+0.004,0.27,0.21,0.04,0.012,0.05);
+  line(0.03,-0.2,FZ+0.004,0.22,-0.2,FZ+0.004,0.012,0.1);line(0.03,-0.23,FZ+0.004,0.22,-0.23,FZ+0.004,0.012,-0.2);
+  for(var k2=0;k2<10;k2++)pt(-0.2+k2*0.012,-0.31,FZ+0.004,-0.2);
+  line(-0.32,-0.46,FZ+0.04,0.32,-0.46,FZ+0.04,0.014,-0.1);line(-0.32,-0.46,FZ+0.04,-0.26,-0.46,BZ,0.014,-0.25);line(0.32,-0.46,FZ+0.04,0.26,-0.46,BZ,0.014,-0.25);
+  var KZ0=0.32,KZ1=0.55,KY=-0.46;
+  line(-0.3,KY,KZ0,0.3,KY,KZ0,0.014,0.05);line(0.3,KY,KZ0,0.3,KY,KZ1,0.014,0.05);line(0.3,KY,KZ1,-0.3,KY,KZ1,0.014,0.05);line(-0.3,KY,KZ1,-0.3,KY,KZ0,0.014,0.05);
+  for(var kx=0;kx<13;kx++)for(var kz=0;kz<4;kz++)pt(-0.26+kx*0.043,KY+0.012,KZ0+0.04+kz*0.05,(kz===3&&kx>3&&kx<9)?-0.1:-0.25,0.9);
+  var ns=L.length/5,SW=0.235,SH=0.185,SCY=0.17,SL=11,SLP=48,WAV=70,BARS=14,BR=6,n=ns+SL*SLP+WAV+BARS*BR+40+8,F=mk(n,true),BS=new Float32Array(L);
+  F.upd=function(t){var yaw=Math.sin(t*0.2)*0.22,cy=Math.cos(yaw),sy=Math.sin(yaw),i=0;
+    function put(x,y,z,e,sz){F.P[i*3]=x*cy+z*sy;F.P[i*3+1]=y;F.P[i*3+2]=-x*sy+z*cy;F.E[i]=e;F.SZ[i]=sz;i++;}
+    function scr(x,y){return FZ+0.01+0.03*(1-(x/SW)*(x/SW))*(1-((y-SCY)/SH)*((y-SCY)/SH));}
+    for(var m=0;m<ns;m++)put(BS[m*5],BS[m*5+1],BS[m*5+2],BS[m*5+3],BS[m*5+4]);
+    var scan=(t*0.35)%1;
+    for(var l=0;l<SL;l++){var y=SCY-SH+0.01+l*(2*SH-0.02)/(SL-1),bright=Math.abs((l/(SL-1))-scan)<0.08?0.0:-0.42;for(var q=0;q<SLP;q++){var x=-SW+0.01+q*(2*SW-0.02)/(SLP-1);put(x,y,scr(x,y),bright,0.75);}}
+    for(var q2=0;q2<WAV;q2++){var u=q2/(WAV-1),x2=-0.2+u*0.4,y2=SCY+0.06+0.045*Math.sin(u*13-t*2.2)*Math.sin(u*3.1+0.4);put(x2,y2,scr(x2,y2)+0.002,0.35,1);}
+    for(var b=0;b<BARS;b++){var xb=-0.2+b*0.031,h=1+(BR-1)*Math.abs(Math.sin(b*0.6+t*1.6));for(var r=0;r<BR;r++){var yb=SCY-0.15+r*0.022;put(xb,yb,scr(xb,yb)+0.002,r<h?0.25:-9,1);}}
+    for(var q3=0;q3<40;q3++){var x3=-0.21+q3*(0.42/39),y3=SCY+SH-0.03;put(x3,y3,scr(x3,y3)+0.002,0.15,0.9);}
+    for(var q4=0;q4<8;q4++){var y4=SCY-0.15+q4*0.012;put(0.2,y4,scr(0.2,y4)+0.002,(Math.floor(t*2)%2)?0.45:-9,0.9);}
+  };
+  F.upd(0);return F;
+}
+/* ligações entre formas */
+function bridges(){
+  var D=[[6,40],[6,36],[3,54],[5,38],[5,34],[6,38]],tot=0;D.forEach(function(d){tot+=d[0]*d[1];});
+  var F=mk(tot),U0=new Float32Array(tot),KK=new Uint8Array(tot),BI=new Uint8Array(tot),J=new Uint16Array(tot),R1=new Float32Array(tot),R2=new Float32Array(tot),MID=[];F.world=true;
+  for(var b=0;b<NS;b++){var A=LAY[b].c,B=LAY[(b+1)%NS].c;MID.push([(A[0]+B[0])/2,Math.max(A[1],B[1])+1.4,(A[2]+B[2])/2-0.3]);}
+  var i=0;D.forEach(function(d,b){for(var k=0;k<d[0];k++)for(var j=0;j<d[1];j++){U0[i]=(j+(k%2)*0.5)/d[1];KK[i]=k;BI[i]=b;J[i]=j;R1[i]=rnd()*2-1;R2[i]=rnd()*2-1;i++;}});
+  F.upd=function(t){
+    for(var i=0;i<tot;i++){
+      var b=BI[i],k=KK[i],j=J[i],u=(U0[i]+t*0.025)%1,ue=u*u*(3-2*u),x=u*4,y=0,z=0,e=-0.2,r1=R1[i],r2=R2[i],hide=false,dash=((u*11+k*0.37)%1)>0.7;
+      if(b===0){y=r1*0.5*(1-ue)+(k-2.5)*0.035*ue+Math.sin(u*22+k+t*2)*0.012*(1-ue);z=r2*0.22*(1-ue);e=-0.38+0.38*ue;}
+      else if(b===1){y=(k-2.5)*0.02*(1-ue)+Math.sin(x*7-t*2.4)*0.08*Math.sin(Math.PI*u);e=-0.15;}
+      else if(b===2){var rad=0.015+0.3*ue*ue,an=u*34+t*1.6+k*TAU/3;y=rad*Math.sin(an)+Math.sin(x*7-t*2.4)*0.06*(1-ue);z=rad*Math.cos(an);e=-0.2+0.15*ue;}
+      else if(b===3){var rd=0.3*(1-ue)*(1-ue),an2=u*34+t*1.6+k*1.26;y=rd*Math.sin(an2)+(0.3-k*0.15)*ue;z=rd*Math.cos(an2);if(ue>0.4&&dash)hide=true;e=-0.2;}
+      else if(b===4){y=(0.3-k*0.15)*(1-ue)+(0.025+k*0.05)*ue;if(ue<0.4&&dash)hide=true;if(ue>0.3&&k>=1+4*ue*Math.abs(Math.sin(j*0.8+t*1.4)))hide=true;e=-0.25+0.2*ue;}
+      else{y=(0.025+k*0.05)*(1-ue)+r1*0.5*ue;z=r2*0.22*ue;if(ue<0.35&&k>=1+4*(1-ue)*Math.abs(Math.sin(j*0.8+t*1.4)))hide=true;e=-0.2-0.18*ue;}
+      var fe=Math.min(1,u/0.08,(1-u)/0.08);e+=(fe-1)*0.7;
+      var A=LAY[b].c,B=LAY[(b+1)%NS].c,M=MID[b],ut=0.16+0.68*u,v=1-ut;
+      var px=v*v*A[0]+2*v*ut*M[0]+ut*ut*B[0],py=v*v*A[1]+2*v*ut*M[1]+ut*ut*B[1],pz=v*v*A[2]+2*v*ut*M[2]+ut*ut*B[2];
+      var tx=2*v*(M[0]-A[0])+2*ut*(B[0]-M[0]),ty=2*v*(M[1]-A[1])+2*ut*(B[1]-M[1]),tz=2*v*(M[2]-A[2])+2*ut*(B[2]-M[2]);
+      var bnx=-tz,bnz=tx,bl=Math.hypot(bnx,bnz)||1;bnx/=bl;bnz/=bl;
+      var nx=-bnz*ty,ny=bnz*tx-bnx*tz,nz=bnx*ty,nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;
+      F.P[i*3]=px+nx*y+bnx*z;F.P[i*3+1]=py+ny*y;F.P[i*3+2]=pz+nz*y+bnz*z;F.E[i]=hide?-9:e-0.15;}
+  };
+  F.upd(0);return F;
+}
+/* fundo de espaço: estrelas, nebulosas, órbitas e horizonte (coordenadas do mundo) */
+function background(){
+  var L=[],ns0,ns1;
+  for(var k=0;k<900;k++){var u=rnd()*2-1,th=rnd()*TAU,cu=Math.sqrt(1-u*u),rr=20+rnd()*10;L.push(rr*cu*Math.cos(th),rr*u*0.75,rr*cu*Math.sin(th),-0.25-rnd()*0.35,0.6+rnd()*1.3);}
+  ns0=L.length/5;
+  [[0.9,0.35],[3.6,-0.2],[5.3,0.15]].forEach(function(c){for(var k2=0;k2<480;k2++){var g1=(rnd()+rnd()+rnd()-1.5)*0.55,g2=(rnd()+rnd()+rnd()-1.5)*0.3,rr2=19+(rnd()-0.5)*4,a=c[0]+g1,el=c[1]+g2;
+    L.push(rr2*Math.cos(el)*Math.sin(a),rr2*Math.sin(el),rr2*Math.cos(el)*Math.cos(a),-0.4+rnd()*0.14,0.8+rnd()*0.7);}});
+  ns1=L.length/5;
+  var OR=2,ORN=320,HZ=240,n=ns1+OR*ORN+HZ,F=mk(n,true);F.world=true;F.bg=true;
+  for(var m=0;m<ns1;m++){F.P[m*3]=L[m*5];F.P[m*3+1]=L[m*5+1];F.P[m*3+2]=L[m*5+2];F.E[m]=L[m*5+3];F.SZ[m]=L[m*5+4];}
+  var E0=new Float32Array(F.E);
+  F.upd=function(t){for(var m=0;m<ns0;m++)F.E[m]=E0[m]+0.1*Math.sin(t*0.3+m*1.7);
+    var id=ns1;
+    for(var o=0;o<OR;o++){var rad=o?9.5:7.4,tilt=o?-0.32:0.22,ct=Math.cos(tilt),st=Math.sin(tilt),sp=(o?-1:1)*t*0.008,y=o?0.8:-0.3;
+      for(var q=0;q<ORN;q++){var a=q/ORN*TAU+sp,x=rad*Math.sin(a),z=rad*Math.cos(a);F.P[id*3]=x;F.P[id*3+1]=y*ct-z*st;F.P[id*3+2]=y*st+z*ct;F.E[id]=(q%16<2)?0.05:-0.3;F.SZ[id]=0.95;id++;}}
+    for(var q2=0;q2<HZ;q2++){var a2=q2/HZ*TAU;F.P[id*3]=15*Math.sin(a2);F.P[id*3+1]=-1.3;F.P[id*3+2]=15*Math.cos(a2);F.E[id]=(q2%6<3)?-0.36:-9;F.SZ[id]=0.8;id++;}
+  };
+  F.upd(0);return F;
+}
+/* emissores: cada ícone solta partículas com o seu carácter, que se afastam e vão formando o fundo (coordenadas do mundo) */
+function emitters(){
+  var PER=180,DOTS=[1,2,1,1,3,1],tot=0;DOTS.forEach(function(d){tot+=PER*d;});
+  var F=mk(tot,true);F.world=true;
+  var NP=NS*PER,DX=new Float32Array(NP),DY=new Float32Array(NP),DZ=new Float32Array(NP),OF=new Float32Array(NP),PD=new Float32Array(NP),O=[];
+  for(var i=0;i<NS;i++)O.push([LAY[i].c[0],LAY[i].c[1]+LAY[i].hy*LAY[i].sc,LAY[i].c[2]]);
+  for(var p=0;p<NP;p++){var x=rnd()*2-1,y=(rnd()*2-1)*0.6,z=rnd()*2-1,l=Math.hypot(x,y,z)||1;DX[p]=x/l;DY[p]=y/l;DZ[p]=z/l;OF[p]=rnd();PD[p]=30+rnd()*22;}
+  F.upd=function(t){var id=0;
+    for(var i=0;i<NS;i++){var o=O[i],nd=DOTS[i];
+      for(var k=0;k<PER;k++){var p=i*PER+k,L=(OF[p]+t/PD[p])%1,dist=5.5*(1-Math.pow(1-L,1.6)),dx=DX[p],dy=DY[p],dz=DZ[p];
+        if(i===3){var ang=dist*0.5,ca=Math.cos(ang),sa=Math.sin(ang),nx=dx*ca+dz*sa;dz=-dx*sa+dz*ca;dx=nx;}
+        var x=o[0]+dx*dist,y=o[1]+dy*dist,z=o[2]+dz*dist,px=-dz,pz=dx,pl=Math.hypot(px,pz)||1;px/=pl;pz/=pl;
+        if(i===1)y+=0.035*Math.sin(dist*20+t*6)*(1-L);
+        if(i===2){var w=0.25*Math.sin(dist*3-t*1.5);x+=px*w;z+=pz*w;}
+        if(i===5){x=Math.round(x/0.3)*0.3;y=Math.round(y/0.3)*0.3;z=Math.round(z/0.3)*0.3;}
+        var fd=L<0.08?L/0.08:(L>0.8?(1-L)/0.2:1),e=-0.42+0.6*fd*(1-L*0.45),sz=1.2-0.3*L;
+        for(var d=0;d<nd;d++){var ox=0,oy=0,oz=0;
+          if(i===1){ox=-dx*0.07*d;oy=-dy*0.07*d;oz=-dz*0.07*d;}
+          if(i===4){ox=px*0.045*(d-1);oz=pz*0.045*(d-1);}
+          F.P[id*3]=x+ox;F.P[id*3+1]=y+oy;F.P[id*3+2]=z+oz;F.E[id]=e-(i===1?d*0.2:0);F.SZ[id]=sz;id++;}}}
+  };
+  F.upd(0);return F;
+}
+
+/* ilha: chão flutuante, palco, estúdio e sala de aula (coordenadas do mundo) */
+function island(){
+  var L=[],CX=0,CZ=-0.4,RX=5.8,RZ=4.0,F0=FLOOR;
+  function pt(x,y,z,e,s){L.push(x,y,z,e,s||0.9);}
+  function line(a,b,sp,e,s){var d=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),c=Math.max(1,Math.round(d/sp));for(var q=0;q<=c;q++){var f=q/c;pt(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f,e,s);}}
+  function boxE(x0,x1,y0,y1,z0,z1,sp,e){var P=[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]];
+    [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(function(p){line(P[p[0]],P[p[1]],sp,e);});}
+  function table(x0,x1,z0,z1,h,e){boxE(x0,x1,F0+h-0.04,F0+h,z0,z1,0.03,e);[[x0,z0],[x1,z0],[x1,z1],[x0,z1]].forEach(function(c){line([c[0],F0,c[1]],[c[0],F0+h-0.04,c[1]],0.04,e-0.12);});}
+  function ring(cx,cy,cz,r,n,e,s){for(var j=0;j<n;j++){var a=j/n*TAU;pt(cx+r*Math.sin(a),cy,cz+r*Math.cos(a),e,s);}}
+  /* chão */
+  for(var k=1;k<=5;k++){var f=k/5,rx=RX*f,rz=RZ*f,n=Math.round(TAU*(rx+rz)/2/0.09);for(var j=0;j<n;j++){var a=j/n*TAU;pt(CX+rx*Math.sin(a),F0,CZ+rz*Math.cos(a),k===5?0.05:-0.4,k===5?1:0.8);}}
+  for(var r=0;r<20;r++){var a1=r/20*TAU+0.08;for(var f2=0.2;f2<=0.98;f2+=0.03)pt(CX+RX*f2*Math.sin(a1),F0,CZ+RZ*f2*Math.cos(a1),-0.48,0.75);}
+  var nR=Math.round(TAU*(RX+RZ)/2/0.07);
+  for(var j2=0;j2<nR;j2++){var a2=j2/nR*TAU,x=CX+RX*Math.sin(a2),z=CZ+RZ*Math.cos(a2);pt(x,F0-0.3,z,-0.2,0.9);if(j2%6===0)for(var hh=0.06;hh<0.3;hh+=0.06)pt(x,F0-hh,z,-0.32,0.8);}
+  for(var u=0;u<900;u++){var a3=rnd()*TAU,dd=Math.sqrt(rnd()),dp=rnd(),sh=1-dp*0.85;pt(CX+RX*sh*dd*Math.sin(a3),F0-0.35-dp*2.4,CZ+RZ*sh*dd*Math.cos(a3),-0.3-dp*0.3,0.8);}
+  /* palco */
+  var SX=0.9,SZ=-2.4,SR=2.0,SH=0.3;
+  for(var j3=0;j3<=64;j3++){var a4=-Math.PI/2+j3/64*Math.PI,x4=SX+SR*Math.sin(a4),z4=SZ+SR*Math.cos(a4);pt(x4,F0+SH,z4,0.15,1);pt(x4,F0,z4,-0.2,0.9);if(j3%4===0)line([x4,F0,z4],[x4,F0+SH,z4],0.05,-0.25);}
+  line([SX-SR,F0+SH,SZ],[SX+SR,F0+SH,SZ],0.04,0.0);
+  for(var rr=0.45;rr<SR;rr+=0.45){var n5=Math.round(Math.PI*rr/0.1);for(var j5=0;j5<=n5;j5++){var a5=-Math.PI/2+j5/n5*Math.PI;pt(SX+rr*Math.sin(a5),F0+SH,SZ+rr*Math.cos(a5),-0.36,0.8);}}
+  var AP=[SX+0.5,F0+5.0,SZ+0.2];
+  for(var c=0;c<18;c++){var ac=c/18*TAU;line(AP,[SX+1.05*Math.sin(ac),F0+SH+0.01,SZ+0.3+0.7*Math.cos(ac)],0.14,-0.38,0.75);}
+  for(var j6=0;j6<70;j6++){var a7=j6/70*TAU;pt(SX+1.05*Math.sin(a7),F0+SH+0.01,SZ+0.3+0.7*Math.cos(a7),0.1,1);}
+  [3.0,3.55].forEach(function(rad){for(var s=0;s<7;s++){var a6=-0.55+s*(1.1/6),sa=Math.sin(a6),ca=Math.cos(a6),x6=SX+rad*sa,z6=SZ+rad*ca;
+    for(var q=0;q<9;q++)pt(x6+((q%3)-1)*0.07*ca+(Math.floor(q/3)-1)*0.07*sa,F0+0.22,z6-((q%3)-1)*0.07*sa+(Math.floor(q/3)-1)*0.07*ca,-0.2,0.85);
+    var bx=x6+0.13*sa,bz=z6+0.13*ca;line([bx-0.1*ca,F0+0.22,bz+0.1*sa],[bx-0.1*ca,F0+0.48,bz+0.1*sa],0.03,-0.24);line([bx+0.1*ca,F0+0.22,bz-0.1*sa],[bx+0.1*ca,F0+0.48,bz-0.1*sa],0.03,-0.24);line([bx-0.1*ca,F0+0.48,bz+0.1*sa],[bx+0.1*ca,F0+0.48,bz-0.1*sa],0.03,-0.24);}});
+  /* estúdio */
+  table(-4.15,-2.65,0.15,1.05,0.6,-0.05);
+  [[-4.65,-0.25],[-2.15,-0.3],[-4.85,0.95]].forEach(function(p){boxE(p[0]-0.15,p[0]+0.15,F0,F0+0.78,p[1]-0.14,p[1]+0.14,0.035,-0.12);
+    for(var j7=0;j7<22;j7++){var a8=j7/22*TAU;pt(p[0]+0.085*Math.cos(a8),F0+0.52+0.085*Math.sin(a8),p[1]+0.145,0.0,0.85);}
+    for(var j8=0;j8<14;j8++){var a9=j8/14*TAU;pt(p[0]+0.05*Math.cos(a9),F0+0.24+0.05*Math.sin(a9),p[1]+0.145,-0.1,0.8);}});
+  line([-3.4,F0+0.6,0.6],[-2.6,F0,0.4],0.05,-0.38);line([-2.6,F0,0.4],[-2.15,F0,-0.3],0.05,-0.38);
+  /* sala de aula */
+  var BX0=3.1,BX1=4.9,BY0=F0+0.75,BY1=F0+2.15,BZ=-0.82;
+  line([BX0,BY0,BZ],[BX1,BY0,BZ],0.03,0.05);line([BX1,BY0,BZ],[BX1,BY1,BZ],0.03,0.05);line([BX1,BY1,BZ],[BX0,BY1,BZ],0.03,0.05);line([BX0,BY1,BZ],[BX0,BY0,BZ],0.03,0.05);
+  for(var bxx=BX0+0.08;bxx<BX1;bxx+=0.1)for(var byy=BY0+0.08;byy<BY1;byy+=0.1)pt(bxx,byy,BZ-0.01,-0.5,0.7);
+  line([BX0+0.15,BY0,BZ],[BX0+0.05,F0,BZ+0.15],0.05,-0.15);line([BX1-0.15,BY0,BZ],[BX1-0.05,F0,BZ+0.15],0.05,-0.15);
+  line([BX0+0.1,BY0+0.02,BZ+0.06],[BX1-0.1,BY0+0.02,BZ+0.06],0.03,-0.1);
+  table(2.05,2.95,-0.62,-0.18,0.55,-0.05);
+  [3.25,3.9,4.55].forEach(function(dx){[0.35,1.05].forEach(function(dz){table(dx-0.2,dx+0.2,dz-0.13,dz+0.13,0.42,-0.12);
+    for(var q2=0;q2<9;q2++)pt(dx+((q2%3)-1)*0.06,F0+0.26,dz+0.28+(Math.floor(q2/3)-1)*0.06,-0.22,0.8);
+    line([dx-0.08,F0+0.26,dz+0.36],[dx-0.08,F0+0.5,dz+0.36],0.03,-0.26);line([dx+0.08,F0+0.26,dz+0.36],[dx+0.08,F0+0.5,dz+0.36],0.03,-0.26);});});
+  var ns=L.length/5,ND=160,F=mk(ns+ND,true);F.world=true;
+  for(var m=0;m<ns;m++){F.P[m*3]=L[m*5];F.P[m*3+1]=L[m*5+1];F.P[m*3+2]=L[m*5+2];F.E[m]=L[m*5+3];F.SZ[m]=L[m*5+4];}
+  var DA=new Float32Array(ND),DO=new Float32Array(ND),DS=new Float32Array(ND);for(var d=0;d<ND;d++){DA[d]=rnd()*TAU;DO[d]=rnd();DS[d]=0.06+rnd()*0.06;}
+  F.upd=function(t){for(var d=0;d<ND;d++){var g=(DO[d]+t*DS[d])%1,id=ns+d,rf=1-g*0.25;F.P[id*3]=CX+RX*rf*Math.sin(DA[d]);F.P[id*3+1]=F0-0.3-g*3.2;F.P[id*3+2]=CZ+RZ*rf*Math.cos(DA[d]);F.E[id]=-0.05-g*0.55;F.SZ[id]=0.9;}};
+  F.upd(0);return F;
+}
+
+/* ================= interiores (câmara na origem, olhar para +z) ================= */
+function inBrain(){
+  var L=[];
+  for(var i=0;i<22;i++){var v=(-0.82+i/21*1.64)*Math.PI/2,cv=Math.cos(v),n=Math.round(150+cv*260);
+    for(var j=0;j<n;j++){var u=j/n*TAU,fold=1+0.09*Math.sin(u*14+v*9+Math.sin(u*3)*2),x=3.6*cv*Math.sin(u)*fold,y=2.6*Math.sin(v)*fold+0.12*Math.sin(u*11+v*7),z=3.4*cv*Math.cos(u)*fold;
+      if(Math.abs(x)<0.28&&y>0.35)continue;L.push(x,y+0.2,z+1.4,0.02,1.1);}}
+  var nodes=[];for(var q=0;q<90;q++){var r=0.7+rnd()*2.0,th=rnd()*TAU,p=Math.acos(rnd()*2-1);nodes.push([r*Math.sin(p)*Math.cos(th)*1.15,r*Math.cos(p)*0.7+0.2,r*Math.sin(p)*Math.sin(th)+1.9]);}
+  nodes.forEach(function(nd){L.push(nd[0],nd[1],nd[2],0.7,2.1);});
+  var links=[];
+  nodes.forEach(function(a,ia){var ds=[];nodes.forEach(function(b,ib){if(ib!==ia)ds.push([ib,(a[0]-b[0])*(a[0]-b[0])+(a[1]-b[1])*(a[1]-b[1])+(a[2]-b[2])*(a[2]-b[2])]);});ds.sort(function(p1,p2){return p1[1]-p2[1];});links.push([ia,ds[0][0]],[ia,ds[1][0]],[ia,ds[2][0]]);});
+  links.forEach(function(lk){var a=nodes[lk[0]],b=nodes[lk[1]],d=Math.sqrt((a[0]-b[0])*(a[0]-b[0])+(a[1]-b[1])*(a[1]-b[1])+(a[2]-b[2])*(a[2]-b[2])),c=Math.max(3,Math.round(d/0.08)),bend=(hash(lk[0]*7+lk[1])-0.5)*0.25;
+    for(var s=1;s<c;s++){var f=s/c,bw=Math.sin(Math.PI*f)*bend;L.push(a[0]+(b[0]-a[0])*f+bw,a[1]+(b[1]-a[1])*f+bw,a[2]+(b[2]-a[2])*f,-0.18,0.8);}});
+  var ns=L.length/5,RG=2,RP=140,F=mk(ns+links.length+RG*RP,true);
+  for(var m=0;m<ns;m++){F.P[m*3]=L[m*5];F.P[m*3+1]=L[m*5+1];F.P[m*3+2]=L[m*5+2];F.E[m]=L[m*5+3];F.SZ[m]=L[m*5+4];}
+  F.upd=function(t){var id=ns;
+    for(var m=0;m<links.length;m++){var a=nodes[links[m][0]],b=nodes[links[m][1]],f=(t*0.45+m*0.137)%1;
+      F.P[id*3]=a[0]+(b[0]-a[0])*f;F.P[id*3+1]=a[1]+(b[1]-a[1])*f;F.P[id*3+2]=a[2]+(b[2]-a[2])*f;F.E[id]=0.75;F.SZ[id]=1.7;id++;}
+    for(var g=0;g<RG;g++){var rr=1.0+g*0.35,sp=(g?-1:1)*t*0.25;
+      for(var q=0;q<RP;q++){var aa=q/RP*TAU+sp,gap=((q+Math.floor(t*3))%35)<4;F.P[id*3]=rr*Math.cos(aa);F.P[id*3+1]=rr*Math.sin(aa)*0.9;F.P[id*3+2]=2.4+g*0.3;F.E[id]=gap?-9:(q%10===0?0.4:-0.15);F.SZ[id]=0.9;id++;}}
+  };
+  F.upd(0);return F;
+}
+function inGuitar(){
+  var RG=12,SUB=[1.55,1.68,1.8],RPT=100,NSTR=6,SP=160,ND=200,DU=[],F=mk(RG*SUB.length*RPT+NSTR*SP+ND,true);
+  for(var d=0;d<ND;d++)DU.push((rnd()*2-1)*2.2,(rnd()*2-1)*1.6,0.6+rnd()*12,rnd()*TAU);
+  F.upd=function(t){var i=0;
+    for(var g=0;g<RG;g++){var z=0.8+((g/RG*15-t*1.0)%15+15)%15;
+      for(var sb=0;sb<SUB.length;sb++){var r=SUB[sb];for(var q=0;q<RPT;q++){var a=q/RPT*TAU,pat=Math.sin(a*(10+sb*8)+g+sb),vis=sb===1?pat>-0.2:true;
+        F.P[i*3]=r*Math.cos(a);F.P[i*3+1]=r*Math.sin(a);F.P[i*3+2]=z;F.E[i]=vis?(sb===1?0.2:-0.05):-9;F.SZ[i]=1;i++;}}}
+    for(var s=0;s<NSTR;s++){var y0=(s-2.5)*0.22,om=2.3+s*0.5;
+      for(var q2=0;q2<SP;q2++){var u=q2/(SP-1),x=-5+u*10,env=Math.sin(Math.PI*u);F.P[i*3]=x;F.P[i*3+1]=y0+0.09*env*Math.sin(t*om+s*1.3);F.P[i*3+2]=1.3;F.E[i]=0.4;F.SZ[i]=1.2;i++;}}
+    for(var dd=0;dd<ND;dd++){var o=dd*4;F.P[i*3]=DU[o]+Math.sin(t*0.3+DU[o+3])*0.2;F.P[i*3+1]=DU[o+1]+Math.sin(t*0.4+DU[o+3]*2)*0.15;F.P[i*3+2]=DU[o+2];F.E[i]=-0.3;F.SZ[i]=0.8;i++;}
+  };
+  F.upd(0);return F;
+}
+function inWaves(){
+  var RB=8,NA=100,NW=5,F=mk(RB*NA*NW);
+  F.upd=function(t){var i=0;for(var k=0;k<RB;k++){var al=k/RB*TAU+0.25*Math.sin(k*1.7);
+    for(var a=0;a<NA;a++){var z=0.4+((a/NA*16-t*1.1)%16+16)%16,rr=2.0+0.5*Math.sin(z*0.85+t*1.4+k*0.9),tw=z*0.25+k;
+      for(var b=0;b<NW;b++){var u=b/(NW-1)*2-1,ang=al+u*0.12*Math.cos(tw),r2=rr+u*0.1*Math.sin(tw);
+        F.P[i*3]=r2*Math.cos(ang);F.P[i*3+1]=r2*Math.sin(ang);F.P[i*3+2]=z;F.E[i]=Math.abs(u)>0.9?0.35:-0.05;i++;}}}};
+  F.upd(0);return F;
+}
+function inSpiral(){
+  var N=3000,F=mk(N,true);
+  F.upd=function(t){for(var i=0;i<N;i++){var zz=((i/N*14-t*0.55)%14+14)%14+0.6,r=0.35+0.3*Math.pow(zz,0.9),a=i*GA+t*0.1;
+    F.P[i*3]=r*Math.cos(a);F.P[i*3+1]=r*Math.sin(a);F.P[i*3+2]=zz;var sb=(i%13===0)?0.35:0,ring=Math.sin(zz*1.6-t*2.2);ring=ring>0.9?(ring-0.9)*6:0;F.E[i]=-0.25+sb+ring;F.SZ[i]=0.9+sb*1.5;}};
+  F.upd(0);return F;
+}
+function inLibrary(){
+  var pages=[],pts=[];
+  for(var p=0;p<16;p++)pages.push({ang:p/16*TAU+(hash(p)-0.5)*0.3,rad:2.6+hash(p+9)*1.6,yb:(hash(p+3)-0.5)*2.2,words:0});
+  pages.forEach(function(pg,pi){var wi=0;for(var li=0;li<9;li++){var x=-0.55,y=0.45-li*0.11,end=0.55-(li===8?0.5:hash(pi*31+li)*0.25);
+    while(x<end){var w=0.06+hash(pi*97+li*13+wi)*0.2;for(var q=0;q<=w;q+=0.03)pts.push(pi,x+q,y,wi);x+=w+0.05;wi++;}}pg.words=wi;});
+  var n=pts.length/4,F=mk(n,true);
+  F.upd=function(t){for(var j=0;j<n;j++){var pi=pts[j*4],pg=pages[pi],lx=pts[j*4+1],ly=pts[j*4+2],w=pts[j*4+3],sa=Math.sin(pg.ang),ca=Math.cos(pg.ang),cx=pg.rad*sa,cz=pg.rad*ca,cy=pg.yb+0.1*Math.sin(t*0.3+pi);
+    F.P[j*3]=cx+lx*ca;F.P[j*3+1]=cy+ly;F.P[j*3+2]=cz-lx*sa;var cur=Math.floor(t*2+pi*5)%(pg.words+6);F.E[j]=w===cur?0.8:(w<cur?-0.05:-0.35);F.SZ[j]=w===cur?1.4:1;}};
+  F.upd(0);return F;
+}
+function inMonitor(){
+  var FR=10,FW=1.9,FH=1.2,NFR=Math.round(4*(FW+FH)/0.04),WN=8,WINS=[],L=[];
+  for(var x=-2.4;x<=2.41;x+=0.2)for(var z=0.6;z<=16;z+=0.25)L.push(x,-1.25,z,-0.42,0.8);
+  for(var x2=-2.4;x2<=2.41;x2+=0.4)for(var z2=0.6;z2<=16;z2+=0.5)L.push(x2,1.25,z2,-0.5,0.7);
+  for(var w=0;w<WN;w++)WINS.push({x:(hash(w)*2-1)*2.3,y:(hash(w+5)*2-1)*0.85,z:2+hash(w+11)*8,w:0.35+hash(w+3)*0.35,h:0.22+hash(w+7)*0.2,ph:hash(w+13)*TAU});
+  var ns=L.length/5,WP=150,F=mk(ns+FR*NFR+WN*WP,true);
+  for(var m=0;m<ns;m++){F.P[m*3]=L[m*5];F.P[m*3+1]=L[m*5+1];F.P[m*3+2]=L[m*5+2];F.E[m]=L[m*5+3];F.SZ[m]=L[m*5+4];}
+  function rectPt(f,hw,hh){var per=4*(hw+hh),d=f*per;if(d<2*hw)return[-hw+d,-hh];d-=2*hw;if(d<2*hh)return[hw,-hh+d];d-=2*hh;if(d<2*hw)return[hw-d,hh];d-=2*hw;return[-hw,hh-d];}
+  F.upd=function(t){var i=ns;
+    for(var f=0;f<FR;f++){var z=0.9+((f/FR*15-t*0.9)%15+15)%15;for(var q=0;q<NFR;q++){var p=rectPt(q/NFR,FW,FH);F.P[i*3]=p[0];F.P[i*3+1]=p[1];F.P[i*3+2]=z;F.E[i]=0.05;F.SZ[i]=1;i++;}}
+    for(var w2=0;w2<WN;w2++){var o=WINS[w2],cx=o.x,cy=o.y+0.08*Math.sin(t*0.4+o.ph),cz=o.z;
+      for(var q2=0;q2<WP;q2++){var px,py,e;
+        if(q2<70){var pp=rectPt(q2/70,o.w,o.h);px=cx+pp[0];py=cy+pp[1];e=0.25;}
+        else if(q2<90){px=cx-o.w+(q2-70)/20*2*o.w;py=cy+o.h-0.06;e=0.1;}
+        else{var ln=Math.floor((q2-90)/15),u=((q2-90)%15)/15;px=cx-o.w+0.06+u*(o.w*2-0.12)*(0.5+0.5*hash(w2*9+ln));py=cy+o.h-0.14-ln*0.08;e=-0.15;}
+        F.P[i*3]=px;F.P[i*3+1]=py;F.P[i*3+2]=cz;F.E[i]=e;F.SZ[i]=0.9;i++;}}
+  };
+  F.upd(0);return F;
+}
+
+var STAGES=[stHead(),stGuitar(),stWaves(),stEducation(),stResearch(),stMonitor()];
+STAGES.forEach(function(S,i){S.sc=LAY[i].sc;S.cr=Math.cos(STG[i].roll);S.sr=Math.sin(STG[i].roll);});
+var BR=bridges(),BG=background(),EM=emitters(),ISL=island();
+var RING=[BG,ISL,EM,BR].concat(STAGES),OFF=4;
+var INS=[inBrain(),inGuitar(),inWaves(),inSpiral(),inLibrary(),inMonitor()];
+var FOG=[12,10,16,14,10,11];
+var total=0;RING.forEach(function(S){total+=S.n;});var maxIn=0;INS.forEach(function(S){maxIn=Math.max(maxIn,S.n);});total+=maxIn;
+
+/* ================= interface ================= */
+var $=function(id){return document.getElementById(id);};
+var body=document.body,cv=$("c"),ctx=cv.getContext("2d"),navBtn=[],labEls=[];
+SECTIONS.forEach(function(s,i){
+  var b=document.createElement("button");b.innerHTML="<span>"+s.num+"</span>"+s.label;b.onclick=function(){goStage(i);};$("nav").appendChild(b);navBtn.push(b);
+  var l=document.createElement("div");l.className="lab";l.innerHTML=s.num+'<span class="ln"> / '+s.label+'</span>';$("labs").appendChild(l);labEls.push(l);
+});
+var W=0,H=0,narrow=false,reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+var mode="space",s=0,w=0,wp=1,hoverIdx=-1,lastHover=-2,inTimer=0;
+function mod(a,m){return((a%m)+m)%m;}
+function cur(){return mod(s,NS);}
+function goStage(i){
+  if(mode==="in"){if(i===cur())return;s=i;buildInside(i);wp=0.12;chime(i,true);ui();return;}
+  s=i;enter();
+}
+function step(dir){goStage(mod(cur()+dir,NS));}
+function enter(){
+  mode="in";buildInside(cur());ui();swell();clearTimeout(inTimer);
+  inTimer=setTimeout(function(){if(mode==="in"){body.classList.add("in");requestAnimationFrame(function(){body.classList.add("cin");});}},700);
+}
+function exitIn(){mode="space";clearTimeout(inTimer);body.classList.remove("in");body.classList.remove("cin");ui();}
+function buildInside(i){
+  var sec=SECTIONS[i];
+  $("ink").textContent=sec.num+" — "+sec.label+" · "+sec.inside;$("int").textContent=sec.title;$("inl").textContent=sec.line;
+  var h="";sec.cards.forEach(function(c,ci){h+='<article class="card" style="--i:'+ci+'"><h3>'+c.h+'</h3>'+c.b+'</article>';});
+  var el=$("cards");el.innerHTML=h;el.scrollTop=0;
+  Array.prototype.forEach.call(el.querySelectorAll("[data-go]"),function(b){b.onclick=function(){goStage(+b.getAttribute("data-go"));};});
+  if(body.classList.contains("in")){body.classList.remove("cin");void el.offsetWidth;requestAnimationFrame(function(){body.classList.add("cin");});}
+}
+function caption(i){
+  if(i<0){}
+  else{var sec=SECTIONS[i];$("capk").textContent=sec.num+" — "+sec.label+" · click to enter";$("capt").textContent=sec.title;$("capl").textContent=LINES[i];}
+}
+function ui(){
+  var i=cur(),p=SECTIONS[mod(i-1,NS)],n=SECTIONS[mod(i+1,NS)];
+  navBtn.forEach(function(b,k){b.classList.toggle("on",mode==="in"&&k===i);});
+  $("prev").querySelector("span").textContent=p.num+" "+p.label;
+  $("next").querySelector("span").textContent=n.num+" "+n.label;
+}
+$("prev").onclick=function(){step(-1);};
+$("next").onclick=function(){step(1);};
+$("home").onclick=function(){if(mode==="in")exitIn();};
+$("back").onclick=exitIn;
+window.addEventListener("keydown",function(e){
+  if(mode==="in"&&e.key==="ArrowRight"){step(1);e.preventDefault();}
+  else if(mode==="in"&&e.key==="ArrowLeft"){step(-1);e.preventDefault();}
+  else if(e.key==="Escape"&&mode==="in"){exitIn();}
+});
+
+/* ================= rato e toque ================= */
+var mpx=-9999,mpy=-9999,mx=0,my=0,smx=0,smy=0,energy=0,down=null;
+window.addEventListener("pointermove",function(e){
+  if(e.pointerType==="touch"&&down&&mode!=="in"){mx=Math.max(-1.3,Math.min(1.3,down.m+(e.clientX-down.x)/W*2.6));return;}
+  if(e.pointerType!=="touch"){var dx=e.clientX-mpx,dy=e.clientY-mpy;if(mpx>-9000)energy=Math.min(1.4,energy+Math.sqrt(dx*dx+dy*dy)*0.0035);
+    mpx=e.clientX;mpy=e.clientY;mx=mpx/W*2-1;my=mpy/H*2-1;}
+});
+document.addEventListener("pointerleave",function(){mpx=mpy=-9999;});
+cv.addEventListener("pointerdown",function(e){down={x:e.clientX,y:e.clientY,m:mx};});
+cv.addEventListener("pointerup",function(e){
+  if(!down)return;var dx=e.clientX-down.x,dy=e.clientY-down.y;down=null;
+  if(mode==="in"){if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);return;}
+  if(Math.abs(dx)>12||Math.abs(dy)>12)return;
+  var h=pickAt(e.clientX,e.clientY);if(h>=0){s=h;enter();}
+});
+/* ================= som: ar baixo, estalidos raros, notas calmas ================= */
+var AC=null,master=null,airF=null,noiseBuf=null,soundOn=false,nextTick=0,snd=$("snd");
+var PENT=[587.3,659.3,740,880,987.8,1174.7];
+function startSound(){
+  try{
+    if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();
+    if(!master){
+      master=AC.createGain();master.gain.value=0;master.connect(AC.destination);
+      var len=AC.sampleRate*3,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0),b0=0,b1=0,b2=0;
+      for(var i=0;i<len;i++){var wn=Math.random()*2-1;b0=0.99765*b0+wn*0.099;b1=0.963*b1+wn*0.2965;b2=0.57*b2+wn*1.0526;d[i]=(b0+b1+b2+wn*0.1848)*0.1;}
+      noiseBuf=buf;
+      var air=AC.createBufferSource();air.buffer=buf;air.loop=true;
+      var hp=AC.createBiquadFilter();hp.type="highpass";hp.frequency.value=160;
+      airF=AC.createBiquadFilter();airF.type="lowpass";airF.frequency.value=520;airF.Q.value=0.3;
+      var ag=AC.createGain();ag.gain.value=0.04;
+      air.connect(hp);hp.connect(airF);airF.connect(ag);ag.connect(master);air.start();
+    }
+    AC.resume();master.gain.setTargetAtTime(0.5,AC.currentTime,1.5);soundOn=true;nextTick=0;
+  }catch(err){soundOn=false;}
+  snd.classList.toggle("on",soundOn);snd.textContent="Sound · "+(soundOn?"on":"off");snd.setAttribute("aria-pressed",String(soundOn));
+}
+function stopSound(){if(master&&AC)master.gain.setTargetAtTime(0,AC.currentTime,0.4);soundOn=false;snd.classList.remove("on");snd.textContent="Sound · off";snd.setAttribute("aria-pressed","false");}
+snd.onclick=function(){if(soundOn)stopSound();else startSound();};
+function out(node,pan){try{if(AC.createStereoPanner){var p=AC.createStereoPanner();p.pan.value=pan;node.connect(p);p.connect(master);return;}}catch(e){}node.connect(master);}
+function tick(){
+  try{var t=AC.currentTime,src=AC.createBufferSource(),bp=AC.createBiquadFilter(),g=AC.createGain(),dur=0.006+Math.random()*0.03;
+    src.buffer=noiseBuf;bp.type="bandpass";bp.frequency.value=1600+Math.random()*5200;bp.Q.value=5+Math.random()*12;
+    g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(0.05+Math.random()*0.06,t+0.002);g.gain.exponentialRampToValueAtTime(0.0001,t+dur+0.04);
+    src.connect(bp);bp.connect(g);out(g,Math.random()*1.6-0.8);src.start(t,Math.random()*2);src.stop(t+dur+0.06);}catch(e){}
+}
+function glass(f,vol,rel){
+  try{var t=AC.currentTime,g=AC.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.08);g.gain.exponentialRampToValueAtTime(0.0001,t+rel);
+    [1,1.003].forEach(function(m){var o=AC.createOscillator();o.type="sine";o.frequency.value=f*m;o.connect(g);o.start(t);o.stop(t+rel+0.1);});out(g,Math.random()*0.8-0.4);}catch(e){}
+}
+function chime(i,deep){if(!soundOn||!AC)return;glass(PENT[i]/(deep?4:2),0.022,3);}
+function swell(){if(!soundOn||!AC)return;var t=AC.currentTime;try{airF.frequency.cancelScheduledValues(t);airF.frequency.setTargetAtTime(1500,t,0.4);airF.frequency.setTargetAtTime(520,t+1.8,1.2);}catch(e){}glass(146.8,0.02,4);glass(220,0.014,4.5);}
+
+/* ================= relógio ================= */
+var clk=$("clk"),dbEl=$("db"),lastSec=-1,fmt=null;
+try{fmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Zurich",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+  new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Zurich",timeZoneName:"short"}).formatToParts(new Date()).forEach(function(p){if(p.type==="timeZoneName")$("tz").textContent=p.value;});}catch(e){}
+
+/* ================= câmara ================= */
+var NB=12,bx=[],by=[],bs=[],bc=new Int32Array(NB);
+for(var b0=0;b0<NB;b0++){bx[b0]=new Float32Array(total);by[b0]=new Float32Array(total);bs[b0]=new Float32Array(total);}
+function resize(){var dpr=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;narrow=W<760;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+window.addEventListener("resize",resize);resize();
+var CM={cx:0,cy:0,cz:0,rx:1,rz:0,ux:0,uy:1,uz:0,fx:0,fy:0,fz:-1,F:500,sx:0,sy:0,Zref:6};
+function sm(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x);}
+function lerp3(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
+var FA=null;
+function setCam(t){
+  var L=LAY[cur()],c=[L.c[0],L.c[1]+L.hy*L.sc,L.c[2]],n=L.n,a=sm(w/0.55),b=sm((w-0.45)/0.55),dn=2.3;
+  var yo=smx*0.32+Math.sin(t*0.04)*0.06,dX=CBASE[0]-TBASE[0],dZ=(CBASE[2]-TBASE[2])*(narrow?1.12:1),Co=[TBASE[0]+dX*Math.cos(yo)+dZ*Math.sin(yo),CBASE[1]-smy*0.9+Math.sin(t*0.07)*0.08,TBASE[2]-dX*Math.sin(yo)+dZ*Math.cos(yo)],To=TBASE;
+  var Cn=[c[0]+n[0]*dn+smx*0.25,c[1]+0.35-smy*0.15,c[2]+n[2]*dn],Tn=[c[0],c[1],c[2]];
+  var Ci=[c[0]+n[0]*0.1,c[1],c[2]+n[2]*0.1],Ti=[c[0]-n[0],c[1],c[2]-n[2]];
+  var C=lerp3(lerp3(Co,Cn,a),Ci,b),T=lerp3(lerp3(To,Tn,a),Ti,b);
+  var fx=T[0]-C[0],fy=T[1]-C[1],fz=T[2]-C[2],fl=Math.hypot(fx,fy,fz);fx/=fl;fy/=fl;fz/=fl;
+  var rx=-fz,rz=fx,rl=Math.hypot(rx,rz)||1;rx/=rl;rz/=rl;
+  CM.ux=-rz*fy;CM.uy=rz*fx-rx*fz;CM.uz=rx*fy;CM.cx=C[0];CM.cy=C[1];CM.cz=C[2];CM.fx=fx;CM.fy=fy;CM.fz=fz;CM.rx=rx;CM.rz=rz;
+  var fO=narrow?W*1.02:Math.min(W*0.62,H*1.12)*1.35;CM.F=fO*(1+b*0.8)*(1-0.25*a);CM.Zref=10+(2.6-10)*a;CM.sx=W*0.5;CM.sy=H*(0.48+0.02*a);
+}
+var PR=[0,0,0];
+function projW(x,y,z){var dx=x-CM.cx,dy=y-CM.cy,dz=z-CM.cz,Z=dx*CM.fx+dy*CM.fy+dz*CM.fz;PR[2]=Z;if(Z<0.3){PR[0]=PR[1]=-9999;return PR;}
+  PR[0]=CM.sx+(dx*CM.rx+dz*CM.rz)*CM.F/Z;PR[1]=CM.sy-(dx*CM.ux+dy*CM.uy+dz*CM.uz)*CM.F/Z;return PR;}
+function pickAt(x,y){
+  if(x<-9000||mode==="in"||w>0.2)return -1;var best=-1,bz=1e9;
+  for(var i=0;i<NS;i++){var L=LAY[i],p=projW(L.c[0],L.c[1]+L.hy*L.sc,L.c[2]);if(p[0]<-9000)continue;var k=L.sc*CM.F/p[2],dx=Math.abs(x-p[0]),dy=Math.abs(y-p[1]);if(dx<L.hw*k&&dy<L.hh*k&&p[2]<bz){bz=p[2];best=i;}}
+  return best;
+}
+
+/* ================= desenho ================= */
+var raf=0,running=true,t0=performance.now(),RR=90,PUSH=20;
+function frame(now){
+  if(!running)return;raf=requestAnimationFrame(frame);
+  var t=(now-t0)/1000,tm=reduce?t*0.15:t,I0=reduce?1:sm((t-0.15)/2.4);
+  smx+=(mx-smx)*0.04;smy+=(my-smy)*0.04;SMX=smx;SMY=smy;energy*=0.955;
+  w+=((mode==="in"?1:0)-w)*0.04;wp+=(1-wp)*0.035;
+  setCam(t);
+  hoverIdx=pickAt(mpx,mpy);
+  if(hoverIdx!==lastHover){if(hoverIdx>=0&&soundOn&&AC)glass(PENT[hoverIdx],0.012,2.2);lastHover=hoverIdx;if(mode!=="in")caption(hoverIdx);}
+  body.style.cursor=hoverIdx>=0?"pointer":"default";
+  ctx.clearRect(0,0,W,H);for(var q=0;q<NB;q++)bc[q]=0;
+  var i,i3,e,al,bi,j,sz,k,Z,px,py,x,y,z;
+  var ga=1-sm((w-0.55)/0.35),Zref=CM.Zref,ccx=CM.cx,ccy=CM.cy,ccz=CM.cz,frx=CM.rx,frz=CM.rz,fux=CM.ux,fuy=CM.uy,fuz=CM.uz,ffx=CM.fx,ffy=CM.fy,ffz=CM.fz,FF=CM.F,SX=CM.sx,SY=CM.sy;
+  if(ga>0.02){
+    for(var gI=0;gI<NS;gI++){var Lg=LAY[gI],pg=projW(Lg.c[0],Lg.c[1]+Lg.hy*Lg.sc,Lg.c[2]);if(pg[0]<-9000)continue;var Rg=Math.max(Lg.hw,Lg.hh)*1.15*Lg.sc*FF/pg[2],ag=(gI===hoverIdx?0.11:0.035)*ga*I0;
+      var gr=ctx.createRadialGradient(pg[0],pg[1],0,pg[0],pg[1],Rg);gr.addColorStop(0,"rgba(205,218,255,"+ag.toFixed(3)+")");gr.addColorStop(1,"rgba(205,218,255,0)");ctx.fillStyle=gr;ctx.fillRect(pg[0]-Rg,pg[1]-Rg,Rg*2,Rg*2);}
+    for(var si=0;si<RING.length;si++){
+      var S=RING[si];S.upd(tm);
+      var isSt=si>=OFF,idx=si-OFF,boost=isSt&&idx===hoverIdx?0.3:0,P=S.P,E=S.E,SZ=S.SZ,wld=S.world,bgp=S.bg,gmul=bgp?1:I0;
+      var Lc=isSt?LAY[idx].c:null,sc=isSt?S.sc*(0.25+0.75*I0):1,cr=S.cr,sr=S.sr,cyw=isSt?LAY[idx].cy:1,syw=isSt?LAY[idx].sy:0;
+      for(i=0;i<S.n;i++){
+        e=E[i];if(e<=-5)continue;i3=i*3;
+        if(isSt){var lx=(P[i3]*cr-P[i3+1]*sr)*sc,ly=(P[i3]*sr+P[i3+1]*cr)*sc,lz=P[i3+2]*sc;x=Lc[0]+lx*cyw+lz*syw;y=Lc[1]+ly;z=Lc[2]-lx*syw+lz*cyw;}
+        else{x=P[i3];y=P[i3+1];z=P[i3+2];}
+        var dx=x-ccx,dy=y-ccy,dz=z-ccz;
+        Z=dx*ffx+dy*ffy+dz*ffz;if(Z<0.3)continue;
+        px=SX+(dx*frx+dz*frz)*FF/Z;py=SY-(dx*fux+dy*fuy+dz*fuz)*FF/Z;
+        if(px<-20||px>W+20||py<-20||py>H+20)continue;
+        if(bgp){al=(0.62+e)*ga*0.8;if(al<0.03)continue;bi=Math.floor(al*NB);if(bi>=NB)bi=NB-1;j=bc[bi]++;bx[bi][j]=px;by[bi][j]=py;bs[bi][j]=SZ[i]*0.9;continue;}
+        var ddx=px-mpx,ddy=py-mpy;
+        if(ddx<RR&&ddx>-RR&&ddy<RR&&ddy>-RR){var dd=Math.sqrt(ddx*ddx+ddy*ddy)+0.001;if(dd<RR){var fr=1-dd/RR;fr=fr*fr*PUSH;px+=ddx/dd*fr;py+=ddy/dd*fr;}}
+        var zz=1-(Z-Zref+2.5)/11;zz=zz<0?0:zz>1?1:zz;
+        al=(0.16+0.84*zz*zz)*(0.62+e+boost)*ga*gmul;if(al<0.03)continue;
+        bi=Math.floor(al*NB);if(bi>=NB)bi=NB-1;
+        k=Zref/Z;sz=(0.5+0.95*k)*(SZ?SZ[i]:1);if(sz>2.8)sz=2.8;
+        j=bc[bi]++;bx[bi][j]=px;by[bi][j]=py;bs[bi][j]=sz;
+      }
+    }
+  }
+  var gi=sm((w-0.6)/0.35)*(0.2+0.8*wp);
+  if(gi>0.02){
+    var Iv=INS[cur()],fog=FOG[cur()];Iv.upd(tm);
+    var q2=(0.3+0.7*sm((w-0.55)/0.45))*(0.55+0.45*wp),ya=smx*0.5+Math.sin(t*0.05)*0.25,pi=-smy*0.28+Math.sin(t*0.07)*0.05,cY=Math.cos(ya),sY=Math.sin(ya),cP=Math.cos(pi),sP=Math.sin(pi),Fin=(narrow?W*0.9:Math.min(W,H*1.4)*0.62),IP=Iv.P,IE=Iv.E,ISZ=Iv.SZ,cxI=narrow?W*0.5:W*0.33,cyI=H*0.56;
+    for(i=0;i<Iv.n;i++){
+      e=IE[i];if(e<=-5)continue;i3=i*3;
+      var x0=IP[i3]*q2,y0=IP[i3+1]*q2,z0=IP[i3+2]*q2,x1=x0*cY-z0*sY,z1=x0*sY+z0*cY,y2=y0*cP-z1*sP;Z=y0*sP+z1*cP;
+      if(Z<0.12)continue;
+      var fz=1-(Z-0.6)/fog;fz=fz<0?0:fz>1?1:fz;if(Z<0.5)fz*=Z/0.5;
+      al=gi*fz*(0.75+e);if(al<0.03)continue;
+      bi=Math.floor(al*NB);if(bi>=NB)bi=NB-1;
+      sz=(0.35+2.1/Z)*(ISZ?ISZ[i]:1);if(sz>3.2)sz=3.2;
+      j=bc[bi]++;bx[bi][j]=cxI+x1*Fin/Z;by[bi][j]=cyI-y2*Fin/Z;bs[bi][j]=sz;
+    }
+  }
+  for(var b=0;b<NB;b++){var c=bc[b];if(!c)continue;ctx.fillStyle="rgba(255,255,255,"+((b+0.6)/NB).toFixed(3)+")";ctx.beginPath();var X=bx[b],Y=by[b],Zs=bs[b];for(var m=0;m<c;m++){var s2=Zs[m];ctx.rect(X[m]-s2*0.5,Y[m]-s2*0.5,s2,s2);}ctx.fill();}
+
+  var lo=(1-sm(w/0.25))*I0;
+  for(var li=0;li<NS;li++){var el=labEls[li],L=LAY[li],p=projW(L.c[0],L.c[1]+(L.hy-L.hh)*L.sc-0.18,L.c[2]),show=lo>0.02&&p[0]>-9000;
+    el.style.opacity=show?(lo*(li===hoverIdx?1:0.7)).toFixed(2):"0";if(p[0]>-9000){el.style.left=p[0]+"px";el.style.top=p[1]+"px";}el.classList.toggle("on",li===hoverIdx);}
+  $("cap").style.opacity=String((1-sm(w/0.3))*I0*(hoverIdx>=0?1:0));
+  if(mode==="in"){$("cards").style.transform="translate("+(-smx*9).toFixed(1)+"px,"+(-smy*6).toFixed(1)+"px)";$("inHead").style.transform="translate("+(-smx*4).toFixed(1)+"px,"+(-smy*3).toFixed(1)+"px)";}
+
+  var dbv=-48+Math.min(1,energy)*34+Math.sin(t*7.3)*0.8+Math.sin(t*2.1)*1.2;dbEl.textContent="−"+Math.abs(dbv).toFixed(1);
+  var sec=Math.floor(Date.now()/1000);if(sec!==lastSec){lastSec=sec;if(fmt)clk.textContent=fmt.format(new Date());}
+  if(soundOn&&AC){if(t>nextTick){tick();nextTick=t+0.9+Math.random()*(3.2-Math.min(1,energy)*1.6);}
+    try{airF.frequency.setTargetAtTime(380+((smx+1)/2)*420+Math.min(1,energy)*300,AC.currentTime,0.3);}catch(e2){}}
+}
+document.addEventListener("visibilitychange",function(){if(document.hidden){running=false;cancelAnimationFrame(raf);}else if(!running){running=true;raf=requestAnimationFrame(frame);}});
+$("copy").onclick=function(){var b=this;try{navigator.clipboard.writeText("correialimalucas@gmail.com").then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1600);},function(){b.textContent="Select the address";});}catch(e){b.textContent="Select the address";}};
+ui();caption(-1);raf=requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
