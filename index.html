@@ -639,19 +639,19 @@ SECTIONS.forEach(function(s,i){
   var l=document.createElement("div");l.className="lab";l.innerHTML=s.num+'<span class="ln"> / '+s.label+'</span>';$("labs").appendChild(l);labEls.push(l);
 });
 var W=0,H=0,narrow=false,reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-var mode="space",s=0,w=0,wp=1,hoverIdx=-1,lastHover=-2,inTimer=0,hopTimer=0,hopping=false,pendingStage=false,camIdx=0;
+var mode="space",s=0,w=0,wp=1,hoverIdx=-1,lastHover=-2,inTimer=0,hopTimer=0,hopping=false,hopDip=false,camIdx=0;
 function mod(a,m){return((a%m)+m)%m;}
 function cur(){return mod(s,NS);}
 function goStage(i){
-  if(mode==="in"){if(i===cur())return;s=i;chime(i,true);exitIn();hopping=true;pendingStage=true;return;}
-  s=i;if(pendingStage)return;enter();
+  if(mode==="in"){if(i===cur())return;s=i;chime(i,true);hopDip=true;hopping=true;body.classList.remove("cin");ui();return;}
+  s=i;enter();
 }
 function step(dir){goStage(mod(cur()+dir,NS));}
 function enter(){
-  mode="in";camIdx=cur();pendingStage=false;clearTimeout(hopTimer);buildInside(cur());ui();swell();clearTimeout(inTimer);
+  mode="in";camIdx=cur();hopDip=false;clearTimeout(hopTimer);buildInside(cur());ui();swell();clearTimeout(inTimer);
   inTimer=setTimeout(function(){if(mode==="in"){body.classList.add("in");requestAnimationFrame(function(){body.classList.add("cin");});}},700);
 }
-function exitIn(){mode="space";hopping=false;pendingStage=false;clearTimeout(inTimer);clearTimeout(hopTimer);body.classList.remove("in");body.classList.remove("cin");ui();}
+function exitIn(){mode="space";hopping=false;hopDip=false;clearTimeout(inTimer);clearTimeout(hopTimer);body.classList.remove("in");body.classList.remove("cin");ui();}
 function buildInside(i){
   var sec=SECTIONS[i];
   $("ink").textContent=sec.num+" — "+sec.label;$("int").textContent=sec.title;$("inl").textContent=sec.line;
@@ -772,7 +772,7 @@ function frame(now){
   if(!running)return;raf=requestAnimationFrame(frame);
   var t=(now-t0)/1000,tm=reduce?t*0.15:t,I0=reduce?1:sm((t-0.15)/2.4);
   smx+=(mx-smx)*0.04;smy+=(my-smy)*0.04;SMX=smx;SMY=smy;energy*=0.955;
-  var wT=mode==="in"?1:0;w+=(wT-w)*(hopping?0.03:0.04);if(hopping&&mode==="in"&&wT-w<0.005)hopping=false;if(pendingStage&&w<0.05)enter();wp+=(1-wp)*0.035;
+  var wT=mode==="in"?(hopDip?0.3:1):0;w+=(wT-w)*(hopping?0.03:0.04);if(hopping&&mode==="in"&&wT===1&&wT-w<0.005)hopping=false;if(hopDip&&w<0.36){hopDip=false;camIdx=cur();buildInside(cur());}wp+=(1-wp)*0.035;
   setCam(t);
   hoverIdx=pickAt(mpx,mpy);
   if(hoverIdx!==lastHover){if(hoverIdx>=0&&soundOn&&AC)glass(PENT[hoverIdx],0.012,2.2);lastHover=hoverIdx;if(mode!=="in")caption(hoverIdx);}
