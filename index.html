@@ -120,12 +120,10 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--fg);outline-offset:
 #foot{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:18;display:flex;align-items:center;gap:14px;white-space:nowrap;color:var(--dim)}
 #foot a{color:var(--fg);text-decoration:none;font-size:14px;letter-spacing:.01em;border-bottom:1px solid rgba(242,242,242,.3);padding-bottom:1px}
 #foot a:hover{border-color:var(--fg)}
-#copy{border:1px solid var(--faint);border-radius:999px;padding:5px 10px;color:var(--dim)}
-#copy:hover{color:var(--fg);border-color:var(--dim)}
 #foot .cr{opacity:.75}
 @media (max-width:760px){#foot{flex-direction:column;gap:6px;bottom:14px}}
 </style>
-<footer id="foot"><a href="mailto:correialimalucas@gmail.com">correialimalucas@gmail.com</a><button id="copy" class="mono" type="button">Copy</button><span class="cr mono">© 2026 Lucas Correia Lima da Silva</span></footer>
+<footer id="foot"><a href="mailto:correialimalucas@gmail.com">correialimalucas@gmail.com</a><span class="cr mono">© 2026 Lucas Correia Lima da Silva</span></footer>
 
 <style>
 #top{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:26px 32px;z-index:15;pointer-events:none}
@@ -837,7 +835,6 @@ function frame(now){
     try{airF.frequency.setTargetAtTime(380+((smx+1)/2)*420+Math.min(1,energy)*300,AC.currentTime,0.3);}catch(e2){}}
 }
 document.addEventListener("visibilitychange",function(){if(document.hidden){running=false;cancelAnimationFrame(raf);}else if(!running){running=true;raf=requestAnimationFrame(frame);}});
-$("copy").onclick=function(){var b=this;try{navigator.clipboard.writeText("correialimalucas@gmail.com").then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1600);},function(){b.textContent="Select the address";});}catch(e){b.textContent="Select the address";}};
 ui();caption(-1);raf=requestAnimationFrame(frame);
 })();
 </script>
