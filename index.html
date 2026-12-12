@@ -50,7 +50,7 @@ h1,h2,#cap h2,#inHead h2,.card h4{font-stretch:112%}
 <h3>Researcher</h3>
 <p>Music education, coloniality, Adorno, Schoenberg and computational analysis.</p>
 <h3>Contact</h3>
-<p>For teaching, performance, research or collaboration inquiries:</p><p><a href="mailto:correialimalucas@gmail.com">correialimalucas@gmail.com</a></p><p>© Lucas Correia Lima da Silva</p>
+<p>For teaching, performance, research or collaboration inquiries:</p><p><a href="mailto:info@lu-cas.org">info@lu-cas.org</a></p><p>© Lucas Correia Lima da Silva</p>
 </section>
 <section><h2>Performance</h2>
 <p>Studies in Brazil, Austria and Switzerland; festivals and competitions across South America.</p>
@@ -79,7 +79,7 @@ h1,h2,#cap h2,#inHead h2,.card h4{font-stretch:112%}
 <h3>In lessons</h3>
 <div class="chips"><span>Score reading</span><span>Tablature</span><span>Chords</span><span>Harmony</span><span>Counterpoint</span><span>Arpeggios</span><span>Scales</span><span>Systematic technique</span><span>Body awareness</span><span>Sight-reading</span><span>Performance training</span><span>Ear training</span><span>Improvisation</span><span>Music history</span><span>Practice apps</span></div>
 <h3>Where</h3>
-<p>Guitar, electric guitar and ukulele at Musikschule Steinhausen. Online lessons on request.</p><a href="https://www.zg.ch/behoerden/gemeinden/steinhausen/musikschule/organisation/musiklehrpersonen">Profile at the music school</a><p><a href="mailto:correialimalucas@gmail.com">correialimalucas@gmail.com</a></p>
+<p>Guitar, electric guitar and ukulele at Musikschule Steinhausen. Online lessons on request.</p><a href="https://www.zg.ch/behoerden/gemeinden/steinhausen/musikschule/organisation/musiklehrpersonen">Profile at the music school</a><p><a href="mailto:info@lu-cas.org">info@lu-cas.org</a></p>
 <h3>Research on teaching</h3>
 <p>How technology can connect music schools across countries for intercultural learning, teacher exchange and student motivation.</p><p>Grounded in social learning theory and self-efficacy: learning through observation, collaboration and performance.</p><a href="/texts/fernunterricht-musikschulen.pdf">Fernunterricht (PDF)</a>
 <h3>Training</h3>
@@ -100,7 +100,7 @@ h1,h2,#cap h2,#inHead h2,.card h4{font-stretch:112%}
 <h3>Text · Deutsch</h3>
 <h4>Fernunterricht</h4><p>Wie Technologie Musikschulen auf verschiedenen Kontinenten verbinden kann</p><a href="/texts/fernunterricht-musikschulen.pdf">Read</a>
 <h3>Drafts</h3>
-<p>Full drafts are available by email.</p><p><a href="mailto:correialimalucas@gmail.com">correialimalucas@gmail.com</a></p>
+<p>Full drafts are available by email.</p><p><a href="mailto:info@lu-cas.org">info@lu-cas.org</a></p>
 </section>
 <section><h2>Apps</h2>
 <p>Tools for practice at home, live electronics and analysis.</p>
@@ -124,7 +124,7 @@ h1,h2,#cap h2,#inHead h2,.card h4{font-stretch:112%}
 #foot .cr{opacity:.75}
 @media (max-width:760px){#foot{flex-direction:column;gap:6px;bottom:14px}}
 </style>
-<footer id="foot"><a href="mailto:correialimalucas@gmail.com">correialimalucas@gmail.com</a><span class="cr mono">© 2026 Lucas Correia Lima da Silva</span></footer>
+<footer id="foot"><a href="mailto:info@lu-cas.org" data-contact>info@lu-cas.org</a><span class="cr mono">© 2026 Lucas Correia Lima da Silva</span></footer>
 
 <style>
 #top{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:26px 32px;z-index:15;pointer-events:none}
@@ -236,7 +236,9 @@ body.cin .card{opacity:1;transform:none;transition-delay:0s,calc(var(--i)*70ms +
 .card .go::after{content:" →"}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--faint);padding:5px 8px;color:rgba(242,242,242,.82)}
-.mail{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--fg)}
+.mailbtn{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--fg);background:none;border:0;border-bottom:1px solid rgba(242,242,242,.3);padding:0 0 2px;cursor:pointer}.mailbtn:hover{border-color:var(--fg)}
+#nav .lang{display:inline-flex;align-items:center;margin-left:4px;padding-left:16px;border-left:1px solid var(--faint)}
+@media (max-width:760px){#nav .lang{border-left:0;padding-left:0;margin-left:0}}
 @media (max-width:900px){#inHead{left:24px;right:24px;width:auto;top:150px}#inHead p{display:none}#cards{left:16px;right:16px;top:290px;bottom:80px;grid-template-columns:1fr}#back{left:20px;bottom:20px}}
 </style>
 <button id="back" class="mono" aria-label="Back"><b>←</b>Back</button>
@@ -245,71 +247,16 @@ body.cin .card{opacity:1;transform:none;transition-delay:0s,calc(var(--i)*70ms +
   <div id="cards"></div>
 </section>
 
+<script src="/assets/lang.js"></script>
+<script src="/assets/site-i18n.js"></script>
 <script>
 (function(){
 "use strict";
 var TAU=Math.PI*2,NS=6,STEP=TAU/NS,R=3.2,GA=2.39996323;
 try{var fl=document.createElement("link");fl.rel="stylesheet";fl.href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..600&family=Chivo+Mono:wght@300;400&display=swap";document.head.appendChild(fl);}catch(e){}
 
-/* ================= conteúdo ================= */
-function A(href,t){return '<a href="'+href+'" target="_blank" rel="noopener">'+t+'</a>';}
-function G(i,t){return '<button class="go" data-go="'+i+'">'+t+'</button>';}
-function Z(t){return '<button class="go apz">'+t+'</button>';}
-var MAIL='<span class="mail">correialimalucas@gmail.com</span>';
-var SECTIONS=[
- {key:"profile",num:"01",label:"Profile",inside:"inside the head",title:"Lucas Correia Lima",
-  line:"Musician, music educator and researcher working across music education, critical theory, coloniality and computational musical analysis.",
-  cards:[
-   {h:"Musician",b:'<p>Classical guitarist trained in Brazil, Austria and Switzerland. He also composes electroacoustic music and performs improvised live coding in electroacoustic music.</p>'+G(1,"Performance")+G(2,"Works")},
-   {h:"Music educator",b:'<p>Teaches guitar and electric guitar at Musikschule Steinhausen. Master’s in Music Pedagogy from the Hochschule der Künste Bern. He builds apps so his students can keep practising at home.</p>'+G(3,"Education")+G(5,"Apps")},
-   {h:"Researcher",b:'<p>Music education, coloniality, Adorno, Schoenberg and computational analysis.</p>'+G(4,"Research and texts")},
-   {h:"Contact",b:'<p>For teaching, performance, research or collaboration inquiries:</p><p>'+MAIL+'</p><p style="color:var(--dim);font-size:12px">© Lucas Correia Lima da Silva</p>'}
-  ]},
- {key:"performance",num:"02",label:"Performance",inside:"through the sound hole",title:"Classical guitar",
-  line:"Studies in Brazil, Austria and Switzerland; festivals and competitions across South America.",
-  cards:[
-   {h:"Studies",b:'<ul><li>Bachelor in Music<em>Universidade Federal do Rio Grande do Sul, Brazil</em></li><li>Master’s in Performance<em>Mozarteum Salzburg, Austria</em></li><li>Master’s in Music Pedagogy<em>Hochschule der Künste Bern, Switzerland</em></li></ul>'},
-   {h:"Prizes",b:'<ul><li>1st prize<em>Uruguay International Guitar Competition · 2015</em></li><li>3rd prize<em>Peru International Guitar Competition · 2015</em></li><li>Guitar Coop Award<em>2017</em></li></ul><p style="margin-top:12px">Festival and competition appearances across South America.</p>'},
-   {h:"Videos",b:'<ul><li>Guitar duo at the Mozarteum<em>Albéniz and Falla · with Chinnawat Themkumkwun · 2020</em>'+A("https://youtu.be/YuY45ItWw4M","Watch")+'</li><li>Guitar performance<em>YouTube</em>'+A("https://www.youtube.com/watch?v=ovTUQOPASxs","Watch")+'</li><li>Guitar performance<em>YouTube</em>'+A("https://www.youtube.com/watch?v=rSIVQSgBIxE","Watch")+'</li></ul>'}
-  ]},
- {key:"works",num:"03",label:"Works",inside:"inside the sound wave",title:"Electroacoustic works",
-  line:"Pieces built from historical archives and questions of coloniality, and live coding.",
-  cards:[
-   {h:"Fazendas",b:'<p>On the 1896 voyage of the Moravia from Montréal to Santos.</p>'},
-   {h:"Caduti in schiavitù",b:'<p>On the 1836 wreck of the Madonna di Montenero and the ransom raised in Ticino.</p>'},
-   {h:"Elegie",b:'<p>Electroacoustic work, 2020.</p>'+A("https://youtu.be/mDovBY4nuPM","Watch")},
-   {h:"Live coding improvisation",b:'<p>Improvised electroacoustic performance: he writes code live with Sonograma, his own live coding instrument for macOS, shaping sound and visuals in real time, with output for up to ten channels.</p>'+G(5,"Sonograma")}
-  ]},
- {key:"education",num:"04",label:"Education",inside:"inside the spiral",title:"Teaching",
-  line:"Listening, improvising and the history of music, toward self-efficacy and critical self-reflection.",
-  cards:[
-   {h:"Approach",b:'<h4>Learning that moves</h4><p>Lessons bring together listening, playing by ear, improvising, reading and the history of the music being played. Technology keeps it dynamic: apps that listen while students play, recordings to compare with, and practice that goes on between lessons.</p><p>Listening runs through all of it: hearing a melody, a fellow musician, a recording and one’s own playing, and asking where a piece comes from and why it sounds the way it does.</p>'},
-   {h:"Philosophy",b:'<h4>Self-efficacy and critical self-reflection</h4><p>Self-efficacy comes from the psychologist Albert Bandura: people learn and persevere when they believe they can succeed, and that belief grows from their own experiences of mastery, from seeing others like them succeed, and from honest, encouraging feedback. It matters in music lessons because most learning happens alone, between lessons: students practise when they trust that practice works. So progress comes in steps they can actually master, they play with and for others, and the apps show them, day by day, that they are getting better.</p><p>Critical self-reflection draws on Theodor W. Adorno: music is never neutral. It carries the history, institutions and conventions it was made in, and an education toward autonomy means learning to question them rather than simply reproduce them. In lessons, students ask where a piece comes from, why it sounds the way it does and why they practise what they practise, and they learn to listen critically to their own playing.</p><p>Together they aim at a musician who is confident enough to keep going alone, and free enough to choose their own way.</p>'},
-   {h:"In lessons",b:'<div class="chips"><span>Score reading</span><span>Tablature</span><span>Chords</span><span>Harmony</span><span>Counterpoint</span><span>Arpeggios</span><span>Scales</span><span>Systematic technique</span><span>Body awareness</span><span>Sight-reading</span><span>Performance training</span><span>Ear training</span><span>Improvisation</span><span>Music history</span><span>Practice apps</span></div>'},
-   {h:"Where",b:'<p>Guitar, electric guitar and ukulele at Musikschule Steinhausen. Online lessons on request.</p>'+A("https://www.zg.ch/behoerden/gemeinden/steinhausen/musikschule/organisation/musiklehrpersonen","Profile at the music school")+'<p style="margin-top:10px">'+MAIL+'</p>'},
-   {h:"Research on teaching",b:'<p>How technology can connect music schools across countries for intercultural learning, teacher exchange and student motivation.</p><p>Grounded in social learning theory and self-efficacy: learning through observation, collaboration and performance.</p>'+A("/texts/fernunterricht-musikschulen.pdf","Fernunterricht (PDF)")},
-   {h:"Training",b:'<ul><li>Master’s in Music Pedagogy<em>Hochschule der Künste Bern</em></li><li>Master’s in Performance<em>Mozarteum Salzburg</em></li><li>Bachelor in Music<em>Universidade Federal do Rio Grande do Sul</em></li></ul>'},
-   {h:"pitá",b:'<h4>Books and apps for lessons</h4><p>Capiva and Tactus keep practice going between lessons. Both are published by pitá: listening, improvising and the history of music, in lessons and at home.</p>'+Z("Enter pitá")}
-  ]},
- {key:"research",num:"05",label:"Research",inside:"inside the library",title:"Research and texts",
-  line:"Adorno, Schoenberg, music and money, computational analysis, remote education, coloniality.",
-  cards:[
-   {h:"Research areas",b:'<ul><li>Adorno’s concept of Vermittlung and tonal mediation</li><li>Schoenberg, serialism and triadic presence</li><li>Music, monetary instability, inflation and trust</li><li>Computational analysis of musical structures</li><li>Remote music education and intercultural learning</li><li>Musical identity, coloniality and institutional norms in music education</li></ul>'},
-   {h:"Presentation",b:'<h4>Computational analysis of triadic events in Schoenberg’s piano works</h4><p>10th Conference of the RMA Music and Philosophy Study Group · Dublin City University · July 2026</p>'+A("/schoenberg-triads/","Datasets and source code")},
-   {h:"Text · English",b:'<h4>Musical and Monetary Vermittlung</h4><p>Trust, Coherence, and Adorno’s Critique</p>'+A("/texts/musical-monetary-vermittlung.pdf","Read")},
-   {h:"Text · English",b:'<h4>Schoenberg, Adorno, and the Collapse of Vermittlung</h4><p>Quantifying the Erosion of Tonal Mediation through Triadic Presence</p>'+A("/texts/schoenberg-adorno-triadic-presence.pdf","Read")},
-   {h:"Text · Deutsch",b:'<h4>Fernunterricht</h4><p>Wie Technologie Musikschulen auf verschiedenen Kontinenten verbinden kann</p>'+A("/texts/fernunterricht-musikschulen.pdf","Read")},
-   {h:"Drafts",b:'<p>Full drafts are available by email.</p><p>'+MAIL+'</p>'}
-  ]},
- {key:"apps",num:"06",label:"Apps",inside:"inside the monitor",title:"Apps and tools",
-  line:"Tools for practice at home, live electronics and analysis.",
-  cards:[
-   {h:"pitá · Capiva and Tactus",b:'<h4>Books and apps for music lessons</h4><p>Capiva, a guitar book with a companion app for children, and Tactus, home practice for guitar and singing for adults. Published by pitá.</p>'+Z("Enter pitá")},
-   {h:"Sonograma",b:'<p>An electroacoustic live coding instrument for macOS: four tracks, autopilot, live visual projection and output for up to ten channels.</p><p style="color:var(--dim);font-size:12px">Requires Python 3.10+ and SuperCollider.</p>'+A("/sonograma/","Requirements and download")+A("/sonograma/demo/","Online visual demo")},
-   {h:"Triad Analysis",b:'<p>Finds explicitly articulated triads in MusicXML scores. Runs in the browser; the score is not uploaded.</p>'+A("/triads/","Open the app")+A("/schoenberg-triads/","Datasets and code")}
-  ]}
-];
-var LINES=["Musician, music educator and researcher.","Studies, prizes and videos.","Electroacoustic works and improvised live coding.","Self-efficacy and critical self-reflection.","Adorno, Schoenberg, coloniality, computation.","pitá (Capiva, Tactus), Sonograma, Triad Analysis."];
+/* ================= conteúdo (assets/site-i18n.js: en, de, it, pt) ================= */
+var SITE=window.SITE,LNG="en",SECTIONS=SITE.en.sections,LINES=SITE.en.lines,UI=SITE.en.ui;
 
 /* ================= utilitários ================= */
 function mk(n,sz){var F={n:n,P:new Float32Array(n*3),E:new Float32Array(n)};if(sz)F.SZ=new Float32Array(n);return F;}
@@ -636,10 +583,14 @@ var total=0;RING.forEach(function(S){total+=S.n;});var maxIn=0;INS.forEach(funct
 /* ================= interface ================= */
 var $=function(id){return document.getElementById(id);};
 var body=document.body,cv=$("c"),ctx=cv.getContext("2d"),navBtn=[],labEls=[];
-SECTIONS.forEach(function(s,i){
-  var b=document.createElement("button");b.innerHTML="<span>"+s.num+"</span>"+s.label;b.onclick=function(){goStage(i);};$("nav").appendChild(b);navBtn.push(b);
-  var l=document.createElement("div");l.className="lab";l.innerHTML=s.num+'<span class="ln"> / '+s.label+'</span>';$("labs").appendChild(l);labEls.push(l);
-});
+function buildNav(){
+  $("nav").innerHTML="";$("labs").innerHTML="";navBtn=[];labEls=[];
+  SECTIONS.forEach(function(s,i){
+    var b=document.createElement("button");b.innerHTML="<span>"+s.num+"</span>"+s.label;b.onclick=function(){goStage(i);};$("nav").appendChild(b);navBtn.push(b);
+    var l=document.createElement("div");l.className="lab";l.innerHTML=s.num+'<span class="ln"> / '+s.label+'</span>';$("labs").appendChild(l);labEls.push(l);
+  });
+  var sw=document.createElement("span");sw.className="lang";$("nav").appendChild(sw);LX.switcher(sw);
+}
 var W=0,H=0,narrow=false,reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 var mode="space",s=0,w=0,wp=1,hoverIdx=-1,lastHover=-2,inTimer=0,hopTimer=0,hopping=false,hopDip=false,camIdx=0,hopA=null;
 function mod(a,m){return((a%m)+m)%m;}
@@ -665,7 +616,7 @@ function buildInside(i){
 }
 function caption(i){
   if(i<0){}
-  else{var sec=SECTIONS[i];$("capk").textContent=sec.num+" — "+sec.label+" · click to enter";$("capt").textContent=sec.title;$("capl").textContent=LINES[i];}
+  else{var sec=SECTIONS[i];$("capk").textContent=sec.num+" — "+sec.label+" · "+UI.enter;$("capt").textContent=sec.title;$("capl").textContent=LINES[i];}
 }
 function ui(){
   var i=cur(),p=SECTIONS[mod(i-1,NS)],n=SECTIONS[mod(i+1,NS)];
@@ -717,9 +668,9 @@ function startSound(){
     }
     AC.resume();master.gain.setTargetAtTime(0.5,AC.currentTime,1.5);soundOn=true;nextTick=0;
   }catch(err){soundOn=false;}
-  snd.classList.toggle("on",soundOn);snd.textContent="Sound · "+(soundOn?"on":"off");snd.setAttribute("aria-pressed",String(soundOn));
+  snd.classList.toggle("on",soundOn);snd.textContent=soundOn?UI.on:UI.off;snd.setAttribute("aria-pressed",String(soundOn));
 }
-function stopSound(){if(master&&AC)master.gain.setTargetAtTime(0,AC.currentTime,0.4);soundOn=false;snd.classList.remove("on");snd.textContent="Sound · off";snd.setAttribute("aria-pressed","false");}
+function stopSound(){if(master&&AC)master.gain.setTargetAtTime(0,AC.currentTime,0.4);soundOn=false;snd.classList.remove("on");snd.textContent=UI.off;snd.setAttribute("aria-pressed","false");}
 snd.onclick=function(){if(soundOn)stopSound();else startSound();};
 function out(node,pan){try{if(AC.createStereoPanner){var p=AC.createStereoPanner();p.pan.value=pan;node.connect(p);p.connect(master);return;}}catch(e){}node.connect(master);}
 function tick(){
@@ -847,11 +798,24 @@ function frame(now){
     try{airF.frequency.setTargetAtTime(380+((smx+1)/2)*420+Math.min(1,energy)*300,AC.currentTime,0.3);}catch(e2){}}
 }
 document.addEventListener("visibilitychange",function(){if(document.hidden){running=false;cancelAnimationFrame(raf);}else if(!running){running=true;raf=requestAnimationFrame(frame);}});
+function applyLang(l){
+  LNG=l;var D=SITE[l]||SITE.en;SECTIONS=D.sections;LINES=D.lines;UI=D.ui;
+  buildNav();
+  $("home").setAttribute("aria-label",UI.overview);$("home").querySelector("p").textContent=UI.sub;
+  $("nav").setAttribute("aria-label",UI.sections);$("prog").setAttribute("aria-label",UI.sections);
+  $("prev").setAttribute("aria-label",UI.prev);$("next").setAttribute("aria-label",UI.next);
+  var bk=$("back");bk.setAttribute("aria-label",UI.back);bk.lastChild.textContent=UI.back;
+  snd.textContent=soundOn?UI.on:UI.off;
+  if(mode==="in")buildInside(cur());
+  ui();if(hoverIdx>=0&&mode!=="in")caption(hoverIdx);
+}
+LX.on(applyLang);
 ui();caption(-1);raf=requestAnimationFrame(frame);
 })();
 </script>
 <script src="/pita/pita.js" defer></script>
 <script>addEventListener("pageshow",function(e){if(e.persisted&&window.__apz)location.reload();});</script>
+<script src="/assets/contact.js" defer></script>
 <script src="/assets/count.js" defer></script>
 </body>
 </html>

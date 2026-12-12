@@ -64,41 +64,43 @@ h1{font-weight:450;font-stretch:108%;font-size:clamp(38px,5.2vw,66px);line-heigh
 @keyframes rise{to{opacity:1;transform:none}}
 @media (max-width:860px){.hero{grid-template-columns:1fr;align-items:start}.markbox{width:min(56vw,240px)}.ideas{grid-template-columns:1fr;gap:14px}.books{grid-template-columns:1fr}.book{min-height:0}.capiva img{width:92px}.tactus svg{width:78px;height:78px}.book h2{font-size:34px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tr{display:inline-flex;align-items:center;gap:14px}.top a{white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="page">
-<header class="top"><a href="/" class="mono">← lu-cas.org</a><a class="mono" href="mailto:correialimalucas@gmail.com?subject=pit%C3%A1">For teachers</a></header>
+<header class="top"><a href="/" class="mono">← lu-cas.org</a><span class="tr"><a class="mono" href="mailto:info@lu-cas.org?subject=pit%C3%A1" data-t="teach">For teachers</a><span id="lxs"></span></span></header>
 <main>
   <section class="hero">
-    <div class="markbox rise" style="animation-delay:.05s"><canvas id="mark" aria-label="pitá"></canvas><span class="hint mono">touch the letters</span></div>
+    <div class="markbox rise" style="animation-delay:.05s"><canvas id="mark" aria-label="pitá"></canvas><span class="hint mono" data-t="hint">touch the letters</span></div>
     <div>
-      <p class="k mono rise" style="animation-delay:.12s">pitá · books and apps for music lessons</p>
-      <h1 class="rise" style="animation-delay:.2s">Listen, play, invent, understand.</h1>
-      <p class="intro rise" style="animation-delay:.28s">pitá publishes the teaching work of Lucas Correia Lima: books and apps that bring listening, improvising, reading and the history of music together, for lessons with a teacher and for the days in between.</p>
+      <p class="k mono rise" style="animation-delay:.12s" data-t="k">pitá · books and apps for music lessons</p>
+      <h1 class="rise" style="animation-delay:.2s" data-t="h1">Listen, play, invent, understand.</h1>
+      <p class="intro rise" style="animation-delay:.28s" data-t="intro">pitá publishes the teaching work of Lucas Correia Lima: books and apps that bring listening, improvising, reading and the history of music together, for lessons with a teacher and for the days in between.</p>
     </div>
   </section>
 
   <section class="ideas">
-    <div class="rise" style="animation-delay:.34s"><span class="k mono">01</span><b>Ear, hands and imagination</b><p>Playing by ear, improvising and reading grow together, with listening present in all of it.</p></div>
-    <div class="rise" style="animation-delay:.4s"><span class="k mono">02</span><b>Music from many places</b><p>Every piece has an origin and a story, revealed once it can be played.</p></div>
-    <div class="rise" style="animation-delay:.46s"><span class="k mono">03</span><b>Technology that keeps it moving</b><p>Apps that listen while you play make practice dynamic between lessons, and report back to the teacher.</p></div>
+    <div class="rise" style="animation-delay:.34s"><span class="k mono">01</span><b data-t="i1h">Ear, hands and imagination</b><p data-t="i1">Playing by ear, improvising and reading grow together, with listening present in all of it.</p></div>
+    <div class="rise" style="animation-delay:.4s"><span class="k mono">02</span><b data-t="i2h">Music from many places</b><p data-t="i2">Every piece has an origin and a story, revealed once it can be played.</p></div>
+    <div class="rise" style="animation-delay:.46s"><span class="k mono">03</span><b data-t="i3h">Technology that keeps it moving</b><p data-t="i3">Apps that listen while you play make practice dynamic between lessons, and report back to the teacher.</p></div>
   </section>
 
   <section class="books">
-    <button class="book capiva rise" style="animation-delay:.52s" id="toCapiva" aria-label="Enter Capiva">
-      <div><span class="k mono">For children · guitar</span><h2>Capiva</h2><p>A guitar book with a companion app. Capy the capybara travels the world: each chapter visits a place, with its music, a story and a quiz.</p><span class="go">Enter Capiva →</span></div>
+    <button class="book capiva rise" style="animation-delay:.52s" id="toCapiva" data-t-attr="aria-label:al1" aria-label="Enter Capiva">
+      <div><span class="k mono" data-t="c1k">For children · guitar</span><h2>Capiva</h2><p data-t="c1">A guitar book with a companion app. Capy the capybara travels the world: each chapter visits a place, with its music, a story and a quiz.</p><span class="go" data-t="c1g">Enter Capiva →</span></div>
       <img src="/capiva/img/cover.webp" alt="">
     </button>
-    <button class="book tactus rise" style="animation-delay:.58s" id="toTactus" aria-label="Open Tactus">
-      <div><span class="k mono">For adults · guitar and singing</span><h2>Tactus</h2><p>Home practice between lessons: pulse, chord changes, strumming, rhythm reading and singing in tune. In German.</p><span class="go">Open Tactus →</span></div>
+    <button class="book tactus rise" style="animation-delay:.58s" id="toTactus" data-t-attr="aria-label:al2" aria-label="Open Tactus">
+      <div><span class="k mono" data-t="c2k">For adults · guitar and singing</span><h2>Tactus</h2><p data-t="c2">Home practice between lessons: pulse, chord changes, strumming, rhythm reading and singing in tune.</p><span class="go" data-t="c2g">Open Tactus →</span></div>
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 57 L24 9 L40 9 L46 57 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M25.07 18 H38.92" stroke="currentColor" stroke-width=".5" opacity=".35"/><path d="M23.95 27 H40.05" stroke="currentColor" stroke-width=".5" opacity=".35"/><path d="M22.82 36 H41.17" stroke="currentColor" stroke-width=".5" opacity=".35"/><path d="M21.70 45 H42.30" stroke="currentColor" stroke-width=".5" opacity=".35"/><circle cx="15.00" cy="22.56" r="0.85" fill="currentColor"/><circle cx="18.17" cy="20.94" r="0.85" fill="currentColor"/><circle cx="45.83" cy="20.94" r="0.85" fill="currentColor"/><circle cx="49.00" cy="22.56" r="0.85" fill="currentColor"/><path d="M32 53 L44 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="34.40" y="31.40" width="7.2" height="5.2" rx="1" fill="currentColor" transform="rotate(12 38.00 34.00)"/><circle cx="32" cy="53" r="2.4" fill="currentColor"/><path d="M12 60 H52" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
     </button>
   </section>
 
-  <p class="foot rise" style="animation-delay:.64s"><span>Teachers and music schools: <a href="mailto:correialimalucas@gmail.com?subject=pit%C3%A1">correialimalucas@gmail.com</a></span><span class="mono">© 2026 pitá · Lucas Correia Lima da Silva</span></p>
+  <p class="foot rise" style="animation-delay:.64s"><span><span data-t="ft">Teachers and music schools:</span> <a href="mailto:info@lu-cas.org?subject=pit%C3%A1">info@lu-cas.org</a></span><span class="mono">© 2026 pitá · Lucas Correia Lima da Silva</span></p>
 </main>
 </div>
+<script src="/assets/lang.js"></script>
 <script src="pita.js"></script>
 <script>
 (function(){
@@ -107,6 +109,9 @@ h1{font-weight:450;font-stretch:108%;font-size:clamp(38px,5.2vw,66px);line-heigh
   if(fromSite){mark.style.visibility="hidden";Pita.arrive(mark,function(){mark.style.visibility="";});setTimeout(function(){document.body.classList.add("ready");},1300);}
   else document.body.classList.add("ready");
   Pita.mark(mark);
+  var D={"back": {"en": "← lu-cas.org", "de": "← lu-cas.org", "it": "← lu-cas.org", "pt": "← lu-cas.org"}, "teach": {"en": "For teachers", "de": "Für Lehrpersonen", "it": "Per insegnanti", "pt": "Para professores"}, "hint": {"en": "touch the letters", "de": "Buchstaben berühren", "it": "tocca le lettere", "pt": "toque nas letras"}, "k": {"en": "pitá · books and apps for music lessons", "de": "pitá · Bücher und Apps für den Musikunterricht", "it": "pitá · libri e app per le lezioni di musica", "pt": "pitá · livros e apps para aulas de música"}, "h1": {"en": "Listen, play, invent, understand.", "de": "Hören, spielen, erfinden, verstehen.", "it": "Ascoltare, suonare, inventare, capire.", "pt": "Ouvir, tocar, inventar, entender."}, "intro": {"en": "pitá publishes the teaching work of Lucas Correia Lima: books and apps that bring listening, improvising, reading and the history of music together, for lessons with a teacher and for the days in between.", "de": "pitá veröffentlicht die Unterrichtsarbeit von Lucas Correia Lima: Bücher und Apps, die Hören, Improvisieren, Lesen und Musikgeschichte zusammenbringen, für den Unterricht mit einer Lehrperson und für die Tage dazwischen.", "it": "pitá pubblica il lavoro didattico di Lucas Correia Lima: libri e app che uniscono ascolto, improvvisazione, lettura e storia della musica, per le lezioni con un insegnante e per i giorni tra una lezione e l’altra.", "pt": "A pitá publica o trabalho de ensino de Lucas Correia Lima: livros e apps que reúnem escuta, improvisação, leitura e história da música, para as aulas com um professor e para os dias entre elas."}, "i1h": {"en": "Ear, hands and imagination", "de": "Ohr, Hände und Fantasie", "it": "Orecchio, mani e immaginazione", "pt": "Ouvido, mãos e imaginação"}, "i1": {"en": "Playing by ear, improvising and reading grow together, with listening present in all of it.", "de": "Spielen nach Gehör, Improvisieren und Lesen wachsen zusammen, und das Hören ist in allem dabei.", "it": "Suonare a orecchio, improvvisare e leggere crescono insieme, con l’ascolto presente in tutto.", "pt": "Tocar de ouvido, improvisar e ler crescem juntos, com a escuta presente em tudo."}, "i2h": {"en": "Music from many places", "de": "Musik von vielen Orten", "it": "Musica da tanti luoghi", "pt": "Música de muitos lugares"}, "i2": {"en": "Every piece has an origin and a story, revealed once it can be played.", "de": "Jedes Stück hat eine Herkunft und eine Geschichte, die sich zeigt, sobald es spielbar ist.", "it": "Ogni brano ha un’origine e una storia, che si rivela quando può essere suonato.", "pt": "Cada peça tem uma origem e uma história, reveladas quando ela já pode ser tocada."}, "i3h": {"en": "Technology that keeps it moving", "de": "Technologie, die in Bewegung hält", "it": "Tecnologia che mantiene il movimento", "pt": "Tecnologia que mantém em movimento"}, "i3": {"en": "Apps that listen while you play make practice dynamic between lessons, and report back to the teacher.", "de": "Apps, die beim Spielen zuhören, machen das Üben zwischen den Lektionen lebendig und berichten der Lehrperson.", "it": "App che ascoltano mentre suoni rendono dinamico lo studio tra una lezione e l’altra e riferiscono all’insegnante.", "pt": "Apps que ouvem enquanto você toca deixam o estudo dinâmico entre as aulas e informam o professor."}, "c1k": {"en": "For children · guitar", "de": "Für Kinder · Gitarre", "it": "Per bambini · chitarra", "pt": "Para crianças · violão"}, "c1": {"en": "A guitar book with a companion app. Capy the capybara travels the world: each chapter visits a place, with its music, a story and a quiz.", "de": "Ein Gitarrenbuch mit Begleit-App. Das Wasserschwein Capy reist um die Welt: Jedes Kapitel besucht einen Ort, mit seiner Musik, einer Geschichte und einem Quiz.", "it": "Un libro per chitarra con app. Capy il capibara viaggia per il mondo: ogni capitolo visita un luogo, con la sua musica, una storia e un quiz.", "pt": "Um livro de violão com app. A capivara Capy viaja pelo mundo: cada capítulo visita um lugar, com sua música, uma história e um quiz."}, "c1g": {"en": "Enter Capiva →", "de": "Capiva betreten →", "it": "Entra in Capiva →", "pt": "Entrar na Capiva →"}, "c2k": {"en": "For adults · guitar and singing", "de": "Für Erwachsene · Gitarre und Gesang", "it": "Per adulti · chitarra e canto", "pt": "Para adultos · violão e canto"}, "c2": {"en": "Home practice between lessons: pulse, chord changes, strumming, rhythm reading and singing in tune.", "de": "Üben zu Hause zwischen den Lektionen: Puls, Akkordwechsel, Schlagmuster, Rhythmuslesen und sauberes Singen.", "it": "Studio a casa tra una lezione e l’altra: pulsazione, cambi di accordo, ritmi di mano destra, lettura ritmica e canto intonato.", "pt": "Estudo em casa entre as aulas: pulso, troca de acordes, batidas, leitura rítmica e canto afinado."}, "c2g": {"en": "Open Tactus →", "de": "Tactus öffnen →", "it": "Apri Tactus →", "pt": "Abrir o Tactus →"}, "ft": {"en": "Teachers and music schools:", "de": "Lehrpersonen und Musikschulen:", "it": "Insegnanti e scuole di musica:", "pt": "Professores e escolas de música:"}, "al1": {"en": "Enter Capiva", "de": "Capiva betreten", "it": "Entra in Capiva", "pt": "Entrar na Capiva"}, "al2": {"en": "Open Tactus", "de": "Tactus öffnen", "it": "Apri Tactus", "pt": "Abrir o Tactus"}, "title": {"en": "pitá · books and apps for music lessons", "de": "pitá · Bücher und Apps für den Musikunterricht", "it": "pitá · libri e app per le lezioni di musica", "pt": "pitá · livros e apps para aulas de música"}};
+  LX.page(D);LX.on(function(){document.title=LX.pick(D.title);});
+  LX.switcher(document.getElementById("lxs"));
   var busy=false;
   function src(card){var r=mark.getBoundingClientRect();return (r.bottom>40&&r.top<innerHeight-40)?mark:card;}
   document.getElementById("toCapiva").addEventListener("click",function(e){if(busy)return;busy=true;Pita.toCapiva(src(this),{x:e.clientX||innerWidth/2,y:e.clientY||innerHeight/2},"/capiva/");});
@@ -114,6 +119,7 @@ h1{font-weight:450;font-stretch:108%;font-size:clamp(38px,5.2vw,66px);line-heigh
   addEventListener("pageshow",function(e){if(e.persisted){busy=false;mark.style.visibility="";Array.prototype.forEach.call(document.querySelectorAll("canvas"),function(c){if(c!==mark)c.remove();});}});
 })();
 </script>
+<script src="/assets/contact.js" defer></script>
 <script src="/assets/count.js" defer></script>
 </body>
 </html>
