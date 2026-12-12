@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visits · lu-cas.org</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/sub.css">
+<style>
+.tbl{margin-top:24px;border:1px solid var(--faint);background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--faint)}
+th{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.sum td{font-weight:500;border-bottom:0}
+.big{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+.big .card{min-width:180px}
+.big b{display:block;font-weight:400;font-size:40px;font-stretch:112%;line-height:1.05;margin-top:6px}
+</style>
+</head>
+<body>
+<header class="top"><a class="me" href="/"><b>Lucas Correia Lima</b><span>Musician · music educator · researcher</span></a></header>
+<a class="back" href="/"><b>←</b>Back</a>
+<main class="wrap">
+  <p class="k">Private page · not linked</p>
+  <h1>Visits</h1>
+  <p class="lead">One visit = one page opened in one browser session. No cookies and nothing personal is stored. Counting started in December 2026.</p>
+  <div class="big"><div class="card"><span class="k" id="lm"></span><b id="vm">…</b></div><div class="card"><span class="k" id="lp"></span><b id="vp">…</b></div><div class="card"><span class="k">All time</span><b id="vt">…</b></div></div>
+  <div class="tbl"><table><thead><tr><th>Page</th><th class="n" id="hm"></th><th class="n" id="hp"></th><th class="n">All time</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="foot">Counts by Abacus (abacus.jasoncameron.dev). Visits from your own browser are counted too.</p>
+</main>
+<script>
+(function(){
+  var NS="lu-cas-org",API="https://abacus.jasoncameron.dev/get/"+NS+"/";
+  var PAGES=[["home","Homepage"],["pita","pitá"],["capiva","Capiva"],["capiva-try","Capiva app preview"],["capybeta","Capiva beta"],["tactus","Tactus"],["sonograma","Sonograma"],["sonograma-demo","Sonograma demo"],["triads","Triad Analysis"],["schoenberg-triads","Schoenberg datasets"]];
+  function ym(o){var d=new Date();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+o);return d.getUTCFullYear()+"-"+("0"+(d.getUTCMonth()+1)).slice(-2);}
+  function name(o){var d=new Date();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+o);return d.toLocaleString("en",{month:"long",year:"numeric",timeZone:"UTC"});}
+  var m=ym(0),p=ym(-1);
+  document.getElementById("lm").textContent=name(0);document.getElementById("lp").textContent=name(-1);
+  document.getElementById("hm").textContent=name(0);document.getElementById("hp").textContent=name(-1);
+  function get(k){return fetch(API+k).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){return +j.value||0;}).catch(function(){return 0;});}
+  get("all_"+m).then(function(v){document.getElementById("vm").textContent=v;});
+  get("all_"+p).then(function(v){document.getElementById("vp").textContent=v;});
+  get("all").then(function(v){document.getElementById("vt").textContent=v;});
+  Promise.all(PAGES.map(function(pg){return Promise.all([get(pg[0]+"_"+m),get(pg[0]+"_"+p),get(pg[0])]).then(function(v){return [pg[1]].concat(v);});})).then(function(rows){
+    rows.sort(function(a,b){return b[3]-a[3];});
+    document.getElementById("rows").innerHTML=rows.map(function(r){return "<tr><td>"+r[0]+"</td><td class=n>"+r[1]+"</td><td class=n>"+r[2]+"</td><td class=n>"+r[3]+"</td></tr>";}).join("");
+  });
+})();
+</script>
+<script src="/assets/bg.js" defer></script>
+</body>
+</html>

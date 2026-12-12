@@ -21,7 +21,7 @@ a{color:inherit}
 h1,h2,h3,.btn,.logo b{font-family:Archivo,system-ui,sans-serif;font-stretch:112%}
 .badge{font-family:"Chivo Mono",ui-monospace,monospace}
 .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none}
 .logo img{width:72px;height:54px}
 .logo b{font-size:28px;font-weight:700;letter-spacing:.01em}
@@ -29,7 +29,7 @@ h1,h2,h3,.btn,.logo b{font-family:Archivo,system-ui,sans-serif;font-stretch:112%
 .pub{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,243,228,.12);border-radius:999px;padding:7px 14px 7px 8px;transition:background .2s}
 .pub:hover{background:rgba(255,243,228,.22)}
 .pub img{width:24px;height:24px;border-radius:4px}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding:26px 0 70px;position:relative}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding-top:26px;padding-bottom:70px;position:relative}
 .badge{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
 h1{font-size:clamp(44px,7vw,78px);line-height:1;margin:14px 0 14px;font-weight:700}
 h1 span{color:var(--yellow)}
@@ -46,10 +46,10 @@ h1 span{color:var(--yellow)}
 .sec h2{font-size:clamp(30px,4vw,40px);margin:0 0 6px}
 .sec .lead{margin:0 0 26px;color:#4a4036;max-width:640px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:#fff;border-radius:24px;padding:12px;box-shadow:0 10px 26px -16px rgba(60,40,20,.45);transition:transform .3s cubic-bezier(.3,1.6,.5,1);text-decoration:none;color:inherit}
+.card{background:#fff;border-radius:24px;padding:14px;box-shadow:0 10px 26px -16px rgba(60,40,20,.45);transition:transform .3s cubic-bezier(.3,1.6,.5,1);text-decoration:none;color:inherit}
 .card:hover{transform:translateY(-5px) rotate(-.6deg)}
-.card img{width:100%;border-radius:16px;display:block;aspect-ratio:4/3;object-fit:cover;object-position:top}
-.card p{margin:10px 6px 4px;font-weight:700;font-size:15px}
+.card img{width:100%;height:auto;border-radius:14px;display:block;border:1px solid #eee2d0}
+.card p{margin:12px 8px 6px;font-weight:700;font-size:15px}
 .app{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:44px}
 .app img{width:100%;border-radius:22px;box-shadow:0 18px 40px -22px rgba(60,40,20,.55)}
 .app ul{padding-left:0;list-style:none;margin:0 0 22px}
@@ -57,11 +57,11 @@ h1 span{color:var(--yellow)}
 .app li::before{content:"";position:absolute;left:4px;top:12px;width:16px;height:16px;border-radius:50%;background:var(--c,var(--orange))}
 .app li:nth-child(2){--c:var(--green)}.app li:nth-child(3){--c:#2b7de9}.app li:nth-child(4){--c:var(--yellow)}
 .note{font-size:14px;color:#6b5e50;margin-top:22px}
-.foot{padding:36px 0 44px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:15px}
+.foot{padding-top:36px;padding-bottom:44px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:15px}
 .foot a{font-weight:700}
 .pop{opacity:0;transform:scale(.9) translateY(10px);animation:pop .6s cubic-bezier(.3,1.5,.5,1) forwards}
 @keyframes pop{to{opacity:1;transform:none}}
-@media (max-width:820px){.hero{grid-template-columns:1fr;padding-bottom:60px}.cover{width:min(240px,62vw)}.cards{grid-template-columns:1fr 1fr}.app{grid-template-columns:1fr}.pub span{display:none}.pub{padding:7px}}
+@media (max-width:820px){.wrap{padding-left:22px;padding-right:22px}.hero{grid-template-columns:1fr;padding-bottom:60px}.cover{width:min(240px,62vw)}.cards{grid-template-columns:1fr 1fr}.app{grid-template-columns:1fr}.pub span{display:none}.pub{padding:7px}}
 @media (max-width:520px){.cards{grid-template-columns:1fr}.logo img{width:58px;height:44px}.logo b{font-size:24px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pop{opacity:1;transform:none}}
 </style>
@@ -87,7 +87,7 @@ h1 span{color:var(--yellow)}
 <section class="sec" id="book">
   <div class="wrap">
     <h2>A few pages</h2>
-    <p class="lead">Listening first, then reading. Every song comes from somewhere: its name, origin and story are revealed once you can play it.</p>
+    <p class="lead">Hear it, play it, read it, make it your own. Every song comes from somewhere: its name, origin and story are revealed once you can play it.</p>
     <div class="cards">
       <a class="card" href="img/page-brazil.webp" target="_blank" rel="noopener"><img src="img/page-brazil.webp" alt="Book page: Capy's journey starts in Brazil" loading="lazy"><p>Capy’s journey starts in Brazil</p></a>
       <a class="card" href="img/page-first-note.webp" target="_blank" rel="noopener"><img src="img/page-first-note.webp" alt="Book page: the first note, G" loading="lazy"><p>The first note: G</p></a>
@@ -120,5 +120,6 @@ h1 span{color:var(--yellow)}
 <script>
 if(document.documentElement.classList.contains("from-pita")){var L=document.getElementById("capyLogo");L.style.visibility="hidden";Pita.arriveCapiva(L,function(){L.style.visibility="";});}
 </script>
+<script src="/assets/count.js" defer></script>
 </body>
 </html>
