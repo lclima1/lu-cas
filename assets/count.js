@@ -1,5 +1,5 @@
 /* lu-cas.org · visit counter (no cookies, nothing personal): one visit per page per browser session,
-   counted as a total and per month with the Abacus counting service. Totals: lu-cas.org/stats/ */
+   counted as a total and per month with the Abacus counting service. */
 (function () {
   if (!/(^|\.)lu-cas\.org$/.test(location.hostname)) return;
   /* GoatCounter (lclima.goatcounter.com): visits, sources, countries; no cookies */
