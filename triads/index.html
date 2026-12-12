@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triad Analysis · Lucas Correia Lima</title>
+<meta name="description" content="Find explicitly articulated triads in a MusicXML score. Runs in your browser; the file is not uploaded.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/sub.css">
+<style>
+.drop{position:relative;display:grid;place-items:center;text-align:center;gap:10px;min-height:190px;margin-top:28px;border:1px dashed rgba(242,242,242,.35);background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);padding:28px;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--fg);background:rgba(255,255,255,.04)}
+.drop b{font-weight:400;font-size:20px;font-stretch:110%}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+details{margin-top:18px}
+summary{cursor:pointer;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+details[open] summary{color:var(--fg)}
+details ul{padding-left:18px}
+#out{margin-top:30px;display:none}
+#out.on{display:block}
+.sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sum .card b{display:block;font-weight:400;font-size:28px;font-stretch:110%;line-height:1.1;margin-top:6px}
+.tbl{overflow:auto;max-height:60vh;margin-top:16px;border:1px solid var(--faint);background:rgba(0,0,0,.6)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--faint);white-space:nowrap}
+th{position:sticky;top:0;background:#050708;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+td.n{font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:26px 0 6px}
+.err{color:#ff8f86;margin-top:14px}
+.file{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim)}
+</style>
+</head>
+<body>
+<header class="top"><a class="me" href="/"><b>Lucas Correia Lima</b><span>Musician · music educator · researcher</span></a></header>
+<a class="back" href="/"><b>←</b>Back</a>
+
+<main class="wrap">
+  <p class="k">06 — Apps · analysis</p>
+  <h1>Triad Analysis</h1>
+  <p class="lead">Finds explicitly articulated triads in a MusicXML score. Everything runs in your browser: the file is not uploaded anywhere.</p>
+
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept=".mxl,.xml,.musicxml,application/vnd.recordare.musicxml,application/vnd.recordare.musicxml+xml">
+    <span class="k">MusicXML · .mxl, .musicxml or .xml</span>
+    <b>Drop a score here, or tap to choose one</b>
+  </label>
+  <p class="err" id="err" hidden></p>
+
+  <details>
+    <summary>Methodological criteria</summary>
+    <p>This tool identifies <b>explicitly articulated triadic onset structures</b> in MusicXML scores.</p>
+    <p>A sonority is counted as a triad when the pitches beginning at an onset reduce to exactly three unique pitch spellings forming a correctly notated major, minor, diminished or augmented triad. Octave duplications do not affect classification.</p>
+    <p>The analysis is based on onset-defined harmonic objects rather than the complete aggregate of sounding pitches. Pitches sustained from previous events are therefore not included, even if they still sound with the analysed onset.</p>
+    <p>For notehead-based comparisons:</p>
+    <ul><li>tied continuations are excluded;</li><li>the same pitch and octave sounding at the same moment in different voices is counted once;</li><li>octave distinctions are preserved.</li></ul>
+    <p>The analysis measures the explicit articulation of triadic structures rather than the total triadic character of the accumulated sounding texture.</p>
+  </details>
+
+  <section id="out">
+    <div class="bar"><span class="file" id="fname"></span><button class="btn" id="dl">Download triad analysis.csv</button></div>
+    <h2 style="margin-top:22px">Summary</h2>
+    <div class="sum" id="sum"></div>
+    <h2 style="margin-top:30px">Detected triads</h2>
+    <div class="tbl"><table><thead><tr><th>Measure</th><th>Position</th><th>Quality</th><th>Inversion</th><th>Root</th><th>Bass</th><th>Pitches</th><th>Spellings</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+
+  <p class="foot">Method and original Python version (music21): <a href="/schoenberg-triads/">Schoenberg datasets and code</a> · © 2026 Lucas Correia Lima da Silva</p>
+</main>
+<script src="triads.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);},last=null,base="score";
+  function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});}
+  async function run(file){
+    $("err").hidden=true;
+    try{
+      var xml=await Triads.readFile(file);last=Triads.analyze(xml);base=file.name.replace(/\.[^.]+$/,"");
+      $("fname").textContent=file.name;
+      $("sum").innerHTML=last.summary.map(function(r){return '<div class="card"><span class="k">'+esc(r[0])+'</span><b>'+r[1]+'</b></div>';}).join("");
+      $("rows").innerHTML=last.hits.length?last.hits.map(function(h){return "<tr><td class=n>"+(h.measure==null?"?":h.measure)+"</td><td>"+esc(h.position)+"</td><td>"+h.quality+"</td><td class=n>"+h.inversion+"</td><td>"+esc(h.root)+"</td><td>"+esc(h.bass)+"</td><td>"+esc(h.pitches)+"</td><td>"+esc(h.spellings.join(" · "))+"</td></tr>";}).join(""):'<tr><td colspan="8">No triads found.</td></tr>';
+      $("out").classList.add("on");$("out").scrollIntoView({behavior:"smooth",block:"start"});
+    }catch(e){$("err").textContent=e.message||String(e);$("err").hidden=false;$("out").classList.remove("on");}
+  }
+  $("file").addEventListener("change",function(){if(this.files[0])run(this.files[0]);this.value="";});
+  var d=$("drop");
+  ["dragenter","dragover"].forEach(function(t){d.addEventListener(t,function(e){e.preventDefault();d.classList.add("over");});});
+  ["dragleave","drop"].forEach(function(t){d.addEventListener(t,function(e){e.preventDefault();d.classList.remove("over");});});
+  d.addEventListener("drop",function(e){var f=e.dataTransfer.files[0];if(f)run(f);});
+  $("dl").onclick=function(){if(!last)return;var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([Triads.toCSV(last)],{type:"text/csv"}));a.download=base+"_triad_analysis.csv";document.body.appendChild(a);a.click();a.remove();};
+})();
+</script>
+<script src="/assets/bg.js" defer></script>
+</body>
+</html>

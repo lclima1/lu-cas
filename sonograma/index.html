@@ -247,6 +247,20 @@ h1 {
       }
     }
   </style>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..600&family=Chivo+Mono:wght@300;400&display=swap");
+    body{background:radial-gradient(ellipse 95% 75% at 50% 62%,#0b1016 0%,#05070a 48%,#000 82%) fixed #000;font-family:"Archivo",ui-sans-serif,system-ui,sans-serif;font-weight:300;letter-spacing:0;-webkit-font-smoothing:antialiased}
+    .page{position:relative;z-index:1;padding-top:110px}
+    h1{font-weight:400;font-stretch:112%;font-size:clamp(30px,4.6vw,48px)}
+    h2,.label,.topline,footer{font-family:"Chivo Mono",ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase}
+    h3{font-stretch:108%}
+    section .content,.card,.video{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+    section .content{padding:18px 20px;border:1px solid rgba(242,242,242,.16)}
+    .typebar::after{content:none}
+    .back{position:fixed;left:32px;bottom:28px;z-index:6;display:inline-flex;align-items:center;gap:10px;background:#f2f2f2;color:#000!important;border:0!important;border-radius:999px;padding:11px 20px 11px 15px;font-family:"Chivo Mono",monospace;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none}
+    .back b{font-family:"Archivo",sans-serif;font-size:17px;font-weight:400;letter-spacing:0}
+    @media (max-width:760px){.back{left:20px;bottom:20px}.page{padding-bottom:110px}}
+  </style>
 </head>
 <body>
   <main class="page">
@@ -302,7 +316,9 @@ h1 {
       </div>
     </section>
 
-    <footer><a href="/#app">Back to lu-cas.org</a></footer>
+    <footer>© 2026 Lucas Correia Lima da Silva</footer>
   </main>
+  <a class="back" href="/"><b>←</b>Back</a>
+  <script src="/assets/bg.js" defer></script>
 </body>
 </html>

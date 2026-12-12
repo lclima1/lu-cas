@@ -24,7 +24,7 @@
 <link rel="canonical" href="https://lu-cas.org/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
-:root{--bg:#000;--fg:#f2f2f2;--dim:rgba(242,242,242,.55);--faint:rgba(242,242,242,.16);--sans:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root{--bg:#000;--fg:#f2f2f2;--dim:rgba(242,242,242,.55);--faint:rgba(242,242,242,.16);--sans:"Archivo",ui-sans-serif,system-ui,-apple-system,sans-serif;--mono:"Chivo Mono",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:radial-gradient(ellipse 95% 75% at 50% 62%,#0b1016 0%,#05070a 48%,#000 82%) fixed;color:var(--fg);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -32,6 +32,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--fg);outline-offset:
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,#cap h2,#inHead h2,.card h4{font-stretch:112%}
 </style>
 <style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}</style>
 <noscript><style>html,body{overflow:auto!important;height:auto!important}#c,#top,#foot,#hud,#cap,#prog,#inside,#back,#vig{display:none!important}#static{position:static;width:auto;height:auto;clip:auto;clip-path:none;white-space:normal;max-width:720px;margin:0 auto;padding:40px 24px;line-height:1.6}#static a{color:inherit}</style></noscript>
@@ -110,7 +111,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--fg);outline-offset:
 <h3>Sonograma</h3>
 <p>An electroacoustic live coding instrument for macOS: four tracks, autopilot, live visual projection and output for up to ten channels.</p><p>Requires Python 3.10+ and SuperCollider.</p><a href="/sonograma/">Requirements and download</a><a href="/sonograma/demo/">Online visual demo</a>
 <h3>Triad Analysis</h3>
-<p>Analyses explicit triadic simultaneities in MusicXML scores. Built with Python, music21 and Streamlit.</p><a href="https://triad-analysis.streamlit.app">Open the app</a><a href="/schoenberg-triads/">Datasets and code</a>
+<p>Analyses explicit triadic simultaneities in MusicXML scores. Runs in the browser.</p><a href="/triads/">Open the app</a><a href="/schoenberg-triads/">Datasets and code</a>
 </section>
 </main>
 
@@ -248,11 +249,12 @@ body.cin .card{opacity:1;transform:none;transition-delay:0s,calc(var(--i)*70ms +
 (function(){
 "use strict";
 var TAU=Math.PI*2,NS=6,STEP=TAU/NS,R=3.2,GA=2.39996323;
-try{var fl=document.createElement("link");fl.rel="stylesheet";fl.href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&family=Space+Grotesk:wght@300;400;500&display=swap";document.head.appendChild(fl);}catch(e){}
+try{var fl=document.createElement("link");fl.rel="stylesheet";fl.href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..600&family=Chivo+Mono:wght@300;400&display=swap";document.head.appendChild(fl);}catch(e){}
 
 /* ================= conteúdo ================= */
 function A(href,t){return '<a href="'+href+'" target="_blank" rel="noopener">'+t+'</a>';}
 function G(i,t){return '<button class="go" data-go="'+i+'">'+t+'</button>';}
+function Z(t){return '<button class="go apz">'+t+'</button>';}
 var MAIL='<span class="mail">correialimalucas@gmail.com</span>';
 var SECTIONS=[
  {key:"profile",num:"01",label:"Profile",inside:"inside the head",title:"Lucas Correia Lima",
@@ -286,7 +288,7 @@ var SECTIONS=[
    {h:"Where",b:'<p>Guitar and electric guitar at Musikschule Steinhausen. Online lessons on request.</p><p>'+MAIL+'</p>'},
    {h:"Research on teaching",b:'<p>How technology can connect music schools across countries for intercultural learning, teacher exchange and student motivation.</p><p>Grounded in social learning theory and self-efficacy: learning through observation, collaboration and performance.</p>'+A("/texts/fernunterricht-musikschulen.pdf","Fernunterricht (PDF)")},
    {h:"Training",b:'<ul><li>Master’s in Music Pedagogy<em>Hochschule der Künste Bern</em></li><li>Master’s in Performance<em>Mozarteum Salzburg</em></li><li>Bachelor in Music<em>Universidade Federal do Rio Grande do Sul</em></li></ul>'},
-   {h:"Practice at home",b:'<p>Capiva and Tactus keep practice going between lessons.</p>'+G(5,"Apps")}
+   {h:"Apisá",b:'<h4>Books and apps for lessons</h4><p>Capiva and Tactus keep practice going between lessons. Both are published by Apisá: music learning that starts with the ear.</p>'+Z("Enter Apisá")}
   ]},
  {key:"research",num:"05",label:"Research",inside:"inside the library",title:"Research and texts",
   line:"Adorno, Schoenberg, music and money, computational analysis, remote education, coloniality.",
@@ -301,13 +303,12 @@ var SECTIONS=[
  {key:"apps",num:"06",label:"Apps",inside:"inside the monitor",title:"Apps and tools",
   line:"Tools for practice at home, live electronics and analysis.",
   cards:[
-   {h:"Capiva · beta",b:'<p>A guitar book with a companion app, in development: playing by ear, reading, and music from many cultures. Electric guitar and ukulele versions are planned.</p>'+A("/capiva/","Preview")},
-   {h:"Tactus · beta",b:'<p>A home-practice app for guitar and singing: pulse, chord changes, rhythm reading and singing. In German.</p>'+A("/tactus/","Open Tactus")},
+   {h:"Apisá · Capiva and Tactus",b:'<h4>Books and apps for music lessons</h4><p>Capiva, a guitar book with a companion app for children, and Tactus, home practice for guitar and singing for adults. Published by Apisá.</p>'+Z("Enter Apisá")},
    {h:"Sonograma",b:'<p>An electroacoustic live coding instrument for macOS: four tracks, autopilot, live visual projection and output for up to ten channels.</p><p style="color:var(--dim);font-size:12px">Requires Python 3.10+ and SuperCollider.</p>'+A("/sonograma/","Requirements and download")+A("/sonograma/demo/","Online visual demo")},
-   {h:"Triad Analysis",b:'<p>Analyses explicit triadic simultaneities in MusicXML scores. Built with Python, music21 and Streamlit.</p>'+A("https://triad-analysis.streamlit.app","Open the app")+A("/schoenberg-triads/","Datasets and code")}
+   {h:"Triad Analysis",b:'<p>Finds explicitly articulated triads in MusicXML scores. Runs in the browser; the score is not uploaded.</p>'+A("/triads/","Open the app")+A("/schoenberg-triads/","Datasets and code")}
   ]}
 ];
-var LINES=["Musician, music educator and researcher.","Studies, prizes and videos.","Electroacoustic works and improvised live coding.","Clarity, imagination and autonomy.","Adorno, Schoenberg, coloniality, computation.","Capiva, Tactus, Sonograma, Triad Analysis."];
+var LINES=["Musician, music educator and researcher.","Studies, prizes and videos.","Electroacoustic works and improvised live coding.","Clarity, imagination and autonomy.","Adorno, Schoenberg, coloniality, computation.","Apisá (Capiva, Tactus), Sonograma, Triad Analysis."];
 
 /* ================= utilitários ================= */
 function mk(n,sz){var F={n:n,P:new Float32Array(n*3),E:new Float32Array(n)};if(sz)F.SZ=new Float32Array(n);return F;}
@@ -658,6 +659,7 @@ function buildInside(i){
   var h="";sec.cards.forEach(function(c,ci){h+='<article class="card" style="--i:'+ci+'"><h3>'+c.h+'</h3>'+c.b+'</article>';});
   var el=$("cards");el.innerHTML=h;el.scrollTop=0;
   Array.prototype.forEach.call(el.querySelectorAll("[data-go]"),function(b){b.onclick=function(){goStage(+b.getAttribute("data-go"));};});
+  Array.prototype.forEach.call(el.querySelectorAll(".apz"),function(b){b.onclick=function(){if(window.ApisaRing&&!window.__apz){window.__apz=1;running=false;ApisaRing.fromSite(cv,"/apisa/");}else location.href="/apisa/";};});
   if(body.classList.contains("in")){body.classList.remove("cin");void el.offsetWidth;requestAnimationFrame(function(){body.classList.add("cin");});}
 }
 function caption(i){
@@ -847,5 +849,7 @@ document.addEventListener("visibilitychange",function(){if(document.hidden){runn
 ui();caption(-1);raf=requestAnimationFrame(frame);
 })();
 </script>
+<script src="/apisa/ring.js" defer></script>
+<script>addEventListener("pageshow",function(e){if(e.persisted&&window.__apz)location.reload();});</script>
 </body>
 </html>
