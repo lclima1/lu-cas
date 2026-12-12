@@ -4,12 +4,14 @@
 (function (G) {
   "use strict";
   var TO = "info@lu-cas.org";
+  var ENDPOINT = "https://hello-world-throbbing-bush-0f29.correialimalucas.workers.dev"; /* contact Worker URL; empty = only the mail-app/Gmail/copy options */
   var C = {
     en: {
-      title: "Write to me", sub: "Choose what it is about, adjust the message and send it from your own e-mail.",
+      send: "Send message", sending: "Sending …", sent: "Message sent. Thank you, I will reply soon.", fail: "Could not send. Please use one of the options below.",
+      title: "Write to me", sub: "Choose what it is about, adjust the message and send it.",
       name: "Your name", email: "Your e-mail", phone: "Phone (optional)", topic: "What is it about?", msg: "Message",
       app: "Open in my e-mail app", gmail: "Open in Gmail", copy: "Copy message", copied: "Copied", close: "Close",
-      note: "Nothing is sent from this page. Your e-mail app or Gmail opens with the message ready, and you send it yourself to " + TO + ".",
+      note: "The message goes straight to " + TO + ". Prefer your own mail app? Use one of the other buttons.",
       need: "Please add your name and your e-mail.", needmsg: "Please write a short message.", reg: "Kind regards", tel: "Phone", mail: "E-mail",
       topics: { lessons: "Lessons", performance: "Concert or performance", research: "Research, texts, collaboration", schools: "pitá: Capiva and Tactus for schools and teachers", sonograma: "Sonograma and live coding", other: "Something else" },
       subj: { lessons: "Lessons", performance: "Concert or performance", research: "Research and collaboration", schools: "pitá · Capiva and Tactus", sonograma: "Sonograma", other: "Message from lu-cas.org" },
@@ -23,10 +25,11 @@
       }
     },
     de: {
+      send: "Nachricht senden", sending: "Wird gesendet …", sent: "Nachricht gesendet. Danke, ich antworte bald.", fail: "Senden nicht möglich. Bitte eine der Optionen unten nutzen.",
       title: "Schreiben Sie mir", sub: "Wählen Sie das Thema, passen Sie die Nachricht an und senden Sie sie aus Ihrem eigenen E-Mail-Programm.",
       name: "Ihr Name", email: "Ihre E-Mail", phone: "Telefon (optional)", topic: "Worum geht es?", msg: "Nachricht",
       app: "Im E-Mail-Programm öffnen", gmail: "In Gmail öffnen", copy: "Nachricht kopieren", copied: "Kopiert", close: "Schliessen",
-      note: "Von dieser Seite wird nichts gesendet. Ihr E-Mail-Programm oder Gmail öffnet sich mit der fertigen Nachricht, und Sie senden sie selbst an " + TO + ".",
+      note: "Die Nachricht geht direkt an " + TO + ". Lieber das eigene Mailprogramm? Nutze einen der anderen Knöpfe.",
       need: "Bitte geben Sie Ihren Namen und Ihre E-Mail an.", needmsg: "Bitte schreiben Sie eine kurze Nachricht.", reg: "Freundliche Grüsse", tel: "Telefon", mail: "E-Mail",
       topics: { lessons: "Unterricht", performance: "Konzert oder Auftritt", research: "Forschung, Texte, Zusammenarbeit", schools: "pitá: Capiva und Tactus für Schulen und Lehrpersonen", sonograma: "Sonograma und Live Coding", other: "Etwas anderes" },
       subj: { lessons: "Unterricht", performance: "Konzert oder Auftritt", research: "Forschung und Zusammenarbeit", schools: "pitá · Capiva und Tactus", sonograma: "Sonograma", other: "Nachricht von lu-cas.org" },
@@ -40,10 +43,11 @@
       }
     },
     it: {
+      send: "Invia il messaggio", sending: "Invio in corso …", sent: "Messaggio inviato. Grazie, ti rispondo presto.", fail: "Invio non riuscito. Usa una delle opzioni qui sotto.",
       title: "Scrivimi", sub: "Scegli l’argomento, adatta il messaggio e invialo dal tuo indirizzo e-mail.",
       name: "Il tuo nome", email: "La tua e-mail", phone: "Telefono (facoltativo)", topic: "Di cosa si tratta?", msg: "Messaggio",
       app: "Apri nel mio programma di posta", gmail: "Apri in Gmail", copy: "Copia il messaggio", copied: "Copiato", close: "Chiudi",
-      note: "Da questa pagina non viene inviato nulla. Il tuo programma di posta o Gmail si apre con il messaggio pronto e lo invii tu stesso a " + TO + ".",
+      note: "Il messaggio arriva direttamente a " + TO + ". Preferisci il tuo programma di posta? Usa uno degli altri pulsanti.",
       need: "Inserisci il tuo nome e la tua e-mail.", needmsg: "Scrivi un breve messaggio.", reg: "Cordiali saluti", tel: "Telefono", mail: "E-mail",
       topics: { lessons: "Lezioni", performance: "Concerto o esibizione", research: "Ricerca, testi, collaborazione", schools: "pitá: Capiva e Tactus per scuole e insegnanti", sonograma: "Sonograma e live coding", other: "Altro" },
       subj: { lessons: "Lezioni", performance: "Concerto o esibizione", research: "Ricerca e collaborazione", schools: "pitá · Capiva e Tactus", sonograma: "Sonograma", other: "Messaggio da lu-cas.org" },
@@ -57,10 +61,11 @@
       }
     },
     pt: {
+      send: "Enviar mensagem", sending: "Enviando …", sent: "Mensagem enviada. Obrigado, respondo em breve.", fail: "Não foi possível enviar. Use uma das opções abaixo.",
       title: "Escreva para mim", sub: "Escolha o assunto, ajuste a mensagem e envie pelo seu próprio e-mail.",
       name: "Seu nome", email: "Seu e-mail", phone: "Telefone (opcional)", topic: "Sobre o que é?", msg: "Mensagem",
       app: "Abrir no meu app de e-mail", gmail: "Abrir no Gmail", copy: "Copiar mensagem", copied: "Copiado", close: "Fechar",
-      note: "Nada é enviado por esta página. Seu app de e-mail ou o Gmail abre com a mensagem pronta, e você mesmo a envia para " + TO + ".",
+      note: "A mensagem vai direto para " + TO + ". Prefere seu app de e-mail? Use um dos outros botões.",
       need: "Informe seu nome e seu e-mail.", needmsg: "Escreva uma mensagem curta.", reg: "Um abraço", tel: "Telefone", mail: "E-mail",
       topics: { lessons: "Aulas", performance: "Concerto ou apresentação", research: "Pesquisa, textos, colaboração", schools: "pitá: Capiva e Tactus para escolas e professores", sonograma: "Sonograma e live coding", other: "Outro assunto" },
       subj: { lessons: "Aulas", performance: "Concerto ou apresentação", research: "Pesquisa e colaboração", schools: "pitá · Capiva e Tactus", sonograma: "Sonograma", other: "Mensagem de lu-cas.org" },
@@ -98,11 +103,12 @@
       '<label><span data-k="lp"></span><input id="cw-p" type="tel" autocomplete="tel" inputmode="tel"></label>' +
       '<div class="lab" data-k="lt"></div><div class="chips" id="cw-c"></div>' +
       '<label><span data-k="lm"></span><textarea id="cw-m"></textarea></label>' +
-      '<div class="acts"><button type="button" class="p" data-k="app"></button><button type="button" data-k="gmail"></button><button type="button" data-k="copy"></button></div>' +
+      '<div class="acts"><button type="button" class="p" data-k="send"></button><button type="button" data-k="app"></button><button type="button" data-k="gmail"></button><button type="button" data-k="copy"></button></div>' +
       '<p class="err" id="cw-r" role="alert"></p><p class="note" data-k="note"></p></div>';
     document.body.appendChild(el);
     el.addEventListener("mousedown", function (e) { if (e.target === el) close(); });
     el.querySelector('[data-k="x"]').onclick = close;
+    el.querySelector('[data-k="send"]').onclick = post;
     el.querySelector('[data-k="app"]').onclick = function () { send("app"); };
     el.querySelector('[data-k="gmail"]').onclick = function () { send("gmail"); };
     el.querySelector('[data-k="copy"]').onclick = copy;
@@ -114,7 +120,7 @@
     var c = t(), q = function (k) { return el.querySelector('[data-k="' + k + '"]'); };
     el.querySelector("#cw-t").textContent = c.title; el.querySelector(".sub").textContent = c.sub;
     q("ln").textContent = c.name; q("le").textContent = c.email; q("lp").textContent = c.phone; q("lt").textContent = c.topic; q("lm").textContent = c.msg;
-    q("app").textContent = c.app; q("gmail").textContent = c.gmail; q("copy").textContent = c.copy; q("note").textContent = c.note; q("x").setAttribute("aria-label", c.close);
+    q("send").textContent = c.send; q("send").style.display = ENDPOINT ? "" : "none"; q("app").textContent = c.app; q("gmail").textContent = c.gmail; q("copy").textContent = c.copy; q("note").textContent = c.note; q("x").setAttribute("aria-label", c.close);
     var h = ""; ORDER.forEach(function (k) { h += '<button type="button" data-tp="' + k + '"' + (k === S.topic ? ' class="on"' : "") + ">" + c.topics[k] + "</button>"; });
     var box = el.querySelector("#cw-c"); box.innerHTML = h;
     Array.prototype.forEach.call(box.querySelectorAll("button"), function (b) { b.onclick = function () { pick(b.getAttribute("data-tp"), true); }; });
@@ -133,6 +139,15 @@
     err.textContent = "";
     var sig = "\n\n" + c.reg + ",\n" + n + "\n" + c.mail + ": " + e + (p ? "\n" + c.tel + ": " + p : "");
     return { subject: c.subj[S.topic] + " · " + n, body: m + sig };
+  }
+  function post() {
+    var d = compose(); if (!d) return; var c = t(), b = el.querySelector('[data-k="send"]'), r = el.querySelector("#cw-r");
+    b.disabled = true; b.textContent = c.sending; r.textContent = "";
+    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: el.querySelector("#cw-n").value.trim(), email: el.querySelector("#cw-e").value.trim(), phone: el.querySelector("#cw-p").value.trim(), subject: d.subject, body: d.body, website: "" }) })
+      .then(function (x) { return x.json(); }).then(function (j) {
+        if (j && j.ok) { r.style.color = "#6fbf73"; r.textContent = c.sent; b.textContent = c.send; setTimeout(function () { r.style.color = ""; close(); }, 2600); }
+        else throw 0;
+      }).catch(function () { r.textContent = c.fail; b.textContent = c.send; }).then(function () { b.disabled = false; });
   }
   function send(how) {
     var d = compose(); if (!d) return;
