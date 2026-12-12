@@ -90,7 +90,7 @@ td.n{font-variant-numeric:tabular-nums}
   $("dl").onclick=function(){if(!last)return;var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([Triads.toCSV(last)],{type:"text/csv"}));a.download=base+"_triad_analysis.csv";document.body.appendChild(a);a.click();a.remove();};
 })();
 </script>
-<script src="/assets/bg.js" defer></script>
+<script src="/assets/bg.js?v=5" defer></script>
 <script src="/assets/count.js?v=2" defer></script>
 </body>
 </html>
