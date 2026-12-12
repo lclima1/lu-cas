@@ -24,7 +24,7 @@ SITE.en={
    {h:"Musician",b:'<p>I’m a guitarist trained in Brazil, Austria and Switzerland. I also compose electroacoustic music and perform improvised live coding.</p>'+G(1,"Performance")+G(2,"Works")},
    {h:"Music educator",b:'<p>I teach guitar and electric guitar at Musikschule Steinhausen and hold a Master’s in Music Pedagogy from the Hochschule der Künste Bern. I build apps so my students can keep practising at home.</p>'+G(3,"Education")+G(5,"Apps")},
    {h:"Researcher",b:'<p>I research music education, coloniality, Adorno, Schoenberg and computational analysis.</p>'+G(4,"Research and texts")},
-   {h:"Contact",b:'<p>For teaching, performance, research or collaboration, write to me:</p><p>'+MAIL+'</p>'+K("Write a message")+'<p style="color:var(--dim);font-size:12px;margin-top:14px">© Lucas Correia Lima da Silva</p>'}
+   {h:"Contact",b:'<p>Get in touch about teaching, performance, research or a collaboration:</p><p>'+MAIL+'</p>'+K("Send a message")+'<p style="color:var(--dim);font-size:12px;margin-top:14px">© Lucas Correia Lima da Silva</p>'}
   ]},
  {label:"Performance",inside:"through the sound hole",title:"Classical guitar",
   line:"I studied in Brazil, Austria and Switzerland and played at festivals and competitions across South America.",
@@ -79,7 +79,7 @@ SITE.de={
    {h:"Musiker",b:'<p>Ich bin Gitarrist, ausgebildet in Brasilien, Österreich und der Schweiz. Ich komponiere auch elektroakustische Musik und improvisiere mit Live Coding.</p>'+G(1,"Konzert")+G(2,"Werke")},
    {h:"Musikpädagoge",b:'<p>Ich unterrichte Gitarre und E-Gitarre an der Musikschule Steinhausen und habe einen Master in Musikpädagogik der Hochschule der Künste Bern. Ich entwickle Apps, damit meine Schülerinnen und Schüler zu Hause weiter üben können.</p>'+G(3,"Unterricht")+G(5,"Apps")},
    {h:"Forscher",b:'<p>Ich forsche zu Musikpädagogik, Kolonialität, Adorno, Schönberg und computergestützter Analyse.</p>'+G(4,"Forschung und Texte")},
-   {h:"Kontakt",b:'<p>Für Unterricht, Konzerte, Forschung oder Zusammenarbeit schreiben Sie mir:</p><p>'+MAIL+'</p>'+K("Nachricht schreiben")+'<p style="color:var(--dim);font-size:12px;margin-top:14px">© Lucas Correia Lima da Silva</p>'}
+   {h:"Kontakt",b:'<p>Kontaktieren Sie mich für Unterricht, Konzerte, Forschung oder eine Zusammenarbeit:</p><p>'+MAIL+'</p>'+K("Nachricht senden")+'<p style="color:var(--dim);font-size:12px;margin-top:14px">© Lucas Correia Lima da Silva</p>'}
   ]},
  {label:"Konzert",inside:"durch das Schallloch",title:"Klassische Gitarre",
   line:"Ich habe in Brasilien, Österreich und der Schweiz studiert und bei Festivals und Wettbewerben in ganz Südamerika gespielt.",
@@ -134,7 +134,7 @@ SITE.it={
    {h:"Musicista",b:'<p>Sono un chitarrista formato in Brasile, Austria e Svizzera. Compongo anche musica elettroacustica e improvviso con il live coding.</p>'+G(1,"Concerti")+G(2,"Opere")},
    {h:"Educatore musicale",b:'<p>Insegno chitarra e chitarra elettrica alla Musikschule Steinhausen e ho un Master in Pedagogia musicale alla Hochschule der Künste Bern. Sviluppo app perché i miei studenti possano continuare a esercitarsi a casa.</p>'+G(3,"Didattica")+G(5,"App")},
    {h:"Ricercatore",b:'<p>Mi occupo di didattica musicale, colonialità, Adorno, Schönberg e analisi computazionale.</p>'+G(4,"Ricerca e testi")},
-   {h:"Contatti",b:'<p>Per lezioni, concerti, ricerca o collaborazioni, scrivimi:</p><p>'+MAIL+'</p>'+K("Scrivi un messaggio")+'<p style="color:var(--dim);font-size:12px;margin-top:14px">© Lucas Correia Lima da Silva</p>'}
+   {h:"Contatti",b:'<p>Contattami per lezioni, concerti, ricerca o collaborazioni:</p><p>'+MAIL+'</p>'+K("Invia un messaggio")+'<p style="color:var(--dim);font-size:12px;margin-top:14px">© Lucas Correia Lima da Silva</p>'}
   ]},
  {label:"Concerti",inside:"attraverso la buca",title:"Chitarra classica",
   line:"Ho studiato in Brasile, Austria e Svizzera e ho suonato in festival e concorsi in tutto il Sud America.",
@@ -189,7 +189,7 @@ SITE.pt={
    {h:"Músico",b:'<p>Sou violonista, formado no Brasil, na Áustria e na Suíça. Também componho música eletroacústica e improviso com live coding.</p>'+G(1,"Performance")+G(2,"Obras")},
    {h:"Educador musical",b:'<p>Dou aulas de violão e guitarra elétrica na Musikschule Steinhausen e sou mestre em Pedagogia da Música pela Hochschule der Künste Bern. Desenvolvo apps para que meus alunos continuem estudando em casa.</p>'+G(3,"Ensino")+G(5,"Apps")},
    {h:"Pesquisador",b:'<p>Pesquiso educação musical, colonialidade, Adorno, Schoenberg e análise computacional.</p>'+G(4,"Pesquisa e textos")},
-   {h:"Contato",b:'<p>Para aulas, apresentações, pesquisa ou colaboração, escreva para mim:</p><p>'+MAIL+'</p>'+K("Escrever uma mensagem")+'<p style="color:var(--dim);font-size:12px;margin-top:14px">© Lucas Correia Lima da Silva</p>'}
+   {h:"Contato",b:'<p>Entre em contato comigo para aulas, apresentações, pesquisa ou colaborações:</p><p>'+MAIL+'</p>'+K("Enviar uma mensagem")+'<p style="color:var(--dim);font-size:12px;margin-top:14px">© Lucas Correia Lima da Silva</p>'}
   ]},
  {label:"Performance",inside:"pela boca do violão",title:"Violão clássico",
   line:"Estudei no Brasil, na Áustria e na Suíça e toquei em festivais e concursos por toda a América do Sul.",
