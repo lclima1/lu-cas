@@ -109,19 +109,13 @@
     });
   }
 
-  /* ---------- 2. arrival on pitá: dawn, the square forms behind the dots, the dots melt into letters ---------- */
+  /* ---------- 2. arrival on pitá: the black room stays, the square forms behind the dots, the dots melt into letters ---------- */
   function arrive(target, done) {
     var O = overlay(90), ctx = O.ctx, W = O.W, H = O.H, S = centerS(W, H), cx = W / 2, cy = H / 2;
     var r = target.getBoundingClientRect(), diag = Math.hypot(W, H), shown = false;
     anim(reduce ? 600 : 2200, function (k) {
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
-      var dawn = ease((k - .12) / .5), rad = dawn * diag;
-      if (rad > 1) {
-        var gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
-        gr.addColorStop(0, PAPER); gr.addColorStop(.8, PAPER); gr.addColorStop(.93, "#efc9a0"); gr.addColorStop(1, "rgba(239,201,160,0)");
-        ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
-      }
       var mv = ease((k - .55) / .42), s = S + (r.width - S) * mv, x = (cx - S / 2) + (r.left - (cx - S / 2)) * mv, y = (cy - S / 2) + (r.top - (cy - S / 2)) * mv;
       var sq = back((k - .18) / .4), melt = sm((k - .38) / .2);
       drawMark(ctx, x, y, s, { sq: Math.max(0, sq), dots: 0 });
