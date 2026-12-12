@@ -25,14 +25,35 @@
     }
     return (PTS = out);
   }
+  var HT = null, STEP = 2.5;
+  function halftone() {
+    if (HT) return HT;
+    var c = document.createElement("canvas"), S = 500; c.width = c.height = S;
+    var x = c.getContext("2d"); x.scale(S / 100, S / 100); x.fill(path());
+    var px = x.getImageData(0, 0, S, S).data, out = [], cell = STEP * S / 100;
+    for (var gy = STEP / 2; gy < 100; gy += STEP) for (var gx = STEP / 2; gx < 100; gx += STEP) {
+      var x0 = Math.round((gx - STEP / 2) * S / 100), y0 = Math.round((gy - STEP / 2) * S / 100), sum = 0, n = 0;
+      for (var yy = y0; yy < y0 + cell; yy += 2) for (var xx = x0; xx < x0 + cell; xx += 2) { if (xx < S && yy < S) { sum += px[(yy * S + xx) * 4 + 3]; n++; } }
+      var cov = n ? sum / n / 255 : 0;
+      if (cov > .06) out.push([gx, gy, STEP * .5 * .94 * Math.sqrt(cov)]);
+    }
+    return (HT = out);
+  }
   function subset(n) { var p = points(), out = []; for (var i = 0; i < n; i++) out.push(p[Math.floor(i * p.length / n)]); return out; }
 
   /* draw the mark: square (sq 0..1), solid letters (solid 0..1), letter dots (dots 0..1) */
   function drawMark(ctx, x, y, s, o) {
     o = o || {};
-    var sq = o.sq == null ? 1 : o.sq, solid = o.solid == null ? 1 : o.solid;
+    var sq = o.sq == null ? 1 : o.sq;
     if (sq > 0) { var q = s * sq; ctx.fillStyle = o.ink || INK; ctx.fillRect(x + (s - q) / 2, y + (s - q) / 2, q, q); }
-    if (solid > 0) { ctx.save(); ctx.globalAlpha = solid; ctx.translate(x, y); ctx.scale(s / 100, s / 100); ctx.fillStyle = o.paper || PAPER; ctx.fill(path()); ctx.restore(); }
+    if (o.solid != null && o.solid > 0) { ctx.save(); ctx.globalAlpha = o.solid; ctx.translate(x, y); ctx.scale(s / 100, s / 100); ctx.fillStyle = o.paper || PAPER; ctx.fill(path()); ctx.restore(); }
+    var da = o.dots == null ? 1 : o.dots;
+    if (da > 0) {
+      var h = halftone(), k = s / 100, ds = o.dotScale == null ? 1 : o.dotScale;
+      ctx.globalAlpha = da; ctx.fillStyle = o.paper || PAPER; ctx.beginPath();
+      for (var i = 0; i < h.length; i++) { var r = h[i][2] * k * ds; if (r < .3) continue; ctx.moveTo(x + h[i][0] * k + r, y + h[i][1] * k); ctx.arc(x + h[i][0] * k, y + h[i][1] * k, r, 0, TAU); }
+      ctx.fill(); ctx.globalAlpha = 1;
+    }
   }
   function drawDots(ctx, x, y, s, col, r, alpha) {
     var p = points(), k = s / 100; ctx.fillStyle = col; ctx.globalAlpha = alpha == null ? 1 : alpha; ctx.beginPath();
@@ -103,8 +124,9 @@
       }
       var mv = ease((k - .55) / .42), s = S + (r.width - S) * mv, x = (cx - S / 2) + (r.left - (cx - S / 2)) * mv, y = (cy - S / 2) + (r.top - (cy - S / 2)) * mv;
       var sq = back((k - .18) / .4), melt = sm((k - .38) / .2);
-      drawMark(ctx, x, y, s, { sq: Math.max(0, sq), solid: melt });
-      if (melt < 1) drawDots(ctx, x, y, s, mix("#f2f2f2", PAPER, sm(k / .4)), s / 100 * (.72 + .6 * melt), 1 - melt);
+      drawMark(ctx, x, y, s, { sq: Math.max(0, sq), dots: 0 });
+      drawMark(ctx, x, y, s, { sq: 0, dots: melt, paper: PAPER });
+      if (melt < 1) drawDots(ctx, x, y, s, mix("#f2f2f2", PAPER, sm(k / .4)), s / 100 * .72, 1 - melt);
       if (!shown && k > .62) { shown = true; document.documentElement.classList.remove("from-site"); }
       O.cv.style.opacity = String(1 - sm((k - .92) / .08));
     }, function () { O.cv.remove(); if (done) done(); });
@@ -127,7 +149,7 @@
     if (F.mark) fromEl.style.visibility = "hidden";
     anim(reduce ? 700 : 2300, function (k, t) {
       ctx.clearRect(0, 0, W, H);
-      if (F.mark) drawMark(ctx, F.x, F.y, F.s, { sq: 1 - sm(k / .25), solid: 1 - sm(k / .12) });
+      if (F.mark) drawMark(ctx, F.x, F.y, F.s, { sq: 1 - sm(k / .25), dots: 1 - sm(k / .12) });
       var wipe = ease(k / .45);
       ctx.fillStyle = "#107c75"; ctx.beginPath(); ctx.arc(ox, oy, wipe * diag, 0, TAU); ctx.fill();
       if (k > .3) { var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(16,124,117,0)"); g.addColorStop(1, "rgba(11,73,84," + (.9 * sm((k - .3) / .3)).toFixed(3) + ")"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
@@ -171,7 +193,7 @@
     anim(reduce ? 700 : 2400, function (k) {
       ctx.clearRect(0, 0, W, H);
       ctx.globalAlpha = sm((k - .03) / .3); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
-      if (F.mark) drawMark(ctx, F.x, F.y, F.s, { sq: 1 - sm(k / .2), solid: 1 - sm(k / .1) });
+      if (F.mark) drawMark(ctx, F.x, F.y, F.s, { sq: 1 - sm(k / .2), dots: 1 - sm(k / .1) });
       var u = ease(k / .4), beatK = (k - .42) / .5, beat = Math.floor(beatK * 4), bp = beatK * 4 - beat;
       P.forEach(function (p, i) {
         var g = Math.floor(i / (N / 4)), lxp = W / 2 - span / 2 + (i + g * 1.2) / (N - 1 + 3.6) * span, sx = F.x + p[0] * k0, sy = F.y + p[1] * k0;
@@ -206,30 +228,29 @@
     cv.addEventListener("pointermove", local);
     cv.addEventListener("pointerleave", function () { mx = my = -1e4; });
     cv.addEventListener("pointerdown", function (e) { local(e); burst = 1; bx = mx; by = my; note(Math.floor(mx / S * 5) + 5 * Math.floor((1 - my / S) * 3)); });
-    var pts = points();
+    var pts = halftone(), t0 = performance.now();
     function f(now) {
       if (!run) return; requestAnimationFrame(f);
       ctx.clearRect(0, 0, S, S);
       var inside = mx > -1000; open += ((inside ? 1 : 0) - open) * .08;
-      var R = S * .28 * open, k = S / 100;
-      drawMark(ctx, 0, 0, S, { sq: 1, solid: 0 });
-      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, S, S); if (R > 1) ctx.arc(mx, my, R, 0, TAU, true); ctx.clip("evenodd"); drawMark(ctx, 0, 0, S, { sq: 0, solid: 1 - burst }); ctx.restore(); burst *= reduce ? 0 : .955; if (burst < .01) burst = 0;
-      var now2 = now;
+      var R = S * .3, k = S / 100, t = (now - t0) / 1000;
+      drawMark(ctx, 0, 0, S, { sq: 1, dots: 0 });
       ctx.fillStyle = PAPER; ctx.beginPath();
       for (var i = 0; i < pts.length; i++) {
-        var x = pts[i][0] * k, y = pts[i][1] * k, dx = x - mx, dy = y - my, d = Math.hypot(dx, dy), w = 0;
-        if (R > 1 && d < R) w = 1 - d / R;
-        var nx = d > .01 ? dx / d : 0, ny = d > .01 ? dy / d : 0;
-        if (burst > w) { var bdx = x - bx, bdy = y - by, bd = Math.hypot(bdx, bdy) || 1; w = burst; nx = bdx / bd; ny = bdy / bd; }
-        if (w <= 0) continue;
-        var rad = k * (.55 + .75 * (1 - w)), push = w * w * k * (3.2 + burst * 6);
-        ctx.moveTo(x + nx * push + rad, y + ny * push); ctx.arc(x + nx * push, y + ny * push, rad, 0, TAU);
+        var x = pts[i][0] * k, y = pts[i][1] * k, r = pts[i][2] * k, dx = x - mx, dy = y - my, d = Math.hypot(dx, dy) || 1;
+        var w = open * Math.max(0, 1 - d / R), nx = dx / d, ny = dy / d;
+        if (burst > .001) { var bdx = x - bx, bdy = y - by, bd = Math.hypot(bdx, bdy) || 1, bw = burst * (.4 + .6 * Math.max(0, 1 - bd / (S * .9))); x += bdx / bd * bw * k * 9; y += bdy / bd * bw * k * 9; r *= 1 - bw * .45; }
+        var breathe = reduce ? 1 : 1 + .06 * Math.sin(t * 1.7 + x * .05 + y * .03);
+        x += nx * w * w * k * 3.2; y += ny * w * w * k * 3.2; r *= breathe * (1 + w * .55);
+        if (r < .3) continue;
+        ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU);
       }
       ctx.fill();
+      burst *= reduce ? 0 : .94; if (burst < .002) burst = 0;
     }
     requestAnimationFrame(f);
     document.addEventListener("visibilitychange", function () { if (document.hidden) run = false; else if (!run) { run = true; requestAnimationFrame(f); } });
   }
 
-  G.Pita = { D: D, points: points, drawMark: drawMark, fromSite: fromSite, arrive: arrive, toCapiva: toCapiva, arriveCapiva: arriveCapiva, toTactus: toTactus, mark: mark, capyImg: capyImg };
+  G.Pita = { D: D, points: points, halftone: halftone, drawMark: drawMark, fromSite: fromSite, arrive: arrive, toCapiva: toCapiva, arriveCapiva: arriveCapiva, toTactus: toTactus, mark: mark, capyImg: capyImg };
 })(window);
