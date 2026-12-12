@@ -182,7 +182,7 @@
     var O = overlay(90), ctx = O.ctx, W = O.W, H = O.H, F = fromRect(fromEl), k0 = F.s / 100;
     var dark = true;
     try { var st = JSON.parse(localStorage.getItem("taktgefuehl.v1") || "{}").settings || {}; dark = !(st.theme === "light" || (st.theme !== "dark" && matchMedia("(prefers-color-scheme: light)").matches)); } catch (e) { }
-    var bg = dark ? "#000000" : "#f5efe4", ink = dark ? "#f2f2f2" : "#1f1b17", span = Math.min(W * .7, 560), cy = H / 2, P = subset(24), N = P.length;
+    var bg = "#000000", ink = "#f2f2f2", span = Math.min(W * .7, 560), cy = H / 2, P = subset(24), N = P.length;
     if (F.mark) fromEl.style.visibility = "hidden";
     anim(reduce ? 700 : 2400, function (k) {
       ctx.clearRect(0, 0, W, H);
