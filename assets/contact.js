@@ -26,7 +26,7 @@
     },
     de: {
       send: "Nachricht senden", sending: "Wird gesendet …", sent: "Nachricht gesendet. Danke, ich antworte bald.", fail: "Senden nicht möglich. Bitte eine der Optionen unten nutzen.",
-      title: "Schreiben Sie mir", sub: "Wählen Sie das Thema, passen Sie die Nachricht an und senden Sie sie aus Ihrem eigenen E-Mail-Programm.",
+      title: "Schreiben Sie mir", sub: "Wählen Sie das Thema, passen Sie die Nachricht an und senden Sie sie ab.",
       name: "Ihr Name", email: "Ihre E-Mail", phone: "Telefon (optional)", topic: "Worum geht es?", msg: "Nachricht",
       app: "Im E-Mail-Programm öffnen", gmail: "In Gmail öffnen", copy: "Nachricht kopieren", copied: "Kopiert", close: "Schliessen",
       note: "Die Nachricht geht direkt an " + TO + ". Lieber das eigene Mailprogramm? Nutze einen der anderen Knöpfe.",
@@ -44,7 +44,7 @@
     },
     it: {
       send: "Invia il messaggio", sending: "Invio in corso …", sent: "Messaggio inviato. Grazie, ti rispondo presto.", fail: "Invio non riuscito. Usa una delle opzioni qui sotto.",
-      title: "Scrivimi", sub: "Scegli l’argomento, adatta il messaggio e invialo dal tuo indirizzo e-mail.",
+      title: "Scrivimi", sub: "Scegli l’argomento, adatta il messaggio e invialo.",
       name: "Il tuo nome", email: "La tua e-mail", phone: "Telefono (facoltativo)", topic: "Di cosa si tratta?", msg: "Messaggio",
       app: "Apri nel mio programma di posta", gmail: "Apri in Gmail", copy: "Copia il messaggio", copied: "Copiato", close: "Chiudi",
       note: "Il messaggio arriva direttamente a " + TO + ". Preferisci il tuo programma di posta? Usa uno degli altri pulsanti.",
@@ -62,7 +62,7 @@
     },
     pt: {
       send: "Enviar mensagem", sending: "Enviando …", sent: "Mensagem enviada. Obrigado, respondo em breve.", fail: "Não foi possível enviar. Use uma das opções abaixo.",
-      title: "Escreva para mim", sub: "Escolha o assunto, ajuste a mensagem e envie pelo seu próprio e-mail.",
+      title: "Escreva para mim", sub: "Escolha o assunto, ajuste a mensagem e envie.",
       name: "Seu nome", email: "Seu e-mail", phone: "Telefone (opcional)", topic: "Sobre o que é?", msg: "Mensagem",
       app: "Abrir no meu app de e-mail", gmail: "Abrir no Gmail", copy: "Copiar mensagem", copied: "Copiado", close: "Fechar",
       note: "A mensagem vai direto para " + TO + ". Prefere seu app de e-mail? Use um dos outros botões.",
