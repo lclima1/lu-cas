@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="../apple-touch-icon.png">
 <style>
-:root{color-scheme:dark;--acid:#d6f278;--ink:#ecf0df;--bg:#030406;--line:#384232;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+:root{color-scheme:dark;--acid:#d6f278;--ink:#ecf0df;--bg:#030406;--line:#384232;--mono:"Chivo Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:12px var(--mono)}
 #hydra{position:fixed;inset:0;width:100vw;height:100vh;display:block}
@@ -45,7 +45,7 @@ input[type=range]{accent-color:var(--acid)}
 .tile button{position:absolute;top:2px;right:2px;padding:1px 6px;opacity:0;background:#030406d0}.tile:hover button{opacity:1}.tile.off{opacity:.25}
 #start{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 40%,#16200f 0,#030406 70%)}
 #start div{max-width:640px;font:15px/1.6 var(--mono)}
-#start h1{margin:0 0 6px;font:32px/1.1 Georgia,serif;letter-spacing:-.5px}
+#start h1{margin:0 0 6px;font:400 32px/1.1 Archivo,system-ui,sans-serif;letter-spacing:-.5px}
 #start p{color:#c6cdbd}#start small{display:block;color:#8d988a;margin-top:18px;line-height:1.5}
 #start a{color:var(--acid)}
 #start button,#start .btn{font-size:13px;padding:12px 16px;margin:8px 8px 0 0}
@@ -56,7 +56,8 @@ input[type=range]{accent-color:var(--acid)}
 body.bare header,body.bare #effects,body.bare #meter,body.bare #code,body.bare #transport{display:none}
 body.bare #library{bottom:3%}
 @media(max-width:860px){#meter{display:none}#channels{margin-left:0}#effects{grid-template-columns:1fr 1fr}#status{max-width:100%;margin-left:0}}
-</style></head>
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..600&family=Chivo+Mono:wght@300;400&display=swap">
+</head>
 <body>
 <canvas id="hydra" aria-label="Visual output"></canvas>
 <header>
