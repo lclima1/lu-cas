@@ -45,6 +45,16 @@ h1 span{color:var(--yellow)}
 .cover:hover{transform:rotate(-1deg) scale(1.03)}
 .wave{display:block;width:100%;height:48px;margin-top:-48px}
 .sec{background:var(--cream);color:var(--ink);padding:56px 0}
+.rdr{position:fixed;inset:0;z-index:60;background:rgba(8,40,45,.92);display:none;align-items:center;justify-content:center;padding:14px}
+.rdr.on{display:flex}
+.rdr figure{margin:0;max-width:min(94vw,820px);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:10px}
+.rdr img{max-width:100%;max-height:78vh;border-radius:14px;background:#fff8ee;box-shadow:0 18px 44px -18px rgba(0,0,0,.6)}
+.rdr figcaption{color:var(--cream);font-weight:700}
+.rdr nav{display:flex;gap:10px;align-items:center}
+.rdr button{min-height:44px;border:0;border-radius:999px;padding:0 18px;background:var(--cream);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.rdr button[disabled]{opacity:.4;cursor:default}
+.rdr .x{position:absolute;top:12px;right:12px;padding:0 16px}
+
 .sec h2{font-size:clamp(30px,4vw,40px);margin:0 0 6px}
 .sec .lead{margin:0 0 26px;color:#4a4036;max-width:640px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -82,7 +92,7 @@ h1 span{color:var(--yellow)}
     <span class="badge pop" style="animation-delay:.05s">Guitar · Book 1 · beta</span>
     <h1 class="pop" style="animation-delay:.12s">A guitar book <span>you can play with</span></h1>
     <p class="sub pop" style="animation-delay:.2s">Capy the capybara travels the world. Each chapter visits a place, with its music, a story and a quiz. The companion app listens while you play.</p>
-    <div class="btns pop" style="animation-delay:.28s"><a class="btn o" href="try/">▶ Try the app</a><a class="btn l" href="#book">See the book</a></div>
+    <div class="btns pop" style="animation-delay:.28s"><a class="btn o" href="try/">▶ Try the app · beta</a><a class="btn l" href="#book">See the book</a></div>
   </div>
   <img class="cover pop" style="animation-delay:.34s" src="img/cover.webp" alt="Cover of Capiva, Guitar, Book 1">
 </section>
@@ -126,5 +136,23 @@ if(document.documentElement.classList.contains("from-pita")){var L=document.getE
 <script src="/assets/lang.js?v=5"></script>
 <script src="/assets/contact.js?v=5" defer></script>
 <script src="/assets/count.js?v=2" defer></script>
+<div class="rdr" id="rdr" role="dialog" aria-modal="true" aria-label="Book pages">
+  <button class="x" type="button" data-rx>Close</button>
+  <figure><img id="rdrimg" src="" alt=""><figcaption id="rdrcap"></figcaption>
+    <nav><button type="button" data-rp>← Back</button><span id="rdrn" class="mono"></span><button type="button" data-rn>Next →</button></nav>
+  </figure>
+</div>
+<script>
+(function(){var cards=[].slice.call(document.querySelectorAll("#book .cards .card")),R=document.getElementById("rdr");if(!cards.length||!R)return;
+var im=document.getElementById("rdrimg"),cap=document.getElementById("rdrcap"),num=document.getElementById("rdrn"),i=0;
+function show(n){i=(n+cards.length)%cards.length;var c=cards[i],g=c.querySelector("img");im.src=c.getAttribute("href");im.alt=g?g.alt:"";cap.textContent=(c.querySelector("p")||{}).textContent||"";num.textContent=(i+1)+" / "+cards.length;}
+function open(n){show(n);R.classList.add("on");document.body.style.overflow="hidden";}
+function close(){R.classList.remove("on");document.body.style.overflow="";}
+cards.forEach(function(c,n){c.addEventListener("click",function(e){e.preventDefault();open(n);});});
+R.querySelector("[data-rx]").onclick=close;R.querySelector("[data-rp]").onclick=function(){show(i-1);};R.querySelector("[data-rn]").onclick=function(){show(i+1);};
+R.addEventListener("click",function(e){if(e.target===R)close();});
+addEventListener("keydown",function(e){if(!R.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1);});
+})();
+</script>
 </body>
 </html>
