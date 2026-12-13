@@ -7,7 +7,7 @@
 <meta name="description" content="Capiva: a guitar book with a companion app, in development. Capy the capybara travels the world with music from many cultures. Published by pitá.">
 <meta name="theme-color" content="#107c75">
 <link rel="icon" href="img/capy.svg" type="image/svg+xml">
-<script>try{if(sessionStorage.getItem("capiva-from")==="pita"){sessionStorage.removeItem("capiva-from");document.documentElement.classList.add("from-pita");}}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("capiva-from")==="pita"){sessionStorage.removeItem("capiva-from");document.documentElement.classList.add("from-pita");setTimeout(function(){document.documentElement.classList.remove("from-pita");},4000);}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Chivo+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
@@ -15,6 +15,8 @@
 *{box-sizing:border-box}
 html{background:var(--teal2)}
 html.from-pita .page{opacity:0}
+#splash{display:none}html.from-pita #splash{display:block;position:fixed;inset:0;z-index:80;pointer-events:none}#splash img{position:absolute;left:50%;transform:translateX(-50%);width:min(50vw,340px);height:min(37.5vw,255px);top:calc(64vh - min(21.4vw,145.4px))}#splash i{position:absolute;left:0;right:0;top:64vh;bottom:0;background:#0b4954;border-top:3px solid rgba(255,243,228,.55)}
+
 body{margin:0;color:var(--cream);font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.55;background:linear-gradient(180deg,var(--teal) 0%,#0e6a68 45%,var(--teal2) 100%) fixed}
 .page{transition:opacity .6s ease}
 a{color:inherit}
@@ -67,6 +69,8 @@ h1 span{color:var(--yellow)}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img src="img/capy.svg" alt=""><i></i></div>
+
 <div class="page">
 <header class="wrap top">
   <a class="logo" href="./" aria-label="Capiva"><img id="capyLogo" src="img/capy.svg" alt=""><b>Capi<span>va</span></b></a>
@@ -115,7 +119,7 @@ h1 span{color:var(--yellow)}
   <a href="/pita/">← pitá</a>
 </footer>
 </div>
-<script src="/pita/pita.js?v=5"></script>
+<script src="/pita/pita.js?v=7"></script>
 <script>
 if(document.documentElement.classList.contains("from-pita")){var L=document.getElementById("capyLogo");L.style.visibility="hidden";Pita.arriveCapiva(L,function(){L.style.visibility="";});}
 </script>
