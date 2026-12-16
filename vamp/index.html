@@ -3981,6 +3981,7 @@ const Audio = {
 };
 
 /* ---------------- microphone in ---------------- */
+document.addEventListener("pointerdown", () => { try { if (Audio.ctx && Audio.ctx.state !== "running") Audio.ctx.resume(); } catch (e) { } }, true);
 const Mic = {
   ok: false, active: false, tracker: new C.NoteTracker(3), floor: [], log: [],
   start() {
@@ -3996,15 +3997,28 @@ const Mic = {
       this.spec = new Float32Array(1024); this.spec0 = new Float32Array(1024);
       this.an2 = c.createAnalyser(); this.an2.fftSize = 8192; src.connect(this.an2); this.buf2 = new Float32Array(8192);
       this.buf = new Float32Array(2048); this.ok = true;
+      { const z = c.createGain(); z.gain.value = 0; this.an.connect(z); z.connect(c.destination); }   // keep the input path running in every browser
+      if (c.state !== "running") try { await c.resume(); } catch (e) { }
+      this.silent = 0; this.src = src;
       this.timer = setInterval(() => this.tick(), 25);
       return true;
     })();
     return this.p;
   },
+  async retry() {   // some inputs stay silent with the raw (unprocessed) setting: ask again with the browser's default
+    this.retried = true;
+    try {
+      const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+      try { this.stream.getTracks().forEach(x => x.stop()); } catch (e) { }
+      this.stream = st; const src = Audio.ctx.createMediaStreamSource(st); src.connect(this.an); src.connect(this.an2); this.src = src;
+    } catch (e) { }
+  },
   tick() {
     if (Audio.paused) return;
+    if (Audio.ctx.state !== "running") Audio.ctx.resume();
     this.an.getFloatTimeDomainData(this.buf);
     const fr = C.analyzeFrame(this.buf, Audio.ctx.sampleRate);
+    if (fr.rms === 0) { if (++this.silent === 60 && !this.retried) this.retry(); } else this.silent = 0;
     {   // relative spectral flux, 70 Hz - 3 kHz: how much new sound appeared since the last frame
       const sp = this.spec, s0 = this.spec0, bw = Audio.ctx.sampleRate / 2048; this.an.getFloatFrequencyData(sp);
       let up = 0, tot = 0;
@@ -4583,7 +4597,7 @@ function renderSettings() {
   <div class="row"><label for="set-keep">${t("s_keep")}<small>${t("s_keepS")}</small></label><input type="checkbox" id="set-keep"${s.keep ? " checked" : ""}></div>
   <div class="row"><label for="set-sens">${t("s_sens")}<small>${t("s_sensS")}</small></label><input type="range" id="set-sens" min="1.5" max="6" step="0.5" value="${7.5 - s.sens}"></div>
 
-  <div class="pb" style="margin-top:18px;justify-content:space-between">${P.student ? `<button class="btn ghost" data-act="leave">${t("leaveClass")}</button>` : ""}<button class="btn ghost" data-act="restart">${t("s_start")}</button><button class="btn ghost" data-act="replay">${t("s_intro")}</button><button class="btn ghost" data-act="reset">${t("reset")}</button><button class="btn" data-act="closeSettings">${t("close")}</button></div></div>`;
+  <div class="pb" style="margin-top:18px;justify-content:space-between">${P.student ? `<button class="btn ghost" data-act="leave">${t("leaveClass")}</button>` : ""}<button class="btn ghost" data-act="reset">${t("reset")}</button><button class="btn" data-act="closeSettings">${t("close")}</button></div></div>`;
   document.body.appendChild(d);
   d.addEventListener("input", e => {
     const el = e.target;
