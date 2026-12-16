@@ -88,7 +88,7 @@ function choose(kraw,noauto){
   const want=(location.hash||"").slice(1).split("&")[0],ks=JSON.parse(new TextDecoder().decode(kraw));
   if(!noauto&&NAMES[want]&&ks[want])return openApp(want,kraw);
   $("f").hidden=true;const p=$("pick");p.hidden=false;
-  p.innerHTML='<label>'+L.pick+'</label>'+Object.keys(NAMES).filter(n=>ks[n]).map(n=>'<a class="app" href="#'+n+'" data-n="'+n+'">'+NAMES[n]+'</a>').join("")+'<button id="out" type="button">'+L.out+'</button>';
+  p.innerHTML='<label>'+L.pick+'</label>'+[ks.capiva?"capiva":ks.electric?"electric":null,ks.tactus?"tactus":null].filter(Boolean).map(n=>'<a class="app" href="#'+n+'" data-n="'+n+'">'+(n==="electric"?"Capiva":NAMES[n])+'</a>').join("")+'<button id="out" type="button">'+L.out+'</button>';
   p.querySelectorAll(".app").forEach(a=>a.onclick=e=>{e.preventDefault();openApp(a.dataset.n,kraw)});
   $("out").onclick=()=>{try{sessionStorage.removeItem("lu-k")}catch(e){};location.hash="";location.reload()};
 }
