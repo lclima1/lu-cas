@@ -60,7 +60,7 @@ const L=T[lg]||T.en,$=i=>document.getElementById(i);
 document.documentElement.lang=T[lg]?lg:"en";
 $("t").textContent=L.t;$("lu").textContent=L.u;$("lp").textContent=L.p;$("go").textContent=L.go;
 const ASK={de:"Noch kein Login? Die Vollversionen sind für Mitglieder. <a href=\"mailto:info@lu-cas.org?subject=Login\">Schreib mir</a>.",it:"Non hai ancora un login? Le versioni complete sono per gli iscritti. <a href=\"mailto:info@lu-cas.org?subject=Login\">Scrivimi</a>.",pt:"Ainda sem login? Os apps completos são para membros. <a href=\"mailto:info@lu-cas.org?subject=Login\">Entre em contato comigo</a>.",pl:"Nie masz jeszcze loginu? Pełne wersje są dla członków. <a href=\"mailto:info@lu-cas.org?subject=Login\">Napisz do mnie</a>."};if(ASK[lg])$("ask").innerHTML=ASK[lg];
-const NAMES={capiva:"Capiva",electric:"Capiva Electric",tactus:"Tactus"};
+const NAMES={capiva:"Capiva",electric:"Capiva Electric",tactus:"Tactus",vamp:"Vamp"};
 const b2u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
 let KEY=null;const ASKTXT=({de:"Diese Vollversion ist für dein Login nicht freigeschaltet. Schreib mir: info@lu-cas.org",it:"Questa versione completa non è inclusa nel tuo login. Scrivimi: info@lu-cas.org",pt:"Este app completo não está incluído no seu login. Escreva para info@lu-cas.org",pl:"Ta pełna wersja nie jest w twoim loginie. Napisz: info@lu-cas.org"})[document.documentElement.lang]||"This full app is not included in your login. Write to info@lu-cas.org",_x=0;
@@ -82,7 +82,7 @@ async function openApp(name,kraw){
     const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},key,raw.slice(12)));
     try{history.replaceState(null,"","#"+name)}catch(e){}
     let out=html;
-    if([ks.capiva||ks.electric,ks.tactus].filter(Boolean).length>1){
+    if([ks.capiva||ks.electric,ks.tactus,ks.vamp].filter(Boolean).length>1){
       const pill='<a id="lu-apps" href="/members/" onclick="try{history.replaceState(null,\'\',\'/members/\')}catch(e){}location.href=\'/members/\';return false" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1f1b14;color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 14px;font:700 13px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.35)">\u21c4 Apps</a><style>@media print{#lu-apps{display:none}}</style>';
       const i=out.lastIndexOf("</body>");out=i>=0?out.slice(0,i)+pill+out.slice(i):out+pill;
     }
@@ -93,7 +93,7 @@ function choose(kraw,noauto){
   const want=(location.hash||"").slice(1).split("&")[0],ks=JSON.parse(new TextDecoder().decode(kraw));
   if(!noauto&&NAMES[want]&&ks[want])return openApp(want,kraw);
   $("f").hidden=true;const p=$("pick");p.hidden=false;
-  p.innerHTML='<label>'+L.pick+'</label>'+[ks.capiva?"capiva":ks.electric?"electric":null,ks.tactus?"tactus":null].filter(Boolean).map(n=>'<a class="app" href="#'+n+'" data-n="'+n+'">'+(n==="electric"?"Capiva":NAMES[n])+'</a>').join("")+'<button id="out" type="button">'+L.out+'</button>';
+  p.innerHTML='<label>'+L.pick+'</label>'+[ks.capiva?"capiva":ks.electric?"electric":null,ks.vamp?"vamp":null,ks.tactus?"tactus":null].filter(Boolean).map(n=>'<a class="app" href="#'+n+'" data-n="'+n+'">'+(n==="electric"?"Capiva":NAMES[n])+'</a>').join("")+'<button id="out" type="button">'+L.out+'</button>';
   p.querySelectorAll(".app").forEach(a=>a.onclick=e=>{e.preventDefault();openApp(a.dataset.n,kraw)});
   $("out").onclick=()=>{try{sessionStorage.removeItem("lu-k")}catch(e){};location.hash="";location.reload()};
 }
