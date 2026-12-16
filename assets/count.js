@@ -2,6 +2,7 @@
    counted as a total and per month with the Abacus counting service, plus GoatCounter for sources and countries.
    Open any page once with ?eu (e.g. lu-cas.org/?eu) to stop counting this browser; ?eu=0 counts it again. */
 (function () {
+  if(location.protocol==="http:"&&/(^|\.)lu-cas\.org$/.test(location.hostname))location.replace("https:"+location.href.slice(5));
   if (!/(^|\.)lu-cas\.org$/.test(location.hostname)) return;
   var q = new URLSearchParams(location.search);
   try {
