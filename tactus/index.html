@@ -3587,7 +3587,13 @@ Object.assign(ACT, {
   tstr: b => A.playNote(+b.dataset.v, 2.4),
   chords: () => renderChords(),
   chroot: b => { CH.nm = b.dataset.v; CH.root = M.parseChord(CH.nm).root; CH.pos = 0; renderChords(); },
-  chqual: b => { CH.suf = b.dataset.v; renderChords(); },
+  chqual: b => {
+    const Q = b.dataset.v, S = CH.suf, EXT = ["7", "9", "6", "add9", "11", "13"], ok = x => !!M.parseChord(CH.nm + x);
+    let n = Q;
+    if (Q === "m") { if (S === "m") n = ""; else if (EXT.includes(S) && ok("m" + S)) n = "m" + S; else if (S[0] === "m" && EXT.includes(S.slice(1))) n = S.slice(1); }
+    else if (EXT.includes(Q)) { if (S === "m" && ok("m" + Q)) n = "m" + Q; else if (S === "m" + Q) n = "m"; }
+    CH.suf = n; renderChords();
+  },
   chpos: b => { CH.pos = +b.dataset.v; renderChords(); },
   chlab: b => { CH.lab = b.dataset.v; renderChords(); },
   chnote: b => A.playNote(+b.dataset.v, 1.4),
