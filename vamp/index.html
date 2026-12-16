@@ -975,11 +975,11 @@ h1,h2,h3{font-family:var(--sans);font-weight:400;font-stretch:112%;letter-spacin
 .card,.bubble,.scard,.panel,.weak .card{background:rgba(26,20,56,.78)!important;border-color:var(--line)!important;box-shadow:none!important;color:var(--ink);backdrop-filter:blur(6px)}
 .bubble:before,.bubble:after{display:none!important}
 .lvl,.chip,.kick,.tags span{font-family:var(--mono)!important;font-size:11px!important;letter-spacing:.14em;text-transform:uppercase;background:transparent!important;color:var(--soft)!important;border:1px solid var(--line);border-radius:999px}
-.w0 .lvl{color:var(--yuzu)!important;border-color:var(--yuzu)}.w1 .lvl{color:var(--cyan)!important;border-color:var(--cyan)}
+.w0 .lvl{color:var(--yuzu)!important;border-color:var(--yuzu)}.w1 .lvl{color:var(--cyan)!important;border-color:var(--cyan)}.w2 .lvl{color:var(--vio)!important;border-color:var(--vio)}
 .world{background:transparent!important}
 .world h2{font-size:clamp(26px,4vw,40px)}
 .w0 h2{color:#ffd9cf}.w1 h2{color:#d4fbf6}
-.scard{border-top:3px solid var(--line)!important;border-radius:18px}.scard.w0{border-top-color:var(--yuzu)!important}.scard.w1{border-top-color:var(--cyan)!important}
+.scard{border-top:3px solid var(--line)!important;border-radius:18px}.scard.w0{border-top-color:var(--yuzu)!important}.scard.w1{border-top-color:var(--cyan)!important}.scard.w2{border-top-color:var(--vio)!important}
 .brand h1{font:400 26px var(--sans);font-stretch:118%;letter-spacing:.02em}
 .brand h1 small{display:block;font:300 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--soft);font-stretch:100%}
 .slot{border-radius:10px!important;font-family:var(--mono)}
@@ -1042,7 +1042,10 @@ var CJ = (function () {
     s4: { win: [0, 3], name: ["Shape 4", "Shape 4", "Shape 4", "Shape 4", "Shape 4"] },
     s5: { win: [2, 5], name: ["Shape 5", "Shape 5", "Shape 5", "Shape 5", "Shape 5"] },
     j7: { win: [7, 10], ext: [6, 11], name: ["7th position", "7. Lage", "Settima posizione", "7e position", "7ª posição"] },
-    m5: { win: [4, 8], ext: [3, 9], name: ["5th position", "5. Lage", "Quinta posizione", "5e position", "5ª posição"] }
+    m5: { win: [4, 8], ext: [3, 9], name: ["5th position", "5. Lage", "Quinta posizione", "5e position", "5ª posição"] },
+    f5: { win: [5, 8], ext: [4, 9], name: ["5th position", "5. Lage", "Quinta posizione", "5e position", "5ª posição"] },
+    c5: { win: [5, 9], ext: [4, 10], name: ["5th position, all twelve notes", "5. Lage, alle zwölf Töne", "Quinta posizione, tutte le dodici note", "5e position, les douze notes", "5ª posição, as doze notas"] },
+    s13: { win: [5, 13], name: ["Shapes 1 to 3", "Shapes 1 bis 3", "Shape da 1 a 3", "Shapes 1 à 3", "Shapes 1 a 3"] }
   };
 
   /* ---------- pitch detection ---------- */
@@ -1124,7 +1127,12 @@ var CJ = (function () {
     G7: { tones: [7, 11, 2, 5], guide: [11, 5], v: [43, 53, 59, 62] },
     Bm7b5: { tones: [11, 2, 5, 9], guide: [2, 9], v: [47, 50, 53, 57] },
     E7: { tones: [4, 8, 11, 2], guide: [8, 2], v: [40, 50, 56, 59] },
-    Am7: { tones: [9, 0, 4, 7], guide: [0, 7], v: [45, 52, 55, 60] }
+    Am7: { tones: [9, 0, 4, 7], guide: [0, 7], v: [45, 52, 55, 60] },
+    Gm7: { tones: [7, 10, 2, 5], guide: [10, 5], v: [43, 53, 58, 62] },
+    C7: { tones: [0, 4, 7, 10], guide: [4, 10], v: [36, 52, 58, 64] },
+    Fmaj7: { tones: [5, 9, 0, 4], guide: [9, 4], v: [41, 52, 57, 60] },
+    "D♭7": { tones: [1, 5, 8, 11], guide: [5, 11], v: [37, 53, 56, 59] },
+    G7alt: { tones: [7, 11, 5, 8, 3], guide: [11, 5], v: [43, 53, 59, 63, 68] }
   };
 
   /* ---------- generators: the "grammar" ---------- */
@@ -1160,6 +1168,7 @@ var CJ = (function () {
         idx = pick(opts, rnd); seq.push(idx);
       }
       const notes = seq.map(i => pool[i]), last = pc(notes[notes.length - 1]);
+      if (p.row && new Set(notes.map(pc)).size < notes.length) continue;
       if (p.end === "tonic" && last !== p.tonicPc) continue;
       if (p.end === "chord" && !p.chordPcs.includes(last)) continue;
       if (Math.max.apply(null, notes) - Math.min.apply(null, notes) > (p.span || 12)) continue;
@@ -1364,128 +1373,117 @@ var CJ = (function () {
   const IIVI = (n, b) => [{ name: "Dm7", beats: b[0], n: n[0] }, { name: "G7", beats: b[1], n: n[1] }, { name: "Cmaj7", beats: b[2], n: n[2] }];
   const MIIVI = (n, b) => [{ name: "Bm7b5", beats: b[0], n: n[0] }, { name: "E7", beats: b[1], n: n[1] }, { name: "Am7", beats: b[2], n: n[2] }];
   const JZ = { kind: "prog", posId: "j7", scale: CMAJ, scalePcs: CMAJ, tonicPc: 0, chordPcs: [0, 4, 7] };
+  const FMAJ = [5, 7, 9, 10, 0, 2, 4], CHROM = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], WT = [1, 3, 5, 7, 9, 11], HW = [7, 8, 10, 11, 1, 2, 4, 5],
+        ALT = [7, 8, 10, 11, 1, 3, 5], AUG = [0, 3, 4, 7, 8, 11], BBPEN = [10, 1, 3, 5, 8];
+  const JZF = { kind: "prog", posId: "f5", scale: FMAJ, scalePcs: FMAJ, tonicPc: 5, chordPcs: [5, 9, 0] };
+  const IIVIF = (n, b) => [{ name: "Gm7", beats: b[0], n: n[0] }, { name: "C7", beats: b[1], n: n[1] }, { name: "Fmaj7", beats: b[2], n: n[2] }];
+  const TSUB = (n, b) => [{ name: "Dm7", beats: b[0], n: n[0] }, { name: "D♭7", beats: b[1], n: n[1] }, { name: "Cmaj7", beats: b[2], n: n[2] }];
 
   const WORLDS = [
     { id: "w2", level: 0,
-      title: ["Minor pentatonic: the five shapes", "Moll-Pentatonik: die fünf Shapes", "Pentatonica minore: i cinque shape", "Pentatonique mineure : les cinq positions", "Pentatônica menor: os cinco shapes"],
-      desc: ["A minor pentatonic in all five positions, then connected across the neck, plus the blue note.",
-             "a-Moll-Pentatonik in allen fünf Lagen, dann über das Griffbrett verbunden, dazu die Blue Note.",
-             "La pentatonica di La minore in tutte e cinque le posizioni, poi collegate lungo il manico, più la blue note.",
-             "La pentatonique de La mineur dans ses cinq positions, puis reliées sur le manche, plus la blue note.",
-             "A pentatônica de Lá menor nas cinco posições, depois ligadas pelo braço, mais a blue note."],
+      title: ["Pentatonic: the five shapes and the blues", "Pentatonik: die fünf Shapes und der Blues", "Pentatonica: i cinque shape e il blues", "Pentatonique : les cinq positions et le blues", "Pentatônica: os cinco shapes e o blues"],
+      desc: ["A minor pentatonic from three notes to the whole neck, call and response, the blue note, major pentatonic and a blues in E.", "a-Moll-Pentatonik von drei Tönen bis zum ganzen Griffbrett, Ruf und Antwort, die Blue Note, Dur-Pentatonik und ein Blues in E.", "Pentatonica di La minore da tre note a tutto il manico, domanda e risposta, la blue note, pentatonica maggiore e un blues in Mi.", "Pentatonique de La mineur, de trois notes à tout le manche, question-réponse, la blue note, pentatonique majeure et un blues en Mi.", "Pentatônica de Lá menor de três notas ao braço inteiro, pergunta e resposta, a blue note, pentatônica maior e um blues em Mi."],
       units: [
-        { id: "w2u1", title: ["Shape 1", "Shape 1", "Shape 1", "Shape 1", "Shape 1"],
-          say: ["Shape 1 (frets 5–8), root on the 6th string. We start with three notes around A.",
-                "Shape 1 (Bünde 5–8), Grundton auf der 6. Saite. Wir beginnen mit drei Tönen um A.",
-                "Shape 1 (tasti 5–8), tonica sulla sesta corda. Partiamo con tre note intorno al La.",
-                "Shape 1 (cases 5–8), fondamentale sur la 6e corde. On commence avec trois notes autour du La.",
-                "Shape 1 (casas 5–8), tônica na 6ª corda. Começamos com três notas em volta do Lá."],
-          lessons: [ Object.assign({ posId: "s1", pool: [57, 60, 62], len: [3, 3], leap: 2, start: "tonic", first: true }, A_PEN),
-                     Object.assign({ posId: "s1", pool: [55, 57, 60, 62, 64, 67], len: [4, 5], leap: 2, start: "tonic" }, A_PEN),
-                     Object.assign({ posId: "s1", pool: PEN("s1"), len: [5, 6], leap: 2, start: "any", end: "chord", rhythm: "mixed" }, A_PEN) ] },
-        { id: "w2u2", title: ["Shape 2", "Shape 2", "Shape 2", "Shape 2", "Shape 2"],
-          say: ["Shape 2 (frets 7–10): the same notes, one box higher.", "Shape 2 (Bünde 7–10): dieselben Töne, eine Box höher.",
-                "Shape 2 (tasti 7–10): le stesse note, un box più su.", "Shape 2 (cases 7–10) : les mêmes notes, une position plus haut.",
-                "Shape 2 (casas 7–10): as mesmas notas, um box acima."],
-          lessons: [ Object.assign({ posId: "s2", pool: PEN("s2"), len: [4, 4], leap: 1, start: "any", end: "tonic", span: 9 }, A_PEN),
-                     Object.assign({ posId: "s2", pool: PEN("s2"), len: [5, 6], leap: 2, start: "any", rhythm: "mixed" }, A_PEN) ] },
-        { id: "w2u3", title: ["Connecting 1 and 2", "Shapes 1 und 2 verbinden", "Collegare 1 e 2", "Relier 1 et 2", "Ligando 1 e 2"],
-          say: ["Phrases that cross from shape 1 into shape 2.", "Phrasen, die von Shape 1 in Shape 2 wechseln.",
-                "Frasi che passano dallo shape 1 allo shape 2.", "Des phrases qui passent du shape 1 au shape 2.", "Frases que passam do shape 1 para o shape 2."],
+        { id: "b1", title: ["Three notes around A", "Drei Töne um A", "Tre note intorno al La", "Trois notes autour du La", "Três notas em volta do Lá"],
+          say: ["Shape 1 (frets 5–8). G, A and C: answer Vamp's little phrases.", "Shape 1 (Bünde 5–8). G, A und C: antworte auf Vamps kleine Phrasen.", "Shape 1 (tasti 5–8). Sol, La e Do: rispondi alle frasi di Vamp.", "Shape 1 (cases 5–8). Sol, La et Do : réponds aux petites phrases de Vamp.", "Shape 1 (casas 5–8). Sol, Lá e Dó: responda às frasezinhas do Vamp."],
+          lessons: [ Object.assign({ posId: "s1", pool: [55, 57, 60], len: [2, 3], leap: 2, start: "tonic", first: true }, A_PEN), Object.assign({ posId: "s1", pool: [57, 60, 62], len: [3, 3], leap: 2, start: "tonic" }, A_PEN), Object.assign({ posId: "s1", pool: [55, 57, 60, 62, 64], len: [3, 4], leap: 2, start: "tonic", end: "tonic" }, A_PEN) ] },
+        { id: "b2", title: ["Shape 1, the whole box", "Shape 1, die ganze Box", "Shape 1, tutto il box", "Shape 1, toute la position", "Shape 1, o box inteiro"],
+          say: ["All six strings of shape 1. Phrases end on A, the home note.", "Alle sechs Saiten von Shape 1. Die Phrasen enden auf A, dem Grundton.", "Tutte e sei le corde dello shape 1. Le frasi finiscono sul La.", "Les six cordes du shape 1. Les phrases finissent sur La.", "As seis cordas do shape 1. As frases terminam em Lá, a nota de casa."],
+          lessons: [ Object.assign({ posId: "s1", pool: PEN("s1"), len: [4, 5], leap: 2, start: "any", end: "tonic" }, A_PEN), Object.assign({ posId: "s1", pool: PEN("s1"), len: [5, 6], leap: 2, start: "any", end: "chord", rhythm: "mixed" }, A_PEN) ] },
+        { id: "b3", title: ["Call and response", "Ruf und Antwort", "Domanda e risposta", "Question-réponse", "Pergunta e resposta"],
+          say: ["Short riffs with swing: two or three notes, like a horn section. Copy the rhythm too.", "Kurze Riffs mit Swing: zwei, drei Töne wie eine Bläsersektion. Übernimm auch den Rhythmus.", "Riff brevi con swing: due o tre note, come una sezione di fiati. Copia anche il ritmo.", "Des riffs courts avec du swing : deux ou trois notes, comme une section de cuivres. Copie aussi le rythme.", "Riffs curtos com balanço: duas ou três notas, como um naipe de metais. Copie o ritmo também."],
+          lessons: [ Object.assign({ posId: "s1", pool: PEN("s1"), len: [3, 3], leap: 1, start: "any", end: "tonic", rhythm: "mixed", repeat: true }, A_PEN, { label: ["Riffs of three", "Dreier-Riffs", "Riff da tre", "Riffs de trois", "Riffs de três"] }), Object.assign({ posId: "s1", pool: PEN("s1"), len: [4, 4], leap: 2, start: "any", end: "chord", rhythm: "mixed", repeat: true }, A_PEN, { label: ["Riffs of four", "Vierer-Riffs", "Riff da quattro", "Riffs de quatre", "Riffs de quatro"] }) ] },
+        { id: "b4", title: ["Shape 2", "Shape 2", "Shape 2", "Shape 2", "Shape 2"],
+          say: ["Shape 2 (frets 7–10): the same notes, one box higher.", "Shape 2 (Bünde 7–10): dieselben Töne, eine Box höher.", "Shape 2 (tasti 7–10): le stesse note, un box più su.", "Shape 2 (cases 7–10) : les mêmes notes, une position plus haut.", "Shape 2 (casas 7–10): as mesmas notas, um box acima."],
+          lessons: [ Object.assign({ posId: "s2", pool: PEN("s2"), len: [4, 4], leap: 1, start: "any", end: "tonic", span: 9 }, A_PEN), Object.assign({ posId: "s2", pool: PEN("s2"), len: [5, 6], leap: 2, start: "any", rhythm: "mixed" }, A_PEN) ] },
+        { id: "b5", title: ["Connecting 1 and 2", "Shapes 1 und 2 verbinden", "Collegare 1 e 2", "Relier 1 et 2", "Ligando 1 e 2"],
+          say: ["Phrases that slide from shape 1 into shape 2.", "Phrasen, die von Shape 1 in Shape 2 rutschen.", "Frasi che scivolano dallo shape 1 allo shape 2.", "Des phrases qui glissent du shape 1 au shape 2.", "Frases que deslizam do shape 1 para o shape 2."],
           lessons: [ Object.assign({ posId: "s12", pool: PEN("s12"), len: [6, 6], leap: 2, start: "any", rhythm: "mixed", span: 14 }, A_PEN) ] },
-        { id: "w2u4", title: ["Shape 3", "Shape 3", "Shape 3", "Shape 3", "Shape 3"],
-          say: ["Shape 3 (frets 9–13), the middle of the neck.", "Shape 3 (Bünde 9–13), die Mitte des Griffbretts.",
-                "Shape 3 (tasti 9–13), il centro del manico.", "Shape 3 (cases 9–13), le milieu du manche.", "Shape 3 (casas 9–13), o meio do braço."],
-          lessons: [ Object.assign({ posId: "s3", pool: PEN("s3"), len: [4, 4], leap: 1, start: "any", end: "tonic", span: 9 }, A_PEN),
-                     Object.assign({ posId: "s3", pool: PEN("s3"), len: [5, 6], leap: 2, start: "any", rhythm: "mixed" }, A_PEN) ] },
-        { id: "w2u5", title: ["Shape 4", "Shape 4", "Shape 4", "Shape 4", "Shape 4"],
-          say: ["Shape 4 (frets 0–3, and again at 12–15), with open strings.", "Shape 4 (Bünde 0–3 und nochmal 12–15), mit Leersaiten.",
-                "Shape 4 (tasti 0–3, e di nuovo 12–15), con le corde a vuoto.", "Shape 4 (cases 0–3, et à nouveau 12–15), avec les cordes à vide.",
-                "Shape 4 (casas 0–3, e de novo 12–15), com cordas soltas."],
-          lessons: [ Object.assign({ posId: "s4", pool: PEN("s4"), len: [4, 4], leap: 1, start: "any", end: "tonic", span: 9 }, A_PEN),
-                     Object.assign({ posId: "s4", pool: PEN("s4"), len: [5, 6], leap: 2, start: "any", rhythm: "mixed" }, A_PEN) ] },
-        { id: "w2u6", title: ["Shape 5", "Shape 5", "Shape 5", "Shape 5", "Shape 5"],
-          say: ["Shape 5 (frets 2–5, and again at 14–17), right below shape 1.", "Shape 5 (Bünde 2–5 und nochmal 14–17), direkt unter Shape 1.",
-                "Shape 5 (tasti 2–5, e di nuovo 14–17), subito sotto lo shape 1.", "Shape 5 (cases 2–5, et à nouveau 14–17), juste sous le shape 1.",
-                "Shape 5 (casas 2–5, e de novo 14–17), logo abaixo do shape 1."],
-          lessons: [ Object.assign({ posId: "s5", pool: PEN("s5"), len: [4, 4], leap: 1, start: "any", end: "tonic", span: 9 }, A_PEN),
-                     Object.assign({ posId: "s5", pool: PEN("s5"), len: [5, 6], leap: 2, start: "any", rhythm: "mixed" }, A_PEN) ] },
-        { id: "w2u7", title: ["The blue note", "Die Blue Note", "La blue note", "La blue note", "A blue note"],
-          say: ["Add E♭, the ♭5, to shape 1: the sound of the blues.", "Dazu Es, die ♭5, in Shape 1: der Sound des Blues.",
-                "Aggiungiamo il Mi♭, la ♭5, allo shape 1: il suono del blues.", "On ajoute le Mi♭, la ♭5, au shape 1 : le son du blues.",
-                "Entra o Mi♭, a ♭5, no shape 1: o som do blues."],
-          lessons: [ Object.assign({ posId: "s1", pool: poolFor(POS.s1.win, ABLUES), len: [5, 6], leap: 2, start: "any", end: "tonic", rhythm: "mixed" }, A_PEN, { scalePcs: ABLUES }) ] }
+        { id: "b6", title: ["Shapes 3, 4 and 5", "Shapes 3, 4 und 5", "Shape 3, 4 e 5", "Shapes 3, 4 et 5", "Shapes 3, 4 e 5"],
+          say: ["The rest of the neck: shape 3 in the middle, shape 4 with open strings, shape 5 just below shape 1.", "Der Rest des Griffbretts: Shape 3 in der Mitte, Shape 4 mit Leersaiten, Shape 5 direkt unter Shape 1.", "Il resto del manico: shape 3 al centro, shape 4 con le corde a vuoto, shape 5 subito sotto lo shape 1.", "Le reste du manche : shape 3 au milieu, shape 4 avec cordes à vide, shape 5 juste sous le shape 1.", "O resto do braço: shape 3 no meio, shape 4 com cordas soltas, shape 5 logo abaixo do shape 1."],
+          lessons: [ Object.assign({ posId: "s3", pool: PEN("s3"), len: [4, 5], leap: 2, start: "any", end: "tonic", span: 10 }, A_PEN, { label: ["Shape 3", "Shape 3", "Shape 3", "Shape 3", "Shape 3"] }), Object.assign({ posId: "s4", pool: PEN("s4"), len: [4, 5], leap: 2, start: "any", end: "tonic", span: 10 }, A_PEN, { label: ["Shape 4", "Shape 4", "Shape 4", "Shape 4", "Shape 4"] }), Object.assign({ posId: "s5", pool: PEN("s5"), len: [4, 5], leap: 2, start: "any", end: "tonic", span: 10 }, A_PEN, { label: ["Shape 5", "Shape 5", "Shape 5", "Shape 5", "Shape 5"] }) ] },
+        { id: "b7", title: ["The blue note", "Die Blue Note", "La blue note", "La blue note", "A blue note"],
+          say: ["Add E♭, the ♭5: the sound of the blues. Let it pass, don't stay on it.", "Dazu Es, die ♭5: der Sound des Blues. Lass sie vorbeigehen, bleib nicht drauf.", "Aggiungi il Mi♭, la ♭5: il suono del blues. Passaci sopra, non fermarti.", "Ajoute le Mi♭, la ♭5 : le son du blues. Passe dessus, ne t'y arrête pas.", "Entra o Mi♭, a ♭5: o som do blues. Passe por ela, não fique nela."],
+          lessons: [ Object.assign({ posId: "s1", pool: poolFor(POS.s1.win, ABLUES), len: [4, 5], leap: 2, start: "tonic", end: "tonic", rhythm: "mixed" }, A_PEN, { scalePcs: ABLUES }), Object.assign({ posId: "s1", pool: poolFor(POS.s1.win, ABLUES), len: [5, 6], leap: 2, start: "any", end: "tonic", rhythm: "mixed" }, A_PEN, { scalePcs: ABLUES }) ] },
+        { id: "b8", title: ["Major pentatonic", "Dur-Pentatonik", "Pentatonica maggiore", "Pentatonique majeure", "Pentatônica maior"],
+          say: ["Same five notes, new home: over C they sound bright and country. Phrases end on C.", "Dieselben fünf Töne, neues Zuhause: über C klingen sie hell, nach Country. Phrasen enden auf C.", "Le stesse cinque note, nuova casa: su Do suonano luminose, country. Le frasi finiscono sul Do.", "Les cinq mêmes notes, nouvelle maison : sur Do elles sonnent clair, country. Les phrases finissent sur Do.", "As mesmas cinco notas, casa nova: sobre Dó soam claras, meio country. As frases terminam em Dó."],
+          lessons: [ Object.assign({ posId: "s4", pool: poolFor([0, 5], APENTA), len: [4, 5], leap: 2, start: "tonic", end: "tonic", tonicPc: 0, chordPcs: [0, 4, 7], scalePcs: APENTA, drone: [48, 55] }), Object.assign({ posId: "s12", pool: PEN("s12"), len: [5, 6], leap: 2, start: "any", end: "chord", rhythm: "mixed", tonicPc: 0, chordPcs: [0, 4, 7], scalePcs: APENTA, drone: [48, 55] }) ] },
+        { id: "b9", title: ["Blues in E, open strings", "Blues in E mit Leersaiten", "Blues in Mi, corde a vuoto", "Blues en Mi, cordes à vide", "Blues em Mi, cordas soltas"],
+          say: ["E minor pentatonic in open position, with the B♭ blue note. Low, fat and rough.", "e-Moll-Pentatonik in der 1. Lage, mit der Blue Note B. Tief, fett und rau.", "Pentatonica di Mi minore in prima posizione, con la blue note Si♭. Bassa, grassa, ruvida.", "Pentatonique de Mi mineur en première position, avec la blue note Si♭. Grave, épaisse, rugueuse.", "Pentatônica de Mi menor na primeira posição, com a blue note Si♭. Grave, gorda e rasgada."],
+          lessons: [ Object.assign({ posId: "p1", pool: poolFor([0, 3], [4, 7, 9, 11, 2], [4, 5, 6]), len: [4, 5], leap: 2, start: "tonic", end: "tonic", tonicPc: 4, chordPcs: [4, 7, 11], scalePcs: [4, 7, 9, 11, 2], drone: [40, 47] }), Object.assign({ posId: "p1", pool: poolFor([0, 3], [4, 7, 9, 10, 11, 2]), len: [5, 6], leap: 2, start: "any", end: "tonic", rhythm: "mixed", tonicPc: 4, chordPcs: [4, 7, 11], scalePcs: [4, 7, 9, 10, 11, 2], drone: [40, 47] }) ] },
+        { id: "b10", title: ["Across the neck", "Übers ganze Griffbrett", "Attraverso il manico", "À travers le manche", "Pelo braço todo"],
+          say: ["Long lines through shapes 1, 2 and 3: two octaves of A minor pentatonic.", "Lange Linien durch Shapes 1, 2 und 3: zwei Oktaven a-Moll-Pentatonik.", "Linee lunghe attraverso gli shape 1, 2 e 3: due ottave di pentatonica di La minore.", "De longues lignes à travers les shapes 1, 2 et 3 : deux octaves de pentatonique de La mineur.", "Frases longas pelos shapes 1, 2 e 3: duas oitavas de pentatônica de Lá menor."],
+          lessons: [ Object.assign({ posId: "s13", pool: PEN("s13"), len: [6, 7], leap: 2, start: "any", end: "tonic", rhythm: "mixed", span: 19 }, A_PEN), Object.assign({ posId: "s13", pool: PEN("s13"), len: [7, 8], leap: 3, start: "any", end: "chord", rhythm: "mixed", span: 24 }, A_PEN) ] }
       ] },
     { id: "w3", level: 1,
-      title: ["Playing the changes: arpeggios & ii–V–I", "Über die Akkorde spielen: Arpeggien & II–V–I", "Suonare sugli accordi: arpeggi e II–V–I", "Jouer sur les accords : arpèges et II–V–I", "Tocando sobre a harmonia: arpejos e II–V–I"],
-      desc: ["Hear the harmony move: triads, seventh chords, guide tones, approach notes and enclosures over ii–V–I, the core of jazz improvisation.",
-             "Die Harmonie hören: Dreiklänge, Septakkorde, Guide Tones, Annäherungstöne und Umspielungen über II–V–I, das Herz der Jazzimprovisation.",
-             "Sentire l'armonia che si muove: triadi, accordi di settima, note guida, note di avvicinamento e accerchiamenti sul II–V–I, il cuore dell'improvvisazione jazz.",
-             "Entendre l'harmonie avancer : triades, accords de septième, notes guides, notes d'approche et encadrements sur II–V–I, le cœur de l'improvisation jazz.",
-             "Ouvir a harmonia andar: tríades, tétrades, notas-guia, notas de aproximação e cercaduras sobre II–V–I, o coração do improviso no jazz."],
+      title: ["Playing the changes: ii–V–I", "Über die Akkorde: II–V–I", "Suonare sugli accordi: II–V–I", "Jouer sur les accords : II–V–I", "Tocando sobre a harmonia: II–V–I"],
+      desc: ["Hear the harmony move: triads, seventh chords, guide tones, approach notes, enclosures, bebop lines, a new key, minor ii–V–i and the tritone sub.", "Die Harmonie hören: Dreiklänge, Septakkorde, Guide Tones, Annäherungen, Umspielungen, Bebop-Linien, eine neue Tonart, Moll-II–V–I und die Tritonus-Substitution.", "Sentire l'armonia: triadi, settime, note guida, avvicinamenti, accerchiamenti, linee bebop, una nuova tonalità, II–V–I minore e la sostituzione di tritono.", "Entendre l'harmonie : triades, septièmes, notes guides, approches, encadrements, lignes bebop, une nouvelle tonalité, II–V–I mineur et la substitution tritonique.", "Ouvir a harmonia andar: tríades, tétrades, notas-guia, aproximações, cercaduras, frases bebop, um tom novo, II–V–I menor e a substituição de trítono."],
       units: [
-        { id: "w3u1", title: ["Triads", "Dreiklänge", "Triadi", "Triades", "Tríades"],
-          say: ["Arpeggios of C, Dm and G in 7th position. Every note belongs to the chord you hear.",
-                "Arpeggien von C, Dm und G in der 7. Lage. Jeder Ton gehört zum Akkord, den du hörst.",
-                "Arpeggi di C, Dm e G in settima posizione. Ogni nota appartiene all'accordo che senti.",
-                "Arpèges de C, Dm et G en 7e position. Chaque note appartient à l'accord entendu.",
-                "Arpejos de C, Dm e G na 7ª posição. Cada nota pertence ao acorde que você ouve."],
-          lessons: [ Object.assign({}, JZ, { kind: "arp", chords: ["C"], len: [4, 4], leap: 1, start: "tonic" }),
-                     Object.assign({}, JZ, { kind: "arp", chords: ["Dm", "G", "C"], len: [4, 5], leap: 2, start: "any" }) ] },
-        { id: "w3u2", title: ["Seventh chords", "Septakkorde", "Accordi di settima", "Accords de septième", "Tétrades"],
-          say: ["Cmaj7, Dm7 and G7: four notes each. The 7th gives the colour.",
-                "Cmaj7, Dm7 und G7: je vier Töne. Die Septime gibt die Farbe.",
-                "Cmaj7, Dm7 e G7: quattro note ciascuno. La settima dà il colore.",
-                "Cmaj7, Dm7 et G7 : quatre notes chacun. La septième donne la couleur.",
-                "Cmaj7, Dm7 e G7: quatro notas cada. A sétima dá a cor."],
-          lessons: [ Object.assign({}, JZ, { kind: "arp", chords: ["Cmaj7", "Dm7"], len: [4, 5], leap: 2, start: "any" }),
-                     Object.assign({}, JZ, { kind: "arp", chords: ["G7", "Dm7", "Cmaj7"], len: [5, 6], leap: 2, start: "any", rhythm: "mixed" }) ] },
-        { id: "w3u3", title: ["ii–V–I chord tones", "II–V–I mit Akkordtönen", "II–V–I con note dell'accordo", "II–V–I en notes de l'accord", "II–V–I com notas do acorde"],
-          say: ["Now the chords move: Dm7 – G7 – Cmaj7. Each note fits the chord under it.",
-                "Jetzt bewegen sich die Akkorde: Dm7 – G7 – Cmaj7. Jeder Ton passt zum Akkord darunter.",
-                "Ora gli accordi si muovono: Dm7 – G7 – Cmaj7. Ogni nota sta sull'accordo sotto.",
-                "Les accords avancent : Dm7 – G7 – Cmaj7. Chaque note colle à l'accord en dessous.",
-                "Agora os acordes andam: Dm7 – G7 – Cmaj7. Cada nota cabe no acorde de baixo."],
-          lessons: [ Object.assign({}, JZ, { mode: "ct", prog: IIVI([2, 2, 1], [2, 2, 4]), per: 2 }),
-                     Object.assign({}, JZ, { mode: "ct", prog: IIVI([4, 4, 2], [4, 4, 4]), per: 4 }) ] },
-        { id: "w3u4", title: ["Guide tones", "Guide Tones", "Note guida", "Notes guides", "Notas-guia"],
-          say: ["Only 3rds and 7ths. They move by a half step or stay put: C→B, F→F→E. The skeleton of every jazz line.",
-                "Nur Terzen und Septimen. Sie gehen einen Halbton oder bleiben liegen: C→H, F→F→E. Das Gerüst jeder Jazzlinie.",
-                "Solo terze e settime. Si muovono di un semitono o restano ferme: Do→Si, Fa→Fa→Mi. Lo scheletro di ogni linea jazz.",
-                "Seulement tierces et septièmes. Elles bougent d'un demi-ton ou restent : Do→Si, Fa→Fa→Mi. Le squelette de toute ligne jazz.",
-                "Só terças e sétimas. Andam meio tom ou ficam paradas: Dó→Si, Fá→Fá→Mi. O esqueleto de toda frase de jazz."],
-          lessons: [ Object.assign({}, JZ, { mode: "guide", prog: IIVI([1, 1, 1], [2, 2, 4]), per: 1 }),
-                     Object.assign({}, JZ, { mode: "guide", prog: IIVI([2, 2, 1], [2, 2, 4]), per: 2 }) ] },
-        { id: "w3u5", title: ["Approach notes", "Annäherungstöne", "Note di avvicinamento", "Notes d'approche", "Notas de aproximação"],
-          say: ["Land on a chord tone from a half step below, or from the scale note above.",
-                "Lande auf einem Akkordton: von einem Halbton darunter oder vom Skalenton darüber.",
-                "Arriva su una nota dell'accordo da un semitono sotto, o dalla nota della scala sopra.",
-                "Arrive sur une note de l'accord par le demi-ton en dessous, ou par la note de la gamme au-dessus.",
-                "Chegue numa nota do acorde vindo de meio tom abaixo, ou da nota da escala acima."],
-          lessons: [ Object.assign({}, JZ, { mode: "approach", approach: "below", prog: IIVI([2, 2, 2], [2, 2, 4]), sub: "below" }),
-                     Object.assign({}, JZ, { mode: "approach", approach: "mixed", prog: IIVI([2, 2, 2], [2, 2, 4]), sub: "both" }) ] },
-        { id: "w3u6", title: ["Enclosures", "Umspielungen", "Accerchiamenti", "Encadrements", "Cercaduras"],
-          say: ["Surround the target: the scale note above, the half step below, then the target.",
-                "Umkreise das Ziel: Skalenton darüber, Halbton darunter, dann das Ziel.",
-                "Circonda la nota d'arrivo: la nota della scala sopra, il semitono sotto, poi l'arrivo.",
-                "Encadre la cible : la note de la gamme au-dessus, le demi-ton en dessous, puis la cible.",
-                "Cerque o alvo: a nota da escala acima, meio tom abaixo, e então o alvo."],
+        { id: "i1", title: ["Triads", "Dreiklänge", "Triadi", "Triades", "Tríades"],
+          say: ["Arpeggios of C, Dm and G in 7th position. Every note belongs to the chord you hear.", "Arpeggien von C, Dm und G in der 7. Lage. Jeder Ton gehört zum Akkord, den du hörst.", "Arpeggi di C, Dm e G in settima posizione. Ogni nota appartiene all'accordo che senti.", "Arpèges de C, Dm et G en 7e position. Chaque note appartient à l'accord entendu.", "Arpejos de C, Dm e G na 7ª posição. Cada nota pertence ao acorde que você ouve."],
+          lessons: [ Object.assign({}, JZ, { kind: "arp", chords: ["C"], len: [4, 4], leap: 1, start: "tonic" }), Object.assign({}, JZ, { kind: "arp", chords: ["Dm", "G", "C"], len: [4, 5], leap: 2, start: "any" }) ] },
+        { id: "i2", title: ["Seventh chords", "Septakkorde", "Accordi di settima", "Accords de septième", "Tétrades"],
+          say: ["Cmaj7, Dm7 and G7: four notes each. The 7th gives the colour.", "Cmaj7, Dm7 und G7: je vier Töne. Die Septime gibt die Farbe.", "Cmaj7, Dm7 e G7: quattro note ciascuno. La settima dà il colore.", "Cmaj7, Dm7 et G7 : quatre notes chacun. La septième donne la couleur.", "Cmaj7, Dm7 e G7: quatro notas cada. A sétima dá a cor."],
+          lessons: [ Object.assign({}, JZ, { kind: "arp", chords: ["Cmaj7", "Dm7"], len: [4, 5], leap: 2, start: "any" }), Object.assign({}, JZ, { kind: "arp", chords: ["G7", "Dm7", "Cmaj7"], len: [5, 6], leap: 2, start: "any", rhythm: "mixed" }) ] },
+        { id: "i3", title: ["ii–V–I chord tones", "II–V–I mit Akkordtönen", "II–V–I con note dell'accordo", "II–V–I en notes de l'accord", "II–V–I com notas do acorde"],
+          say: ["Now the chords move: Dm7 – G7 – Cmaj7. Each note fits the chord under it.", "Jetzt bewegen sich die Akkorde: Dm7 – G7 – Cmaj7. Jeder Ton passt zum Akkord darunter.", "Ora gli accordi si muovono: Dm7 – G7 – Cmaj7. Ogni nota sta sull'accordo sotto.", "Les accords avancent : Dm7 – G7 – Cmaj7. Chaque note colle à l'accord en dessous.", "Agora os acordes andam: Dm7 – G7 – Cmaj7. Cada nota cabe no acorde de baixo."],
+          lessons: [ Object.assign({}, JZ, { mode: "ct", prog: IIVI([2, 2, 1], [2, 2, 4]), per: 2 }), Object.assign({}, JZ, { mode: "ct", prog: IIVI([4, 4, 2], [4, 4, 4]), per: 4 }) ] },
+        { id: "i4", title: ["Guide tones", "Guide Tones", "Note guida", "Notes guides", "Notas-guia"],
+          say: ["Only 3rds and 7ths. They move by a half step or stay put: C→B, F→F→E. The skeleton of every jazz line.", "Nur Terzen und Septimen. Sie gehen einen Halbton oder bleiben liegen: C→H, F→F→E. Das Gerüst jeder Jazzlinie.", "Solo terze e settime. Si muovono di un semitono o restano ferme: Do→Si, Fa→Fa→Mi. Lo scheletro di ogni linea jazz.", "Seulement tierces et septièmes. Elles bougent d'un demi-ton ou restent : Do→Si, Fa→Fa→Mi. Le squelette de toute ligne jazz.", "Só terças e sétimas. Andam meio tom ou ficam paradas: Dó→Si, Fá→Fá→Mi. O esqueleto de toda frase de jazz."],
+          lessons: [ Object.assign({}, JZ, { mode: "guide", prog: IIVI([1, 1, 1], [2, 2, 4]), per: 1 }), Object.assign({}, JZ, { mode: "guide", prog: IIVI([2, 2, 1], [2, 2, 4]), per: 2 }) ] },
+        { id: "i5", title: ["Approach notes", "Annäherungstöne", "Note di avvicinamento", "Notes d'approche", "Notas de aproximação"],
+          say: ["Land on a chord tone from a half step below, or from the scale note above.", "Lande auf einem Akkordton: von einem Halbton darunter oder vom Skalenton darüber.", "Arriva su una nota dell'accordo da un semitono sotto, o dalla nota della scala sopra.", "Arrive sur une note de l'accord par le demi-ton en dessous, ou par la note de la gamme au-dessus.", "Chegue numa nota do acorde vindo de meio tom abaixo, ou da nota da escala acima."],
+          lessons: [ Object.assign({}, JZ, { mode: "approach", approach: "below", prog: IIVI([2, 2, 2], [2, 2, 4]), sub: "below" }), Object.assign({}, JZ, { mode: "approach", approach: "mixed", prog: IIVI([2, 2, 2], [2, 2, 4]), sub: "both" }) ] },
+        { id: "i6", title: ["Enclosures", "Umspielungen", "Accerchiamenti", "Encadrements", "Cercaduras"],
+          say: ["Surround the target: the scale note above, the half step below, then the target.", "Umkreise das Ziel: Skalenton darüber, Halbton darunter, dann das Ziel.", "Circonda la nota d'arrivo: la nota della scala sopra, il semitono sotto, poi l'arrivo.", "Encadre la cible : la note de la gamme au-dessus, le demi-ton en dessous, puis la cible.", "Cerque o alvo: a nota da escala acima, meio tom abaixo, e então o alvo."],
           lessons: [ Object.assign({}, JZ, { mode: "enclosure", prog: IIVI([3, 3, 3], [2, 2, 4]) }) ] },
-        { id: "w3u7", title: ["Bebop lines", "Bebop-Linien", "Linee bebop", "Lignes bebop", "Frases bebop"],
-          say: ["Eighth-note lines: chord tones on the beat, scale notes in between, landing on the 3rd of Cmaj7.",
-                "Achtellinien: Akkordtöne auf dem Schlag, Skalentöne dazwischen, Landung auf der Terz von Cmaj7.",
-                "Linee di crome: note dell'accordo sul tempo, note della scala in mezzo, arrivo sulla terza di Cmaj7.",
-                "Lignes en croches : notes de l'accord sur le temps, notes de la gamme entre, arrivée sur la tierce de Cmaj7.",
-                "Frases em colcheias: notas do acorde no tempo, notas da escala entre elas, chegando na terça de Cmaj7."],
+        { id: "i7", title: ["Bebop lines", "Bebop-Linien", "Linee bebop", "Lignes bebop", "Frases bebop"],
+          say: ["Eighth-note lines: chord tones on the beat, scale notes in between, landing on the 3rd of Cmaj7.", "Achtellinien: Akkordtöne auf dem Schlag, Skalentöne dazwischen, Landung auf der Terz von Cmaj7.", "Linee di crome: note dell'accordo sul tempo, note della scala in mezzo, arrivo sulla terza di Cmaj7.", "Lignes en croches : notes de l'accord sur le temps, notes de la gamme entre, arrivée sur la tierce de Cmaj7.", "Frases em colcheias: notas do acorde no tempo, notas da escala entre elas, chegando na terça de Cmaj7."],
           lessons: [ Object.assign({}, JZ, { mode: "bebop", prog: IIVI([4, 4, 1], [2, 2, 4]), span: 16 }) ] },
-        { id: "w3u8", title: ["Minor ii–V–i", "Moll-II–V–I", "II–V–I minore", "II–V–I mineur", "II–V–I menor"],
-          say: ["Bm7♭5 – E7 – Am7 in 5th position. Hear the G♯ in E7 pull toward A minor.",
-                "Hm7♭5 – E7 – Am7 in der 5. Lage. Hör, wie das Gis im E7 nach a-Moll zieht.",
-                "Bm7♭5 – E7 – Am7 in quinta posizione. Senti il Sol♯ di E7 che tira verso La minore.",
-                "Bm7♭5 – E7 – Am7 en 5e position. Écoute le Sol♯ de E7 tirer vers La mineur.",
-                "Bm7♭5 – E7 – Am7 na 5ª posição. Ouça o Sol♯ do E7 puxando para Lá menor."],
-          lessons: [ Object.assign({}, JZ, { posId: "m5", scale: AHARM, scalePcs: AHARM, tonicPc: 9, chordPcs: [9, 0, 4], mode: "ct", prog: MIIVI([2, 2, 1], [2, 2, 4]), per: 2 }),
-                     Object.assign({}, JZ, { posId: "m5", scale: AHARM, scalePcs: AHARM, tonicPc: 9, chordPcs: [9, 0, 4], mode: "guide", prog: MIIVI([1, 1, 1], [2, 2, 4]), per: 1 }) ] }
+        { id: "i8", title: ["ii–V–I in F", "II–V–I in F", "II–V–I in Fa", "II–V–I en Fa", "II–V–I em Fá"],
+          say: ["Gm7 – C7 – Fmaj7 in 5th position. Same grammar, new key: the guide tones still slide by half steps.", "Gm7 – C7 – Fmaj7 in der 5. Lage. Dieselbe Grammatik, neue Tonart: die Guide Tones rutschen weiter im Halbton.", "Gm7 – C7 – Fmaj7 in quinta posizione. Stessa grammatica, nuova tonalità: le note guida scivolano di semitono.", "Gm7 – C7 – Fmaj7 en 5e position. Même grammaire, nouvelle tonalité : les notes guides glissent par demi-tons.", "Gm7 – C7 – Fmaj7 na 5ª posição. Mesma gramática, tom novo: as notas-guia continuam deslizando meio tom."],
+          lessons: [ Object.assign({}, JZF, { mode: "ct", prog: IIVIF([2, 2, 1], [2, 2, 4]), per: 2 }), Object.assign({}, JZF, { mode: "guide", prog: IIVIF([1, 1, 1], [2, 2, 4]), per: 1 }), Object.assign({}, JZF, { mode: "approach", approach: "mixed", prog: IIVIF([2, 2, 2], [2, 2, 4]), sub: "both" }) ] },
+        { id: "i9", title: ["Minor ii–V–i", "Moll-II–V–I", "II–V–I minore", "II–V–I mineur", "II–V–I menor"],
+          say: ["Bm7♭5 – E7 – Am7 in 5th position. Hear the G♯ in E7 pull toward A minor.", "Hm7♭5 – E7 – Am7 in der 5. Lage. Hör, wie das Gis im E7 nach a-Moll zieht.", "Bm7♭5 – E7 – Am7 in quinta posizione. Senti il Sol♯ di E7 che tira verso La minore.", "Bm7♭5 – E7 – Am7 en 5e position. Écoute le Sol♯ de E7 tirer vers La mineur.", "Bm7♭5 – E7 – Am7 na 5ª posição. Ouça o Sol♯ do E7 puxando para Lá menor."],
+          lessons: [ Object.assign({}, JZ, { posId: "m5", scale: AHARM, scalePcs: AHARM, tonicPc: 9, chordPcs: [9, 0, 4], mode: "ct", prog: MIIVI([2, 2, 1], [2, 2, 4]), per: 2 }), Object.assign({}, JZ, { posId: "m5", scale: AHARM, scalePcs: AHARM, tonicPc: 9, chordPcs: [9, 0, 4], mode: "guide", prog: MIIVI([1, 1, 1], [2, 2, 4]), per: 1 }) ] },
+        { id: "i10", title: ["Tritone substitution", "Tritonus-Substitution", "Sostituzione di tritono", "Substitution tritonique", "Substituição de trítono"],
+          say: ["Dm7 – D♭7 – Cmaj7: the V is swapped for the chord a tritone away. Same guide tones, a bass that slides chromatically.", "Dm7 – D♭7 – Cmaj7: die V wird durch den Akkord im Tritonusabstand ersetzt. Dieselben Guide Tones, ein Bass, der chromatisch rutscht.", "Dm7 – D♭7 – Cmaj7: il V è sostituito dall'accordo a un tritono. Stesse note guida, un basso che scende cromatico.", "Dm7 – D♭7 – Cmaj7 : le V est remplacé par l'accord à un triton. Mêmes notes guides, une basse qui glisse chromatiquement.", "Dm7 – D♭7 – Cmaj7: o V vira o acorde a um trítono de distância. Mesmas notas-guia, um baixo que desce cromático."],
+          lessons: [ Object.assign({}, JZ, { mode: "guide", prog: TSUB([1, 1, 1], [2, 2, 4]), per: 1 }), Object.assign({}, JZ, { mode: "ct", prog: TSUB([2, 2, 1], [2, 2, 4]), per: 2 }) ] }
+      ] },
+    { id: "w4", level: 2,
+      title: ["Beyond the key: atonal jazz", "Jenseits der Tonart: atonaler Jazz", "Oltre la tonalità: jazz atonale", "Au-delà de la tonalité : jazz atonal", "Além do tom: jazz atonal"],
+      desc: ["Chromatic lines, whole-tone, diminished and altered colours, fourths, playing outside, interval cells, twelve-tone rows and free phrases.", "Chromatische Linien, Ganzton-, verminderte und alterierte Farben, Quarten, Outside-Spiel, Intervallzellen, Zwölftonreihen und freie Phrasen.", "Linee cromatiche, colori esatonali, diminuiti e alterati, quarte, suonare fuori, cellule intervallari, serie dodecafoniche e frasi libere.", "Lignes chromatiques, couleurs par tons, diminuées et altérées, quartes, jeu outside, cellules d'intervalles, séries de douze sons et phrases libres.", "Linhas cromáticas, cores de tons inteiros, diminutas e alteradas, quartas, tocar fora, células de intervalos, séries dodecafônicas e frases livres."],
+      units: [
+        { id: "a1", title: ["Chromatic neighbours", "Chromatische Nachbarn", "Vicini cromatici", "Voisins chromatiques", "Vizinhos cromáticos"],
+          say: ["No key any more: every fret is allowed. Lines move by half steps, over a low tritone pedal.", "Keine Tonart mehr: jeder Bund ist erlaubt. Die Linien gehen in Halbtönen, über einem tiefen Tritonus-Orgelpunkt.", "Niente tonalità: ogni tasto è permesso. Le linee si muovono per semitoni, su un pedale di tritono.", "Plus de tonalité : chaque case est permise. Les lignes avancent par demi-tons, sur une pédale de triton grave.", "Sem tom: toda casa vale. As frases andam por meio tom, sobre um pedal grave de trítono."],
+          lessons: [ { posId: "c5", pool: poolFor(POS.c5.win, CHROM, [1, 2, 3]), scalePcs: CHROM, tonicPc: 4, chordPcs: CHROM, drone: [40, 46], len: [3, 4], leap: 1, start: "any", span: 6 }, { posId: "c5", pool: poolFor(POS.c5.win, CHROM, [1, 2, 3]), scalePcs: CHROM, tonicPc: 4, chordPcs: CHROM, drone: [40, 46], len: [5, 6], leap: 2, start: "any", rhythm: "mixed", span: 8, row: true } ] },
+        { id: "a2", title: ["Whole-tone", "Ganztonleiter", "Esatonale", "Par tons", "Tons inteiros"],
+          say: ["Six notes, all a whole step apart: no up, no down, a floating dream. Over G7♯5.", "Sechs Töne, alle im Ganztonabstand: kein Oben, kein Unten, ein schwebender Traum. Über G7♯5.", "Sei note, tutte a un tono: né su né giù, un sogno sospeso. Su G7♯5.", "Six notes, toutes à un ton : ni haut ni bas, un rêve flottant. Sur G7♯5.", "Seis notas, todas a um tom: sem cima nem baixo, um sonho flutuando. Sobre G7♯5."],
+          lessons: [ { posId: "c5", pool: poolFor(POS.c5.win, WT), scalePcs: WT, tonicPc: 7, chordPcs: [7, 11, 3, 5], drone: [43, 53], len: [4, 5], leap: 1, start: "tonic", span: 10 }, { posId: "c5", pool: poolFor(POS.c5.win, WT), scalePcs: WT, tonicPc: 7, chordPcs: [7, 11, 3, 5], drone: [43, 53], len: [5, 6], leap: 2, start: "any", rhythm: "mixed", span: 14 } ] },
+        { id: "a3", title: ["Diminished: half–whole", "Vermindert: Halbton–Ganzton", "Diminuita: semitono–tono", "Diminuée : demi-ton–ton", "Diminuta: semitom–tom"],
+          say: ["Eight notes, half step, whole step, half step… Over G7♭9 it sounds like a dark machine.", "Acht Töne, Halbton, Ganzton, Halbton… Über G7♭9 klingt sie wie eine dunkle Maschine.", "Otto note, semitono, tono, semitono… Su G7♭9 suona come una macchina scura.", "Huit notes, demi-ton, ton, demi-ton… Sur G7♭9 elle sonne comme une machine sombre.", "Oito notas, semitom, tom, semitom… Sobre G7♭9 soa como uma máquina escura."],
+          lessons: [ { posId: "c5", pool: poolFor(POS.c5.win, HW), scalePcs: HW, tonicPc: 7, chordPcs: [7, 11, 2, 5, 8], drone: [43, 53], len: [4, 5], leap: 1, start: "tonic", span: 10 }, { posId: "c5", pool: poolFor(POS.c5.win, HW), scalePcs: HW, tonicPc: 7, chordPcs: [7, 11, 2, 5, 8], drone: [43, 53], len: [6, 7], leap: 3, start: "any", rhythm: "mixed", span: 14 } ] },
+        { id: "a4", title: ["The altered dominant", "Der alterierte Dominantakkord", "La dominante alterata", "La dominante altérée", "A dominante alterada"],
+          say: ["G7alt: ♭9, ♯9, ♭5, ♯5. Every tension at once, then it all falls into C.", "G7alt: ♭9, ♯9, ♭5, ♯5. Alle Spannungen auf einmal, dann fällt alles nach C.", "G7alt: ♭9, ♯9, ♭5, ♯5. Tutte le tensioni insieme, poi tutto cade su Do.", "G7alt : ♭9, ♯9, ♭5, ♯5. Toutes les tensions à la fois, puis tout tombe sur Do.", "G7alt: ♭9, ♯9, ♭5, ♯5. Todas as tensões juntas, e aí tudo cai em Dó."],
+          lessons: [ Object.assign({}, JZ, { posId: "c5", scale: ALT, scalePcs: ALT, mode: "ct", prog: [{ name: "G7alt", beats: 4, n: 4 }, { name: "Cmaj7", beats: 4, n: 1 }], per: 4 }), { posId: "c5", pool: poolFor(POS.c5.win, ALT), scalePcs: ALT, tonicPc: 7, chordPcs: [7, 11, 5, 8, 3], drone: [43, 53], len: [5, 6], leap: 2, start: "any", rhythm: "mixed", span: 12 } ] },
+        { id: "a5", title: ["Stacked fourths", "Quartenschichtung", "Quarte sovrapposte", "Quartes empilées", "Quartas empilhadas"],
+          say: ["A – D – G – C – F – B♭: one fret per string, all in fourths. Modern, open, a little McCoy Tyner.", "A – D – G – C – F – B: ein Bund pro Saite, alles in Quarten. Modern, offen, ein bisschen McCoy Tyner.", "La – Re – Sol – Do – Fa – Si♭: un tasto per corda, tutto in quarte. Moderno, aperto, un po' McCoy Tyner.", "La – Ré – Sol – Do – Fa – Si♭ : une case par corde, tout en quartes. Moderne, ouvert, un peu McCoy Tyner.", "Lá – Ré – Sol – Dó – Fá – Si♭: uma casa por corda, tudo em quartas. Moderno, aberto, meio McCoy Tyner."],
+          lessons: [ { posId: "c5", pool: [45, 50, 55, 60, 65, 70], scalePcs: [9, 2, 7, 0, 5, 10], tonicPc: 9, chordPcs: [9, 2, 7], drone: [33, 45], len: [3, 4], leap: 1, start: "any", span: 26 }, { posId: "c5", pool: [45, 47, 50, 52, 55, 57, 60, 62, 65, 67, 70], scalePcs: [9, 11, 2, 4, 7, 0, 5, 10], tonicPc: 9, chordPcs: [9, 2, 7], drone: [33, 45], len: [4, 5], leap: 3, start: "any", rhythm: "mixed", span: 26 } ] },
+        { id: "a6", title: ["Playing outside", "Outside spielen", "Suonare fuori", "Jouer dehors", "Tocando fora"],
+          say: ["Side-slipping: A minor pentatonic, then the same shape one fret up, B♭ minor, against the A drone. Go out, come back.", "Side-Slipping: a-Moll-Pentatonik, dann dieselbe Form einen Bund höher, b-Moll, gegen den A-Grundton. Raus und wieder rein.", "Side-slipping: pentatonica di La minore, poi la stessa forma un tasto su, Si♭ minore, contro il bordone di La. Esci e rientra.", "Side-slipping : pentatonique de La mineur, puis la même forme une case plus haut, Si♭ mineur, contre le bourdon de La. Sors, puis reviens.", "Side-slipping: pentatônica de Lá menor, depois o mesmo desenho uma casa acima, Si♭ menor, contra o bordão de Lá. Sai e volta."],
+          lessons: [ { posId: "s1", pool: poolFor([6, 9], BBPEN), scalePcs: BBPEN, tonicPc: 10, chordPcs: [10, 1, 5], drone: [45, 52], len: [4, 5], leap: 2, start: "tonic", span: 10 }, { posId: "s12", pool: poolFor([5, 9], APENTA.concat(BBPEN)), scalePcs: APENTA.concat(BBPEN), tonicPc: 9, chordPcs: [9, 0, 4], drone: [45, 52], len: [6, 7], leap: 2, start: "tonic", end: "tonic", rhythm: "mixed", span: 12 } ] },
+        { id: "a7", title: ["Interval cells", "Intervallzellen", "Cellule intervallari", "Cellules d'intervalles", "Células de intervalos"],
+          say: ["The atonal toolkit: tritones, major 7ths and minor 9ths. Hear the two notes, then play them.", "Der atonale Werkzeugkasten: Tritoni, große Septimen und kleine Nonen. Hör die zwei Töne, dann spiel sie.", "Gli attrezzi dell'atonale: tritoni, settime maggiori e none minori. Ascolta le due note e suonale.", "La boîte à outils atonale : tritons, septièmes majeures et neuvièmes mineures. Écoute les deux notes, puis joue-les.", "A caixa de ferramentas atonal: trítonos, sétimas maiores e nonas menores. Ouça as duas notas e toque."],
+          lessons: [ { kind: "iv", posId: "c5", pool: poolFor(POS.c5.win, CHROM), ivs: [1, 6, 11], scalePcs: CHROM, tonicPc: 4, chordPcs: CHROM, drone: [], label: ["♭2 · tritone · maj 7", "♭2 · Tritonus · gr. 7", "♭2 · tritono · 7 magg.", "♭2 · triton · 7 maj.", "♭2 · trítono · 7M"] }, { kind: "iv", posId: "c5", pool: poolFor(POS.c5.win, CHROM), ivs: [6, 11, 13, 10], scalePcs: CHROM, tonicPc: 4, chordPcs: CHROM, drone: [], label: ["tritone · 7ths · ♭9", "Tritonus · Septimen · ♭9", "tritono · settime · ♭9", "triton · septièmes · ♭9", "trítono · sétimas · ♭9"] } ] },
+        { id: "a8", title: ["Twelve-tone rows", "Zwölftonreihen", "Serie dodecafoniche", "Séries dodécaphoniques", "Séries dodecafônicas"],
+          say: ["Schoenberg meets bebop: no note may come back until the others have sounded. Segments of a row, then whole phrases.", "Schönberg trifft Bebop: kein Ton kommt wieder, bevor die anderen erklungen sind. Erst Reihenstücke, dann ganze Phrasen.", "Schönberg incontra il bebop: nessuna nota ritorna prima che le altre abbiano suonato. Prima pezzi di serie, poi frasi intere.", "Schoenberg rencontre le bebop : aucune note ne revient avant que les autres n'aient sonné. D'abord des fragments de série, puis des phrases entières.", "Schoenberg encontra o bebop: nenhuma nota volta antes das outras soarem. Primeiro pedaços de série, depois frases inteiras."],
+          lessons: [ { posId: "c5", pool: poolFor(POS.c5.win, CHROM), scalePcs: CHROM, tonicPc: 4, chordPcs: CHROM, drone: [], len: [4, 4], leap: 4, start: "any", span: 12, row: true, label: ["Rows of 4", "Reihen zu 4", "Serie da 4", "Séries de 4", "Séries de 4"] }, { posId: "c5", pool: poolFor(POS.c5.win, CHROM), scalePcs: CHROM, tonicPc: 4, chordPcs: CHROM, drone: [], len: [6, 6], leap: 5, start: "any", span: 15, row: true, label: ["Rows of 6", "Reihen zu 6", "Serie da 6", "Séries de 6", "Séries de 6"] }, { posId: "c5", pool: poolFor(POS.c5.win, CHROM), scalePcs: CHROM, tonicPc: 4, chordPcs: CHROM, drone: [], len: [7, 8], leap: 5, start: "any", rhythm: "mixed", span: 17, row: true, label: ["Free phrases", "Freie Phrasen", "Frasi libere", "Phrases libres", "Frases livres"] } ] },
+        { id: "a9", title: ["Hexatonic & symmetric", "Hexatonik & symmetrisch", "Esatonica e simmetrica", "Hexatonique et symétrique", "Hexatônica e simétrica"],
+          say: ["The augmented scale: C, E♭, E, G, A♭, B. Two triads a major third apart, a sound from Coltrane and Messiaen.", "Die übermäßige Skala: C, Es, E, G, As, H. Zwei Dreiklänge im Großterzabstand, ein Klang von Coltrane und Messiaen.", "La scala aumentata: Do, Mi♭, Mi, Sol, La♭, Si. Due triadi a distanza di terza maggiore, un suono di Coltrane e Messiaen.", "La gamme augmentée : Do, Mi♭, Mi, Sol, La♭, Si. Deux triades à une tierce majeure, un son de Coltrane et Messiaen.", "A escala aumentada: Dó, Mi♭, Mi, Sol, Lá♭, Si. Duas tríades a uma terça maior, um som de Coltrane e Messiaen."],
+          lessons: [ { posId: "c5", pool: poolFor(POS.c5.win, AUG), scalePcs: AUG, tonicPc: 0, chordPcs: [0, 4, 7, 11], drone: [36, 47], len: [4, 5], leap: 2, start: "tonic", span: 12 }, { posId: "c5", pool: poolFor(POS.c5.win, AUG), scalePcs: AUG, tonicPc: 0, chordPcs: [0, 4, 7, 11], drone: [36, 47], len: [6, 7], leap: 3, start: "any", rhythm: "mixed", span: 16 } ] },
+        { id: "a10", title: ["Free: no key, no rules", "Frei: keine Tonart, keine Regeln", "Libero: niente tonalità, niente regole", "Libre : ni tonalité ni règles", "Livre: sem tom, sem regras"],
+          say: ["Long atonal phrases in any rhythm, as in free jazz. Trust the ear, not the shape.", "Lange atonale Phrasen in jedem Rhythmus, wie im Free Jazz. Vertrau dem Ohr, nicht der Form.", "Lunghe frasi atonali in qualsiasi ritmo, come nel free jazz. Fidati dell'orecchio, non della forma.", "De longues phrases atonales dans tous les rythmes, comme dans le free jazz. Fais confiance à l'oreille, pas à la forme.", "Frases atonais longas em qualquer ritmo, como no free jazz. Confie no ouvido, não no desenho."],
+          lessons: [ { posId: "c5", pool: poolFor(POS.c5.win, CHROM), scalePcs: CHROM, tonicPc: 4, chordPcs: CHROM, drone: [], len: [7, 9], leap: 6, start: "any", rhythm: "mixed", span: 22, label: ["Free lines", "Freie Linien", "Linee libere", "Lignes libres", "Frases livres"] } ] }
       ] }
   ];
 
@@ -3192,9 +3190,9 @@ const T = {
   lvl0: ["Beginner", "Einsteiger", "Principiante", "Débutant", "Iniciante"],
   lvl1: ["Intermediate", "Fortgeschritten", "Intermedio", "Intermédiaire", "Intermediário"],
   lvl2: ["Advanced", "Erfahren", "Avanzato", "Avancé", "Avançado"],
-  lvlD0: ["I'm starting out. We begin with the notes in open position.", "Ich fange an. Wir beginnen mit den Tönen in der 1. Lage.", "Comincio ora. Partiamo dalle note in prima posizione.", "Je débute. On commence par les notes en première position.", "Estou começando. Começamos pelas notas da primeira posição."],
-  lvlD1: ["I know some chords and scales. We start with the five pentatonic shapes.", "Ich kenne ein paar Akkorde und Tonleitern. Wir starten mit den fünf Pentatonik-Shapes.", "Conosco qualche accordo e scala. Partiamo dai cinque shape della pentatonica.", "Je connais quelques accords et gammes. On commence par les cinq positions de la pentatonique.", "Conheço alguns acordes e escalas. Começamos pelos cinco shapes da pentatônica."],
-  lvlD2: ["I already improvise. We start with arpeggios and ii–V–I.", "Ich improvisiere schon. Wir starten mit Arpeggien und II–V–I.", "Improvviso già. Partiamo da arpeggi e II–V–I.", "J'improvise déjà. On commence par les arpèges et le II–V–I.", "Já improviso. Começamos por arpejos e II–V–I."],
+  lvlD0: ["I play some chords. We start with three notes of the minor pentatonic and build the five shapes and the blues.", "Ich spiele ein paar Akkorde. Wir beginnen mit drei Tönen der Moll-Pentatonik und bauen die fünf Shapes und den Blues.", "Suono qualche accordo. Partiamo da tre note della pentatonica minore e costruiamo i cinque shape e il blues.", "Je joue quelques accords. On commence par trois notes de la pentatonique mineure, puis les cinq positions et le blues.", "Toco alguns acordes. Começamos com três notas da pentatônica menor e montamos os cinco shapes e o blues."],
+  lvlD1: ["I know the pentatonic. We play over chords: arpeggios, guide tones and ii–V–I.", "Ich kenne die Pentatonik. Wir spielen über Akkorde: Arpeggien, Guide Tones und II–V–I.", "Conosco la pentatonica. Suoniamo sugli accordi: arpeggi, note guida e II–V–I.", "Je connais la pentatonique. On joue sur les accords : arpèges, notes guides et II–V–I.", "Já sei a pentatônica. Tocamos sobre acordes: arpejos, notas-guia e II–V–I."],
+  lvlD2: ["I already play the changes. We leave the key: chromatic, symmetric scales, twelve-tone rows and free jazz.", "Ich spiele schon über Akkorde. Wir verlassen die Tonart: chromatisch, symmetrische Skalen, Zwölftonreihen und Free Jazz.", "Suono già sugli accordi. Usciamo dalla tonalità: cromatismo, scale simmetriche, serie dodecafoniche e free jazz.", "Je joue déjà sur les accords. On quitte la tonalité : chromatisme, gammes symétriques, séries de douze sons et free jazz.", "Já toco sobre a harmonia. Saímos do tom: cromatismo, escalas simétricas, séries dodecafônicas e free jazz."],
   /* intro story */
   i1t: ["Meet Vamp", "Das ist Vamp", "Ecco Vamp", "Voici Vamp", "Esta é a Vamp"],
   i1x: ["Vamp is a capybara, the most relaxed animal on the planet. Birds sit on her head, monkeys nap on her back, and even crocodiles ask her for relaxation tips.",
@@ -3582,15 +3580,15 @@ function instSvg(kind) {
 function miniNeck(wi) {   // player's view: 6th string on top
   const W = 230, H = 70, n = 13, x0 = 6, x1 = W - 4, cw = (x1 - x0) / (n + 1), Y = s => 9 + (6 - s) * 10.4, cx = f => x0 + (f + 0.5) * cw;
   let g = `<rect x="${x0 + cw - 2}" y="3" width="${x1 - x0 - cw + 2}" height="64" rx="4" fill="#4a2a1d"/>`;
-  if (wi === 1) [[0, 3], [2, 5], [5, 8], [7, 10], [9, 13]].forEach(([a, b], i) => { g += `<rect x="${x0 + a * cw + 2}" y="${3 + (i % 2) * 2}" width="${(b - a + 1) * cw - 4}" height="60" rx="5" fill="${["#f2c14e", "#ff8a12", "#21a058", "#2b9fd4", "#e5484d"][i]}" fill-opacity=".28"/>`; });
+  if (wi === 0) [[0, 3], [2, 5], [5, 8], [7, 10], [9, 13]].forEach(([a, b], i) => { g += `<rect x="${x0 + a * cw + 2}" y="${3 + (i % 2) * 2}" width="${(b - a + 1) * cw - 4}" height="60" rx="5" fill="${["#f2c14e", "#ff8a12", "#21a058", "#2b9fd4", "#e5484d"][i]}" fill-opacity=".28"/>`; });
   for (let f = 1; f <= n; f++) g += `<line x1="${x0 + f * cw}" x2="${x0 + f * cw}" y1="3" y2="67" stroke="${f === 1 ? "#efe6d6" : "#b9b0a6"}" stroke-width="${f === 1 ? 3 : 1.2}"/>`;
   for (let s = 1; s <= 6; s++) g += `<line x1="${x0}" x2="${x1}" y1="${Y(s)}" y2="${Y(s)}" stroke="#e8e2da" stroke-width="${0.6 + s * .22}"/>`;
   const dot = (s, f, fill, r) => g += `<circle cx="${cx(f)}" cy="${Y(s)}" r="${r || 3.4}" fill="${fill}" stroke="#2c1711" stroke-width=".8"/>`;
   for (let s = 1; s <= 6; s++) for (let f = 0; f <= n; f++) {
     const m = C.OPEN[s] + f, p = C.pc(m);
-    if (wi === 0 && f <= 3 && C.CMAJ.includes(p)) dot(s, f, "#ff8a12");
-    if (wi === 1 && C.APENTA.includes(p)) dot(s, f, p === 9 ? "#ff8a12" : "#fff6e6", 3);
-    if (wi === 2 && f >= 7 && f <= 10 && C.CMAJ.includes(p)) dot(s, f, [0, 4, 7, 11].includes(p) ? "#ff8a12" : "#fff6e6", [0, 4, 7, 11].includes(p) ? 3.6 : 2.6);
+    if (wi === 0 && C.APENTA.includes(p)) dot(s, f, p === 9 ? "#ff8a12" : "#fff6e6", 3);
+    if (wi === 2 && f >= 5 && f <= 9) dot(s, f, ["#ff6a4d", "#ffc548", "#45d6c8", "#a78bfa"][(s * 7 + f * 5) % 4], 1.4 + ((s * 13 + f * 7) % 5) * .55);
+    if (wi === 1 && f >= 7 && f <= 10 && C.CMAJ.includes(p)) dot(s, f, [0, 4, 7, 11].includes(p) ? "#ff8a12" : "#fff6e6", [0, 4, 7, 11].includes(p) ? 3.6 : 2.6);
   }
   return `<svg viewBox="0 0 ${W} ${H}" class="mini" aria-hidden="true">${P.settings.lefty ? `<g transform="translate(${W},0) scale(-1,1)">${g}</g>` : g}</svg>`;
 }
@@ -4063,6 +4061,7 @@ function weakList() {
 function lessonLabel(l) {
   if (l.bookL) return l.kind === "song" ? (P.book.done[l.bookL.id] ? L10(C.SONGS[l.song].title) : t("mystery")) : l.bookL.t;
   if (l.kind === "song") return P.done[l.id] ? L10(C.SONGS[l.song].title) : t("mystery");
+  if (l.label && l.kind !== "iv") return L10(l.label);
   if (l.id === "practice") return t("practiceTitle");
   if (l.kind === "iv") return L10(l.label);
   if (l.kind === "read") return l.rhythm === "mixed" ? t("withRhythm") : (l.focus || []).map(nn).join(" · ");
@@ -4168,7 +4167,7 @@ function renderSetup() {
   screen = "setup";
   const inst = setupInst;
   const ib = (k, ttl, sub) => `<button class="ibtn" data-act="inst" data-i="${k}" aria-pressed="${inst === k}">${instSvg(k)}<span><b>${t(ttl)}</b>${t(sub)}</span></button>`;
-  const levels = false ? `<div class="bb" style="justify-content:center;margin-top:18px"><button class="btn" data-act="level" data-w="0">${t("letsgo")}</button></div>` : inst ? `<h2 class="q">${t("levelQ")}</h2><div class="cards">${WORLDS.filter(w => !BETA || w.units[0].first < BETA_N).map((w, wi) => `<div class="scard w${wi}"><span class="lvl" style="align-self:flex-start;background:var(--a${wi + 1})">${t("lvl" + (wi + 1))}</span>${miniNeck(wi)}<h3>${esc(L10(w.title))}</h3><p>${t("lvlD" + (wi + 1))}</p><button class="btn" data-act="level" data-w="${wi}">${t("lvl" + (wi + 1))}</button></div>`).join("")}</div>` : "";
+  const levels = false ? `<div class="bb" style="justify-content:center;margin-top:18px"><button class="btn" data-act="level" data-w="0">${t("letsgo")}</button></div>` : inst ? `<h2 class="q">${t("levelQ")}</h2><div class="cards">${WORLDS.filter(w => !BETA || w.units[0].first < BETA_N).map((w, wi) => `<div class="scard w${wi}"><span class="lvl" style="align-self:flex-start;background:var(--a${wi + 1})">${t("lvl" + wi)}</span>${miniNeck(wi)}<h3>${esc(L10(w.title))}</h3><p>${t("lvlD" + wi)}</p><button class="btn" data-act="level" data-w="${wi}">${t("lvl" + wi)}</button></div>`).join("")}</div>` : "";
   app.innerHTML = `<header class="hero"><div class="hin" style="display:block">${topline(false)}</div></header>
   <main class="start setup"><div class="capyrow"><svg viewBox="0 0 160 120" aria-hidden="true">${capyG(inst ? "happy" : "neutral")}</svg><div class="bubble l"><h3>${t("instQ")}</h3></div></div>
   <div class="choice">${ib("nylon", "inst_nylon", "inst_nylonS")}${ib("electric", "inst_electric", "inst_electricS")}</div>
@@ -4278,7 +4277,7 @@ function renderHome() {
   if (tr === "ear") {
     const weak = weakList();
     body += `<section class="weak"><div class="card"><div><h3>${t("weakTitle")}</h3>${weak.length ? `<div class="tags">${weak.map(w => `<span>${esc(C.ivName(w.iv, P.settings.lang))} · <b>${Math.round(w.rate * 100)}%</b></span>`).join("")}</div>` : `<p>${t("weakEmpty")}</p>`}</div>${weak.length ? `<button class="btn" data-act="practice">${t("practice")}</button>` : ""}</div></section>`;
-    body += WORLDS.filter(w => !BETA || w.units[0].first < BETA_N).map((w, wi) => `<section class="world w${wi}"><div class="win"><div class="whead"><div><span class="lvl">${t("lvl" + (w.level + 1))}</span><h2>${esc(L10(w.title))}</h2><p>${esc(L10(w.desc))}</p></div>${miniNeck(wi)}</div>${w.units.filter(u => inBeta(u.first)).map((u, k) => unitHtml(u, k, "ear")).join("")}</div></section>`).join("");
+    body += WORLDS.filter(w => !BETA || w.units[0].first < BETA_N).map((w, wi) => `<section class="world w${wi}"><div class="win"><div class="whead"><div><span class="lvl">${t("lvl" + w.level)}</span><h2>${esc(L10(w.title))}</h2><p>${esc(L10(w.desc))}</p></div>${miniNeck(wi)}</div>${w.units.filter(u => inBeta(u.first)).map((u, k) => unitHtml(u, k, "ear")).join("")}</div></section>`).join("");
   } else {
     const w = C.RWORLD;
     body += `<section class="world rd"><div class="win"><div class="whead"><div><span class="lvl">♪</span><h2>${esc(L10(w.title))}</h2><p>${esc(L10(w.desc))}</p></div>${staffSvg([55, 57, 59, 60, 62], [1, 1, 1, 1, 2], {})}</div>${w.units.filter(u => inBeta(u.first)).map((u, k) => unitHtml(u, k, "read")).join("")}</div></section>`;
@@ -6481,6 +6480,7 @@ async function micAsk() {
   if (ok && typeof screen !== "undefined" && (screen === "fly" || screen === "race")) { if (screen === "fly" && FG) flyStart(FG.i); else if (screen === "race" && RG) raceStart(RG.i); }
 }
 function bkHome() {
+  return renderHome();   // Vamp has no book: home is the map of the three levels
   Voice.stop(); screen = "bkhome"; L = null; nav("bkhome");
   const ni = bkNextIdx(), nl = BK_LESSONS[ni];
   const bubble = nl ? `<p class="kick">Chapter ${nl.chap.n} · ${esc(bkPlaceName(nl.chap))}</p><h3>${esc(bkTitle(nl))}</h3><div class="bb"><button class="btn" data-act="bkopen" data-id="${nl.id}">${P.book.last ? "Continue" : "Start"} ▶</button></div>` : `<h3>You finished the book!</h3><p class="say">Play your favourite pieces again, and ask your teacher what comes next.</p>`;

@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(location.protocol==="http:"&&/(^|\.)lu-cas\.org$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>
+<script>try{var pf=sessionStorage.getItem("pv-from");if(pf){sessionStorage.removeItem("pv-from");var po=document.createElement("div");po.style.cssText="position:fixed;inset:0;z-index:99999;pointer-events:none;background:"+pf+";transition:opacity .9s ease";document.documentElement.appendChild(po);var pg=function(){po.style.opacity="0";setTimeout(function(){po.remove()},1000)};addEventListener("load",function(){setTimeout(pg,120)});setTimeout(pg,3500)}}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Primavista · sight-reading with an orchestra</title>
+<meta name="description" content="Primavista: sight-reading for classical guitar. You are the soloist, the orchestra does not wait. By Lucas Correia Lima.">
+<meta property="og:title" content="Primavista · sight-reading with an orchestra"><meta property="og:image" content="https://lu-cas.org/primavista/og.png">
+<meta property="og:description" content="Sight-reading for classical guitar: you are the soloist, the orchestra does not wait.">
+<meta name="theme-color" content="#f5c518">
+<link rel="icon" href="/primavista/icon.svg?v=5" type="image/svg+xml"><link rel="apple-touch-icon" href="/primavista/icon-180.png?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..800;1,62..125,300..800&family=Chivo+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE erudite but playful: a concert programme that winks; you are the soloist and the orchestra does not wait
+   COLOUR concert-hall gold (yellow) and ink black; the score is always cream paper; dark mode = the hall with the lights down
+   TYPE Archivo (wide for titles, like an engraved title page) and Chivo Mono for markings, as on lu-cas.org */
+:root{color-scheme:light dark;
+--gold:#f5c518;--gold2:#e0a800;--ink:#17140d;--paper:#fffaf0;--paperInk:#17140d;--velvet:#8e1b2a;--ok:#1f8f4e;--bad:#c8323c;
+--bg:light-dark(#f5c518,#14110a);--fg:light-dark(#17140d,#f6ecd0);--card:light-dark(#fff3c4,#221c0e);--card2:light-dark(#ffe98a,#2c2512);
+--line:light-dark(rgba(23,20,13,.18),rgba(246,236,208,.16));--soft:light-dark(rgba(23,20,13,.68),rgba(246,236,208,.66));--accent:light-dark(#17140d,#f5c518);--accentInk:light-dark(#f5c518,#17140d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 Archivo,system-ui,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.mono{font-family:"Chivo Mono",ui-monospace,monospace;letter-spacing:.04em}
+.wrap{max-width:1120px;margin:0 auto;padding:18px clamp(14px,3vw,28px) 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left}
+.brand svg{width:46px;height:46px;flex:none}
+.brand b{display:block;font-weight:700;font-stretch:125%;font-size:26px;letter-spacing:-.01em;line-height:1}
+.brand small{display:block;font:400 11px "Chivo Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--fg);background:transparent;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;text-decoration:none;min-height:38px}
+.pill.solid{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
+.beta{font:500 11px "Chivo Mono",monospace;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--fg);border-radius:999px;padding:2px 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;border:0;padding:0 24px;font-weight:700;font-size:16px;background:var(--accent);color:var(--accentInk);text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 2px var(--fg)}
+.btn.big{min-height:58px;font-size:19px;padding:0 32px}
+.btn[disabled]{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--velvet);outline-offset:3px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(18px,4vw,48px);align-items:center;padding:clamp(22px,5vh,54px) 0 clamp(18px,4vh,40px)}
+.hero h1{font-weight:800;font-stretch:125%;font-size:clamp(44px,7.4vw,96px);line-height:.92;letter-spacing:-.035em;margin:0 0 18px}
+.hero h1 i{font-weight:300;font-stretch:90%}
+.hero p{font-size:clamp(16px,1.6vw,19px);max-width:560px;margin:0 0 12px}
+.hero .k{font:400 12px "Chivo Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.rank{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:22px;padding:14px 18px;margin-top:16px;max-width:520px}
+.rank .medal{width:54px;height:54px;flex:none}
+.rank b{display:block;font-weight:700;font-stretch:115%;font-size:19px}
+.rank small{color:var(--soft);font-size:13.5px}
+.rank .bar{height:6px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.rank .bar i{display:block;height:100%;background:var(--fg)}
+.stage{position:relative;aspect-ratio:1.15;border-radius:28px;overflow:hidden;background:var(--velvet)}
+.stage svg{width:100%;height:100%;display:block}
+/* levels */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.tabs button{border:2px solid var(--fg);background:transparent;border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
+.lvlintro{max-width:760px;margin:0 0 18px;color:var(--soft)}
+.prog{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.piece{position:relative;text-align:left;border:0;border-radius:22px;background:var(--card);padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;min-height:200px;transition:transform .2s}
+.piece:hover{transform:translateY(-3px)}
+.piece .no{font:400 12px "Chivo Mono",monospace;letter-spacing:.12em;color:var(--soft)}
+.piece h3{margin:0;font-weight:700;font-stretch:112%;font-size:22px;line-height:1.05}
+.piece .by{font-style:italic;color:var(--soft);font-size:14px}
+.piece .meta{font:400 12px "Chivo Mono",monospace;color:var(--soft);margin-top:auto}
+.piece .stars{font-size:20px;letter-spacing:3px}
+.piece.locked{opacity:.55}
+.piece .lock{position:absolute;right:14px;top:14px;font-size:18px}
+.card{background:var(--card);border-radius:22px;padding:18px 20px}
+.note{color:var(--soft);font-size:14px}
+.members{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px;background:var(--fg);color:var(--bg);border-radius:22px;padding:18px 22px}
+.members .btn{background:var(--bg);color:var(--fg)}
+/* performance */
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.paper{background:var(--paper);color:var(--paperInk);border-radius:6px;padding:clamp(14px,3vw,34px) clamp(10px,3vw,36px) clamp(16px,3vw,30px);box-shadow:0 30px 60px -36px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.06);position:relative}
+.paper .ttl{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px;margin-bottom:6px}
+.paper .ttl h2{margin:0;text-align:center;font-weight:700;font-stretch:118%;font-size:clamp(20px,3vw,30px);line-height:1.05}
+.paper .ttl .l{font:400 11px "Chivo Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.paper .ttl .r{font-style:italic;text-align:right;font-size:13.5px}
+.paper .tempo{font-weight:700;font-style:italic;font-size:15px;margin:4px 0 0}
+#score svg{display:block;width:100%;height:auto;overflow:visible}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 4px}
+.ctl .grow{flex:1}
+.tempoctl{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--fg);border-radius:999px;padding:3px}
+.tempoctl button{width:36px;height:36px;border-radius:50%;border:0;background:transparent;font-size:20px;font-weight:700}
+.tempoctl span{min-width:74px;text-align:center;font:500 13px "Chivo Mono",monospace}
+.status{min-height:58px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:clamp(17px,2.2vw,22px);font-stretch:110%;margin:12px 0 6px}
+.beats{display:flex;gap:8px}.beats i{width:14px;height:14px;border-radius:50%;border:2px solid var(--fg);display:block}.beats i.on{background:var(--fg)}
+.micdot{width:12px;height:12px;border-radius:50%;background:var(--line);display:inline-block;flex:none}
+.micdot.live{background:#1fbf5a;box-shadow:0 0 0 0 rgba(31,191,90,.6);animation:pulse 1.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,191,90,0)}100%{box-shadow:0 0 0 0 rgba(31,191,90,0)}}
+.heard{font:500 13px "Chivo Mono",monospace;color:var(--soft)}
+.result{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:18px 26px;align-items:center;background:var(--card);border-radius:24px;padding:20px 22px}
+.result .pct{font-weight:800;font-stretch:125%;font-size:clamp(40px,6vw,64px);line-height:.9}
+.result .stars{font-size:34px;letter-spacing:6px}
+.result h3{margin:0 0 4px;font-size:22px;font-stretch:112%}
+.result p{margin:0;color:var(--soft)}
+.result .acts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.meter{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;background:var(--fg);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.self{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.checklist li{background:var(--card);border-radius:14px;padding:9px 12px;font-size:14px}
+.checklist b{display:block;font:500 11px "Chivo Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+/* flowers */
+.flower{position:fixed;top:-60px;z-index:50;pointer-events:none;font-size:34px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+/* modal */
+.modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .box{background:var(--bg);color:var(--fg);border-radius:26px;padding:22px 24px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.modal h2{margin:0 0 12px;font-stretch:118%}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row select{font:inherit;padding:6px 10px;border-radius:10px;border:1.5px solid var(--fg);background:var(--card);color:var(--fg)}
+.seg{display:inline-flex;border:1.5px solid var(--fg);border-radius:999px;overflow:hidden}.seg button{border:0;background:transparent;padding:6px 11px;white-space:nowrap;font-weight:600;font-size:14px}.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.welcome{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.welcome .piece{min-height:0}
+.foot{margin-top:40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+#score .ev.hit{color:var(--ok)}#score .ev.miss{color:var(--bad)}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.stage{aspect-ratio:1.6}.welcome{grid-template-columns:1fr}.paper .ttl{grid-template-columns:1fr}.paper .ttl h2,.paper .ttl .r{text-align:left}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+"use strict";
+/* =====================================================================
+   Primavista · sight-reading for classical guitar, with an orchestra
+   lu-cas.org/primavista · Lucas Correia Lima da Silva
+   ===================================================================== */
+const BETA = /*BETA*/true, BETA_N = 3, MAIL = "info@lu-cas.org";
+const LANGS = ["en", "de", "it", "fr", "pt"], LANG_NAMES = ["English", "Deutsch", "Italiano", "Français", "Português"];
+const KEY = "primavista-v1";
+const DEF = { lang: null, theme: "auto", mic: true, study: 10, tempo: 100, names: false, metro: false, stars: {}, plays: 0, onboarded: false, level: 0, vol: .8 };
+let S;
+try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = Object.assign({}, DEF); }
+if (!S.lang) { const n = (navigator.language || "en").slice(0, 2).toLowerCase(); S.lang = LANGS.includes(n) ? n : "en"; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+const li = () => Math.max(0, LANGS.indexOf(S.lang));
+const L10 = a => typeof a === "string" ? a : (a[li()] || a[0]);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = id => document.getElementById(id);
+const app = $("app");
+const rnd = Math.random, pickR = a => a[Math.floor(rnd() * a.length)];
+function wpick(opts) { let tot = 0; for (const o of opts) tot += o[1]; if (tot <= 0) return null; let r = rnd() * tot; for (const o of opts) { r -= o[1]; if (r <= 0) return o[0]; } return opts[opts.length - 1][0]; }
+function applyTheme() { if (S.theme === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = S.theme; document.documentElement.lang = S.lang; }
+applyTheme();
+
+/* ---------------- words ---------------- */
+const T = {
+  tag: ["sight-reading · classical guitar", "Vom-Blatt-Spiel · klassische Gitarre", "lettura a prima vista · chitarra classica", "déchiffrage · guitare classique", "leitura à primeira vista · violão clássico"],
+  h1: ["You are the soloist. <i>The orchestra does not wait.</i>", "Du bist der Solist. <i>Das Orchester wartet nicht.</i>", "Il solista sei tu. <i>L'orchestra non aspetta.</i>", "Le soliste, c'est toi. <i>L'orchestre n'attend pas.</i>", "O solista é você. <i>A orquestra não espera.</i>"],
+  lead: ["A new page every time, never seen before. Study it for a few seconds, the orchestra counts in, and you read your part live, at tempo, like a concerto soloist. Primavista listens and marks every note.",
+         "Jedes Mal eine neue, nie gesehene Seite. Ein paar Sekunden anschauen, das Orchester zählt ein, und du liest deine Stimme live im Tempo, wie ein Solist im Konzert. Primavista hört zu und markiert jeden Ton.",
+         "Ogni volta una pagina nuova, mai vista. La studi per qualche secondo, l'orchestra attacca e tu leggi la tua parte dal vivo, a tempo, come un solista in concerto. Primavista ascolta e segna ogni nota.",
+         "À chaque fois une page nouvelle, jamais vue. Tu l'étudies quelques secondes, l'orchestre compte, et tu lis ta partie en direct, en mesure, comme un soliste de concerto. Primavista écoute et note chaque son.",
+         "A cada vez uma página nova, nunca vista. Você estuda por alguns segundos, a orquestra conta e você lê sua parte ao vivo, no andamento, como solista de concerto. O Primavista escuta e marca cada nota."],
+  start: ["Choose your level", "Wähle dein Niveau", "Scegli il tuo livello", "Choisis ton niveau", "Escolha seu nível"],
+  lv0: ["Beginner", "Einsteiger", "Principiante", "Débutant", "Iniciante"],
+  lv1: ["Intermediate", "Mittelstufe", "Intermedio", "Intermédiaire", "Intermediário"],
+  lv2: ["Advanced", "Fortgeschritten", "Avanzato", "Avancé", "Avançado"],
+  lvd0: ["Melodies in first position, from the open strings up to the E on the 12th fret of the first string.", "Melodien in der 1. Lage, von den Leersaiten bis zum E im 12. Bund der ersten Saite.", "Melodie in prima posizione, dalle corde a vuoto fino al Mi al 12° tasto della prima corda.", "Des mélodies en première position, des cordes à vide jusqu'au Mi de la 12e case de la première corde.", "Melodias na primeira posição, das cordas soltas até o Mi na casa 12 da primeira corda."],
+  lvd1: ["Bass and melody, chords, polyphony and higher positions (V, VII, IX), with syncopations and 6/8.", "Bass und Melodie, Akkorde, Mehrstimmigkeit und höhere Lagen (V, VII, IX), mit Synkopen und 6/8.", "Basso e melodia, accordi, polifonia e posizioni più alte (V, VII, IX), con sincopi e 6/8.", "Basse et mélodie, accords, polyphonie et positions hautes (V, VII, IX), avec syncopes et 6/8.", "Baixo e melodia, acordes, polifonia e posições mais altas (V, VII, IX), com síncopes e 6/8."],
+  lvd2: ["Twelve-tone rows, exotic scales, complex chords, 5/8 and 7/8, and a cadenza for the virtuoso.", "Zwölftonreihen, exotische Skalen, komplexe Akkorde, 5/8 und 7/8 und eine Kadenz für Virtuosen.", "Serie dodecafoniche, scale esotiche, accordi complessi, 5/8 e 7/8 e una cadenza per il virtuoso.", "Séries dodécaphoniques, gammes exotiques, accords complexes, 5/8 et 7/8 et une cadence pour le virtuose.", "Dodecafonismo, escalas exóticas, acordes complexos, 5/8 e 7/8 e uma cadência para o virtuoso."],
+  prog: ["Tonight's programme", "Das heutige Programm", "Il programma di stasera", "Le programme de ce soir", "O programa desta noite"],
+  after: ["after", "nach", "da", "d'après", "a partir de"],
+  solo: ["Solo guitar", "Gitarre solo", "Chitarra solista", "Guitare solo", "Violão solista"],
+  back: ["Programme", "Programm", "Programma", "Programme", "Programa"],
+  play: ["Take the stage", "Auf die Bühne", "Sul palco", "En scène", "Subir ao palco"],
+  ready: ["I'm ready", "Ich bin bereit", "Sono pronto", "Je suis prêt", "Estou pronto"],
+  stop: ["Stop", "Stopp", "Stop", "Stop", "Parar"],
+  study: ["Study the page", "Schau dir die Seite an", "Studia la pagina", "Étudie la page", "Estude a página"],
+  look: ["Before you play, look for:", "Bevor du spielst, schau nach:", "Prima di suonare, cerca:", "Avant de jouer, repère :", "Antes de tocar, procure:"],
+  ck_key: ["Key", "Tonart", "Tonalità", "Tonalité", "Tonalidade"],
+  ck_meter: ["Time signature", "Taktart", "Tempo", "Mesure", "Compasso"],
+  ck_range: ["Lowest · highest", "Tiefster · höchster", "Più grave · più acuta", "Plus grave · plus aiguë", "Mais grave · mais aguda"],
+  ck_rhythm: ["Shortest note", "Kürzester Wert", "Valore più breve", "Valeur la plus courte", "Figura mais curta"],
+  ck_pos: ["Position", "Lage", "Posizione", "Position", "Posição"],
+  none: ["none", "keine", "nessuna", "aucune", "nenhuma"],
+  tutti: ["Tutti: the orchestra opens…", "Tutti: das Orchester beginnt…", "Tutti: attacca l'orchestra…", "Tutti : l'orchestre commence…", "Tutti: a orquestra abre…"],
+  count: ["Count-in…", "Einzählen…", "Conto d'attacco…", "Décompte…", "Contagem…"],
+  yours: ["Solo! Read and play.", "Solo! Lies und spiel.", "Solo! Leggi e suona.", "Solo ! Lis et joue.", "Solo! Leia e toque."],
+  fine: ["Fine.", "Fine.", "Fine.", "Fine.", "Fine."],
+  newpage: ["Bis! A new page", "Zugabe! Neue Seite", "Bis! Pagina nuova", "Bis ! Nouvelle page", "Bis! Página nova"],
+  again: ["Same page again", "Dieselbe Seite nochmal", "Stessa pagina", "Même page", "Mesma página de novo"],
+  hear: ["Hear the solo", "Solo anhören", "Ascolta l'assolo", "Écouter le solo", "Ouvir o solo"],
+  tempo: ["Tempo", "Tempo", "Tempo", "Tempo", "Andamento"],
+  settings: ["Settings", "Einstellungen", "Impostazioni", "Réglages", "Ajustes"],
+  close: ["Close", "Schliessen", "Chiudi", "Fermer", "Fechar"],
+  lang: ["Language", "Sprache", "Lingua", "Langue", "Idioma"],
+  theme: ["Theme", "Darstellung", "Tema", "Thème", "Tema"],
+  th_auto: ["Auto", "Auto", "Auto", "Auto", "Auto"], th_light: ["Gold", "Gold", "Oro", "Or", "Ouro"], th_dark: ["Dark hall", "Dunkler Saal", "Sala buia", "Salle sombre", "Sala escura"],
+  micset: ["Listen with the microphone", "Mit dem Mikrofon zuhören", "Ascolta col microfono", "Écouter au micro", "Ouvir pelo microfone"],
+  studyset: ["Time to study the page", "Zeit zum Anschauen", "Tempo per studiare", "Temps pour étudier", "Tempo para estudar"],
+  namesset: ["Note names under the notes (beginner aid)", "Notennamen unter den Noten (Hilfe)", "Nomi delle note sotto (aiuto)", "Noms des notes dessous (aide)", "Nomes das notas embaixo (ajuda)"],
+  metroset: ["Metronome during the solo", "Metronom während des Solos", "Metronomo durante l'assolo", "Métronome pendant le solo", "Metrônomo durante o solo"],
+  volset: ["Orchestra volume", "Lautstärke Orchester", "Volume orchestra", "Volume de l'orchestre", "Volume da orquestra"],
+  sec: ["s", "s", "s", "s", "s"],
+  on: ["On", "An", "Sì", "Oui", "Sim"], off: ["Off", "Aus", "No", "Non", "Não"],
+  head: ["Use headphones: then Primavista hears your guitar and not the orchestra. The sound stays on your device.", "Nimm Kopfhörer: dann hört Primavista deine Gitarre und nicht das Orchester. Der Ton bleibt auf deinem Gerät.", "Usa le cuffie: così Primavista sente la tua chitarra e non l'orchestra. Il suono resta sul tuo dispositivo.", "Mets un casque : Primavista entend alors ta guitare et pas l'orchestre. Le son reste sur ton appareil.", "Use fones de ouvido: assim o Primavista ouve seu violão e não a orquestra. O som fica no seu aparelho."],
+  nomic: ["No microphone: play along, then say how it went.", "Kein Mikrofon: spiel mit und sag danach, wie es lief.", "Niente microfono: suona e poi dimmi com'è andata.", "Pas de micro : joue, puis dis comment ça s'est passé.", "Sem microfone: toque junto e depois diga como foi."],
+  mic1: ["Microphone on", "Mikrofon an", "Microfono attivo", "Micro activé", "Microfone ligado"],
+  micon: ["Listening", "Hört zu", "In ascolto", "À l'écoute", "Ouvindo"],
+  howwent: ["How did it go?", "Wie lief es?", "Com'è andata?", "Comment ça s'est passé ?", "Como foi?"],
+  s3: ["Clean", "Sauber", "Pulito", "Propre", "Limpo"], s2: ["A few slips", "Ein paar Fehler", "Qualche sbavatura", "Quelques accrocs", "Alguns tropeços"], s1: ["Train wreck", "Totalschaden", "Un disastro", "La catastrophe", "Um desastre"],
+  r3: ["Bravissimo! The conductor dropped the baton in admiration.", "Bravissimo! Der Dirigent hat vor Bewunderung den Taktstock fallen lassen.", "Bravissimo! Al direttore è caduta la bacchetta per l'ammirazione.", "Bravissimo ! Le chef a lâché sa baguette d'admiration.", "Bravíssimo! O maestro deixou cair a batuta de admiração."],
+  r2: ["Bravo! The orchestra taps the music stands for you.", "Bravo! Das Orchester klopft für dich auf die Pulte.", "Bravo! L'orchestra batte sui leggii per te.", "Bravo ! L'orchestre tapote les pupitres pour toi.", "Bravo! A orquestra bate nas estantes para você."],
+  r1: ["Not bad. The second violins exchanged a look, but kept playing.", "Nicht schlecht. Die zweiten Geigen haben sich angeschaut, aber weitergespielt.", "Non male. I secondi violini si sono guardati, ma hanno continuato.", "Pas mal. Les seconds violons se sont regardés, mais ont continué.", "Nada mal. Os segundos violinos se entreolharam, mas seguiram tocando."],
+  r0: ["The orchestra waits for no one. Breathe, keep going after a slip, and read again.", "Das Orchester wartet auf niemanden. Atmen, nach einem Fehler weiterspielen, nochmal lesen.", "L'orchestra non aspetta nessuno. Respira, dopo un errore vai avanti, e rileggi.", "L'orchestre n'attend personne. Respire, continue après une erreur, et relis.", "A orquestra não espera ninguém. Respire, siga depois de um erro e leia de novo."],
+  notes: ["notes", "Töne", "note", "notes", "notas"],
+  ofn: ["{a} of {b} notes", "{a} von {b} Tönen", "{a} su {b} note", "{a} sur {b} notes", "{a} de {b} notas"],
+  rk0: ["Page turner", "Umblätterer", "Voltapagine", "Tourneur de pages", "Virador de páginas"],
+  rk1: ["Ripieno", "Ripieno", "Ripieno", "Ripieno", "Ripieno"],
+  rk2: ["Concertino", "Concertino", "Concertino", "Concertino", "Concertino"],
+  rk3: ["Soloist", "Solist", "Solista", "Soliste", "Solista"],
+  rk4: ["Virtuoso", "Virtuose", "Virtuoso", "Virtuose", "Virtuose"],
+  rk5: ["Paganini of the guitar", "Paganini der Gitarre", "Il Paganini della chitarra", "Le Paganini de la guitare", "O Paganini do violão"],
+  rkn: ["{n} more stars to {r}", "noch {n} Sterne bis {r}", "ancora {n} stelle per {r}", "encore {n} étoiles jusqu'à {r}", "faltam {n} estrelas para {r}"],
+  rkmax: ["The hall is yours.", "Der Saal gehört dir.", "La sala è tua.", "La salle est à toi.", "A sala é sua."],
+  stars: ["stars", "Sterne", "stelle", "étoiles", "estrelas"],
+  locked: ["For members", "Für Mitglieder", "Per iscritti", "Pour les membres", "Para membros"],
+  mtitle: ["This is the beta: the first pieces of the programme.", "Das ist die Beta: die ersten Stücke des Programms.", "Questa è la beta: i primi brani del programma.", "Ceci est la bêta : les premières pièces du programme.", "Esta é a beta: as primeiras peças do programa."],
+  mtext: ["The full programme (twenty concertos up to twelve-tone rows and the cadenza) is for members. To get access, as a student, a teacher or a school, write to me.", "Das ganze Programm (zwanzig Konzerte bis zu Zwölftonreihen und der Kadenz) ist für Mitglieder. Für einen Zugang, als Schüler, Lehrperson oder Schule, schreib mir.", "Il programma completo (venti concerti fino alle serie dodecafoniche e alla cadenza) è per gli iscritti. Per l'accesso, come studente, insegnante o scuola, scrivimi.", "Le programme complet (vingt concertos jusqu'aux séries dodécaphoniques et à la cadence) est pour les membres. Pour un accès, comme élève, enseignant ou école, écris-moi.", "O programa completo (vinte concertos até o dodecafonismo e a cadência) é para membros. Para ter acesso, como aluno, professor ou escola, escreva para mim."],
+  login: ["Log in", "Anmelden", "Accedi", "Se connecter", "Entrar"],
+  write: ["Write to me", "Schreib mir", "Scrivimi", "Écris-moi", "Escreva para mim"],
+  maj: ["major", "Dur", "maggiore", "majeur", "maior"], min: ["minor", "Moll", "minore", "mineur", "menor"],
+  atonal: ["no key", "keine Tonart", "senza tonalità", "sans tonalité", "sem tonalidade"],
+  saved: ["Your stars stay in this browser.", "Deine Sterne bleiben in diesem Browser.", "Le tue stelle restano in questo browser.", "Tes étoiles restent dans ce navigateur.", "Suas estrelas ficam neste navegador."],
+  heard: ["heard", "gehört", "sentito", "entendu", "ouvido"],
+  micdenied: ["The microphone is blocked. Allow it in the browser, or play without it.", "Das Mikrofon ist blockiert. Erlaube es im Browser oder spiel ohne.", "Il microfono è bloccato. Permettilo nel browser o suona senza.", "Le micro est bloqué. Autorise-le dans le navigateur, ou joue sans.", "O microfone está bloqueado. Permita no navegador ou toque sem ele."],
+  chordnote: ["In chords and two voices Primavista accepts any note of the chord.", "Bei Akkorden und zwei Stimmen zählt jeder Ton des Akkords.", "Negli accordi e a due voci vale qualsiasi nota dell'accordo.", "Pour les accords et à deux voix, toute note de l'accord compte.", "Em acordes e duas vozes, vale qualquer nota do acorde."],
+  welcome: ["Welcome to the hall. Where do we begin?", "Willkommen im Saal. Wo fangen wir an?", "Benvenuto in sala. Da dove cominciamo?", "Bienvenue dans la salle. Par où commencer ?", "Bem-vindo à sala. Por onde começamos?"],
+  pieceof: ["{n} pieces", "{n} Stücke", "{n} brani", "{n} pièces", "{n} peças"],
+  string: ["string", "Saite", "corda", "corde", "corda"],
+  fermata: ["Cadenza: the orchestra holds its breath.", "Kadenz: das Orchester hält den Atem an.", "Cadenza: l'orchestra trattiene il respiro.", "Cadence : l'orchestre retient son souffle.", "Cadência: a orquestra prende a respiração."],
+  members: ["Members", "Mitglieder", "Iscritti", "Membres", "Membros"]
+};
+const t = (k, v) => { let s = T[k] ? (T[k][li()] || T[k][0]) : k; if (v) for (const n in v) s = s.split("{" + n + "}").join(v[n]); return s; };
+
+/* ---------------- music theory ---------------- */
+const pc = m => ((m % 12) + 12) % 12;
+const NATPC = [0, 2, 4, 5, 7, 9, 11], LET = "CDEFGAB";
+const SHARP_ORDER = [3, 0, 4, 1, 5, 2, 6], FLAT_ORDER = [6, 2, 5, 1, 4, 0, 3];
+const OPENW = [0, 76, 71, 67, 62, 57, 52];   // written pitch of the open strings 1..6 (the guitar sounds an octave lower)
+function keyAcc(sig) { const a = [0, 0, 0, 0, 0, 0, 0]; if (sig > 0) for (let i = 0; i < sig; i++) a[SHARP_ORDER[i]] = 1; else for (let i = 0; i < -sig; i++) a[FLAT_ORDER[i]] = -1; return a; }
+function spell(w, key, pref) {
+  const p = pc(w), ka = keyAcc(key.sig || 0); let best = null;
+  for (let l = 0; l < 7; l++) {
+    let a = p - NATPC[l]; if (a > 6) a -= 12; if (a < -6) a += 12; if (Math.abs(a) > 2) continue;
+    let cost = a === ka[l] ? 0 : Math.abs(a) === 2 ? 6 : a === 0 ? 1 : 2;
+    if (key.spell && key.spell[p] != null) cost = key.spell[p] === l ? -2 : cost + 4;
+    if (a !== ka[l] && a !== 0) { if (pref > 0 && a < 0) cost += 1.5; if (pref < 0 && a > 0) cost += 1.5; if (!pref && (key.sig || 0) < 0 && a > 0) cost += .5; if (!pref && (key.sig || 0) > 0 && a < 0) cost += .5; }
+    if ((l === 2 || l === 6) && a === 1) cost += 1; if ((l === 3 || l === 0) && a === -1) cost += 1;   // avoid E#, B#, Fb, Cb
+    if (!best || cost < best.cost) best = { l, a, cost };
+  }
+  const oct = Math.floor((w - best.a - NATPC[best.l]) / 12) - 1;
+  return { l: best.l, a: best.a, oct, step: oct * 7 + best.l };
+}
+const scaleSpell = (tonicLetter, pcs) => { const m = {}; pcs.forEach((p, i) => m[p] = (tonicLetter + i) % 7); return m; };
+const NOTE_LAT = { de: ["C", "D", "E", "F", "G", "A", "H"], en: ["C", "D", "E", "F", "G", "A", "B"] };
+const NOTE_SOL = ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si"], NOTE_SOL_FR = ["Do", "Ré", "Mi", "Fa", "Sol", "La", "Si"], NOTE_PT = ["Dó", "Ré", "Mi", "Fá", "Sol", "Lá", "Si"];
+function noteName(l, a) {
+  const lang = S.lang; let base = lang === "de" ? NOTE_LAT.de[l] : lang === "en" ? NOTE_LAT.en[l] : lang === "fr" ? NOTE_SOL_FR[l] : lang === "pt" ? NOTE_PT[l] : NOTE_SOL[l];
+  if (lang === "de" && l === 6 && a === -1) return "B";
+  return base + (a > 0 ? "♯".repeat(a) : a < 0 ? "♭".repeat(-a) : "");
+}
+const QUAL = { "": [0, 4, 7], m: [0, 3, 7], "7": [0, 4, 7, 10], maj7: [0, 4, 7, 11], m7: [0, 3, 7, 10], dim: [0, 3, 6], m7b5: [0, 3, 6, 10], aug: [0, 4, 8], sus4: [0, 5, 7], "6": [0, 4, 7, 9], m6: [0, 3, 7, 9], dim7: [0, 3, 6, 9] };
+function chordPcs(sym) {
+  if (sym[0] === "@") return sym.slice(1).split(",").map(Number);
+  const m = /^([A-G])([#b]?)(.*)$/.exec(sym); const r = NATPC[LET.indexOf(m[1])] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0);
+  return (QUAL[m[3]] || QUAL[""]).map(x => pc(r + x));
+}
+const MAJ = [0, 2, 4, 5, 7, 9, 11], NMIN = [0, 2, 3, 5, 7, 8, 10];
+const tr = (pcs, r) => pcs.map(x => pc(x + r));
+function poolPos(lo, hi, strings) { const s = new Set(); for (const st of strings) for (let f = lo; f <= hi; f++) s.add(OPENW[st] + f); return [...s].sort((a, b) => a - b); }
+const RANGE = (a, b) => { const r = []; for (let m = a; m <= b; m++) r.push(m); return r; };
+// fret of a written pitch in a window (lowest string that fits), for playability checks
+function fretsOf(w) { const r = []; for (let s = 1; s <= 6; s++) { const f = w - OPENW[s]; if (f >= 0 && f <= 15) r.push({ s, f }); } return r; }
+
+/* ---------------- the programme ---------------- */
+const tt = (...a) => a;
+const KEYS = {
+  C: { sig: 0, tonic: 0, scale: MAJ, mode: "maj", name: [0, 0] }, G: { sig: 1, tonic: 7, scale: tr(MAJ, 7), mode: "maj", name: [4, 0] }, D: { sig: 2, tonic: 2, scale: tr(MAJ, 2), mode: "maj", name: [1, 0] },
+  E: { sig: 4, tonic: 4, scale: tr(MAJ, 4), mode: "maj", name: [2, 0] }, Am: { sig: 0, tonic: 9, scale: tr(NMIN, 9), mode: "min", name: [5, 0] }, Dm: { sig: -1, tonic: 2, scale: tr(NMIN, 2), mode: "min", name: [1, 0] },
+  Em: { sig: 1, tonic: 4, scale: tr(NMIN, 4), mode: "min", name: [2, 0] }, F: { sig: -1, tonic: 5, scale: tr(MAJ, 5), mode: "maj", name: [3, 0] }
+};
+const HUNG = [9, 11, 0, 3, 4, 5, 8], ENIG = [0, 1, 4, 6, 8, 10, 11], ACOU = [2, 4, 6, 8, 9, 11, 0];
+const XKEYS = {
+  hung: { sig: 0, tonic: 9, scale: HUNG, spell: scaleSpell(5, HUNG), mode: "x", xname: ["Hungarian minor", "Zigeunermoll", "minore ungherese", "mineur hongrois", "menor húngara"], name: [5, 0] },
+  enig: { sig: 0, tonic: 0, scale: ENIG, spell: scaleSpell(0, ENIG), mode: "x", xname: ["enigmatic scale", "rätselhafte Skala", "scala enigmatica", "gamme énigmatique", "escala enigmática"], name: [0, 0] },
+  acou: { sig: 0, tonic: 2, scale: ACOU, spell: scaleSpell(1, ACOU), mode: "x", xname: ["acoustic scale", "akustische Skala", "scala acustica", "gamme acoustique", "escala acústica"], name: [1, 0] },
+  row: { sig: 0, tonic: null, scale: RANGE(0, 11), mode: "atonal", name: null },
+  quart: { sig: 0, tonic: null, scale: RANGE(0, 11), mode: "atonal", name: null },
+  cad: { sig: 0, tonic: 9, scale: RANGE(0, 11), mode: "atonal", name: null }
+};
+// stages: what the solo part may contain
+const FIRST = poolPos(0, 3, [1, 2, 3, 4, 5, 6]);
+const ST = {
+  B1: { pool: [67, 71, 76], tier: 0, bars: 4, leap: 12, rep: 1.4 },
+  B2: { pool: poolPos(0, 3, [1, 2]), tier: 0, bars: 4, leap: 8, rep: 1 },
+  B3: { pool: poolPos(0, 3, [1, 2, 3, 4]), tier: 1, bars: 8, leap: 7, rep: .8 },
+  B4: { pool: FIRST, tier: 1, bars: 8, leap: 8, rep: .7 },
+  B5: { pool: poolPos(0, 4, [1, 2, 3, 4, 5, 6]), tier: 1, bars: 8, leap: 8, rep: .6 },
+  B6: { pool: poolPos(4, 8, [1, 2, 3, 4]), tier: 1, bars: 8, leap: 8, rep: .6, pos: "V" },
+  B7: { pool: [...new Set(poolPos(0, 3, [1, 2, 3, 4]).concat(poolPos(5, 12, [1])))].sort((a, b) => a - b), tier: 1, bars: 8, leap: 9, rep: .5, str1: 79 },
+  I1: { kind: "bass", pool: poolPos(0, 3, [1, 2, 3]), bassPool: poolPos(0, 4, [4, 5, 6]), tier: 1, bars: 8, leap: 7, rep: .5 },
+  I2: { kind: "chords", win: [[0, 3], [2, 5], [4, 7]], tier: 2, bars: 8, leap: 7, rep: .4 },
+  I3: { kind: "pos", wins: [[5, 8], [7, 10], [9, 12]], tier: 2, bars: 8, leap: 9, rep: .4 },
+  I4: { kind: "poly", pool: poolPos(2, 7, [1, 2, 3]), bassPool: poolPos(0, 5, [4, 5, 6]), tier: 2, bars: 8, leap: 7, rep: .4, pos: "II" },
+  A1: { kind: "row", pool: RANGE(52, 88), tier: 3, bars: 8 },
+  A2: { kind: "line", pool: RANGE(52, 88), tier: 3, bars: 8, leap: 12, rep: .2 },
+  A3: { kind: "xchords", tier: 2, bars: 8, leap: 11, rep: .2 },
+  A4: { kind: "line", pool: RANGE(52, 86), tier: 3, bars: 8, leap: 12, rep: .2 },
+  A5: { kind: "cad", pool: RANGE(52, 88), tier: 4, bars: 6 }
+};
+const PIECES = [
+  { id: "air", lvl: 0, st: "B1", key: "C", meter: "4/4", bpm: 66, mark: "Adagio", style: "air", comp: "J. S. Bach (1685–1750)",
+    prog: ["C", "Em", "Am", "G", "C", "Fmaj7", "G", "C"],
+    title: tt("Air for open strings", "Air für leere Saiten", "Aria per corde a vuoto", "Air pour cordes à vide", "Ária para cordas soltas"),
+    note: tt("E, B and G: the three open strings, with long notes. The strings breathe with you.", "E, H und G: die drei leeren Saiten, mit langen Noten. Die Streicher atmen mit dir.", "Mi, Si e Sol: le tre corde a vuoto, con note lunghe. Gli archi respirano con te.", "Mi, Si et Sol : les trois cordes à vide, en notes longues. Les cordes respirent avec toi.", "Mi, Si e Sol: as três cordas soltas, em notas longas. As cordas respiram com você.") },
+  { id: "ode", lvl: 0, st: "B2", key: "C", meter: "4/4", bpm: 80, mark: "Allegro assai", style: "classical", comp: "L. van Beethoven (1770–1827)",
+    prog: ["C", "G", "C", "G", "C", "F", "G", "C"], intro: { mel: [[76, 1], [76, 1], [77, 1], [79, 1], [79, 1], [77, 1], [76, 1], [74, 1], [72, 1], [72, 1], [74, 1], [76, 1], [76, 1.5], [74, .5], [74, 2]], prog: ["C", "G", "C", "G"] },
+    title: tt("Ode, for guitar and orchestra", "Ode, für Gitarre und Orchester", "Ode, per chitarra e orchestra", "Ode, pour guitare et orchestre", "Ode, para violão e orquestra"),
+    note: tt("The orchestra sings the famous theme, then it's your turn on strings 1 and 2.", "Das Orchester singt das berühmte Thema, dann bist du dran, auf den Saiten 1 und 2.", "L'orchestra canta il tema famoso, poi tocca a te sulle corde 1 e 2.", "L'orchestre chante le thème célèbre, puis c'est ton tour sur les cordes 1 et 2.", "A orquestra canta o tema famoso, depois é a sua vez nas cordas 1 e 2.") },
+  { id: "serenade", lvl: 0, st: "B3", key: "C", meter: "4/4", bpm: 96, mark: "Allegro", style: "classical", comp: "W. A. Mozart (1756–1791)",
+    prog: ["C", "G7", "C", "G7", "C", "F", "G7", "C"], intro: { mel: [[72, 1], [0, .5], [67, .5], [72, 1], [0, .5], [67, .5], [72, .5], [67, .5], [72, .5], [76, .5], [79, 1], [0, 1]], prog: ["C", "C G7"] },
+    title: tt("A little night serenade", "Eine kleine Nachtserenade", "Piccola serenata notturna", "Petite sérénade de nuit", "Pequena serenata noturna"),
+    note: tt("Strings 1 to 4 and the first eighth notes, under Mozart's repeated chords.", "Saiten 1 bis 4 und die ersten Achtel, unter Mozarts wiederholten Akkorden.", "Corde da 1 a 4 e le prime crome, sotto gli accordi ribattuti di Mozart.", "Cordes 1 à 4 et les premières croches, sous les accords répétés de Mozart.", "Cordas 1 a 4 e as primeiras colcheias, sob os acordes repetidos de Mozart.") },
+  { id: "winter", lvl: 0, st: "B4", key: "Am", meter: "4/4", bpm: 60, mark: "Largo", style: "pizz", comp: "A. Vivaldi (1678–1741)",
+    prog: ["Am", "Dm", "G", "C", "F", "Dm", "E", "Am"],
+    title: tt("Winter, with pizzicato", "Winter, mit Pizzicato", "L'inverno, con pizzicato", "L'hiver, en pizzicato", "O inverno, com pizzicato"),
+    note: tt("The whole first position, all six strings, while the orchestra plucks like falling rain.", "Die ganze 1. Lage, alle sechs Saiten, während das Orchester zupft wie fallender Regen.", "Tutta la prima posizione, sei corde, mentre l'orchestra pizzica come pioggia.", "Toute la première position, les six cordes, pendant que l'orchestre pince comme la pluie.", "A primeira posição inteira, as seis cordas, enquanto a orquestra belisca como chuva.") },
+  { id: "canon", lvl: 0, st: "B5", key: "G", meter: "4/4", bpm: 60, mark: "Andante", style: "canon", comp: "J. Pachelbel (1653–1706)",
+    prog: ["G D", "Em Bm", "C G", "C D", "G D", "Em Bm", "C D", "G"], intro: { bass: [[43, 1], [38, 1], [40, 1], [35, 1], [36, 1], [31, 1], [36, 1], [38, 1]], prog: ["G D Em Bm", "C G C D"] },
+    title: tt("Canon in G", "Kanon in G", "Canone in Sol", "Canon en Sol", "Cânone em Sol"),
+    note: tt("Your first key signature: every F is F sharp. The cellos walk the famous bass.", "Deine erste Vorzeichnung: jedes F ist ein Fis. Die Celli gehen den berühmten Bass.", "La prima armatura: ogni Fa è Fa diesis. I violoncelli camminano sul basso famoso.", "Ta première armure : chaque Fa est dièse. Les violoncelles marchent sur la basse célèbre.", "Sua primeira armadura: todo Fá é sustenido. Os violoncelos caminham no baixo famoso.") },
+  { id: "sarabande", lvl: 0, st: "B5", key: "Dm", meter: "3/4", bpm: 63, mark: "Sarabande", style: "sarabande", comp: "G. F. Handel (1685–1759)",
+    prog: ["Dm", "A", "Dm", "C", "F", "C", "Dm A", "Dm"],
+    title: tt("Sarabande in D minor", "Sarabande in d-Moll", "Sarabanda in Re minore", "Sarabande en ré mineur", "Sarabanda em Ré menor"),
+    note: tt("Three beats, the weight on the second. B flat in the key, C sharp when the A chord comes.", "Drei Schläge, das Gewicht auf dem zweiten. B in der Vorzeichnung, Cis, wenn der A-Akkord kommt.", "Tre tempi, il peso sul secondo. Si bemolle in chiave, Do diesis quando arriva il La.", "Trois temps, le poids sur le deuxième. Si bémol à la clé, do dièse quand vient l'accord de La.", "Três tempos, o peso no segundo. Si bemol na armadura, Dó sustenido quando chega o acorde de Lá.") },
+  { id: "gymno", lvl: 0, st: "B6", key: "D", meter: "3/4", bpm: 66, mark: "Lent et douloureux", style: "satie", comp: "E. Satie (1866–1925)",
+    prog: ["Gmaj7", "Dmaj7", "Gmaj7", "Dmaj7", "Gmaj7", "Dmaj7", "Gmaj7", "Dmaj7"],
+    title: tt("Gymnopédie in fifth position", "Gymnopédie in der V. Lage", "Gymnopédie in quinta posizione", "Gymnopédie en Ve position", "Gymnopédie na V posição"),
+    note: tt("Leave the first position: your hand moves to fret V. Two floating chords, slow and strange.", "Verlass die 1. Lage: die Hand geht in den V. Bund. Zwei schwebende Akkorde, langsam und seltsam.", "Esci dalla prima posizione: la mano va al V tasto. Due accordi sospesi, lenti e strani.", "Quitte la première position : la main va à la Ve case. Deux accords flottants, lents et étranges.", "Saia da primeira posição: a mão vai para a casa V. Dois acordes flutuando, lentos e estranhos.") },
+  { id: "largo", lvl: 0, st: "B7", key: "C", meter: "4/4", bpm: 56, mark: "Largo", style: "romantic", comp: "A. Dvořák (1841–1904)",
+    prog: ["C", "F", "C", "G", "C", "F", "G", "C"], intro: { mel: [[76, 1.5], [79, .5], [79, 2], [76, 1.5], [74, .5], [72, 2], [74, 1], [76, 1], [79, 1], [76, 1], [74, 4]], prog: ["C", "C", "C", "G"] },
+    title: tt("Largo from the New World", "Largo aus der Neuen Welt", "Largo dal Nuovo Mondo", "Largo du Nouveau Monde", "Largo do Novo Mundo"),
+    note: tt("Up the first string to the E on the 12th fret. The circled ① means: stay on string 1.", "Die erste Saite hinauf bis zum E im 12. Bund. Die eingekreiste ① heisst: bleib auf Saite 1.", "Su per la prima corda fino al Mi del 12° tasto. Il ① cerchiato vuol dire: resta sulla prima corda.", "Monte la première corde jusqu'au Mi de la 12e case. Le ① cerclé veut dire : reste sur la corde 1.", "Suba a primeira corda até o Mi da casa 12. O ① no círculo quer dizer: fique na corda 1.") },
+  { id: "minuet", lvl: 1, st: "I1", key: "G", meter: "3/4", bpm: 104, mark: "Menuet", style: "minuet", comp: "C. Petzold (1677–1733)",
+    prog: ["G", "C", "G", "D", "G", "C", "D", "G"],
+    title: tt("Minuet with a bass", "Menuett mit Bass", "Minuetto con basso", "Menuet avec basse", "Minueto com baixo"),
+    note: tt("Two voices: the bass on the downbeat (stems down) under the melody (stems up).", "Zwei Stimmen: der Bass auf der Eins (Hals nach unten) unter der Melodie (Hals nach oben).", "Due voci: il basso sul primo tempo (gambi in giù) sotto la melodia (gambi in su).", "Deux voix : la basse sur le premier temps (hampes en bas) sous la mélodie (hampes en haut).", "Duas vozes: o baixo no primeiro tempo (hastes para baixo) sob a melodia (hastes para cima).") },
+  { id: "spring", lvl: 1, st: "I2", key: "E", meter: "4/4", bpm: 92, mark: "Allegro", style: "baroque", comp: "A. Vivaldi (1678–1741)",
+    prog: ["E", "B", "E", "B", "A", "E", "B", "E"],
+    title: tt("Spring, with chords", "Frühling, mit Akkorden", "La primavera, con accordi", "Le printemps, avec accords", "A primavera, com acordes"),
+    note: tt("Four sharps and a chord on every downbeat. The harpsichord keeps the baroque motor running.", "Vier Kreuze und ein Akkord auf jeder Eins. Das Cembalo hält den barocken Motor am Laufen.", "Quattro diesis e un accordo su ogni primo tempo. Il clavicembalo tiene acceso il motore barocco.", "Quatre dièses et un accord sur chaque premier temps. Le clavecin fait tourner le moteur baroque.", "Quatro sustenidos e um acorde em cada primeiro tempo. O cravo mantém o motor barroco ligado.") },
+  { id: "allegretto", lvl: 1, st: "I3", key: "Am", meter: "4/4", bpm: 72, mark: "Allegretto", style: "ostinato", comp: "L. van Beethoven (1770–1827)",
+    prog: ["Am", "G", "C", "E", "Am", "Dm", "E", "Am"],
+    title: tt("Allegretto in high positions", "Allegretto in hohen Lagen", "Allegretto in posizioni alte", "Allegretto en positions hautes", "Allegretto em posições altas"),
+    note: tt("Positions V, VII or IX, with syncopations over Beethoven's long–short–short rhythm.", "Lagen V, VII oder IX, mit Synkopen über Beethovens Lang–kurz–kurz.", "Posizioni V, VII o IX, con sincopi sul lungo–breve–breve di Beethoven.", "Positions V, VII ou IX, avec syncopes sur le long–bref–bref de Beethoven.", "Posições V, VII ou IX, com síncopes sobre o longo–curto–curto de Beethoven.") },
+  { id: "barcarolle", lvl: 1, st: "I3", key: "D", meter: "6/8", bpm: 66, mark: "Andantino", style: "sixeight", comp: "J. Offenbach (1819–1880)",
+    prog: ["D", "A7", "D", "A7", "D", "G", "A7", "D"],
+    title: tt("Barcarolle in 6/8", "Barcarole im 6/8", "Barcarola in 6/8", "Barcarolle à 6/8", "Barcarola em 6/8"),
+    note: tt("Two big beats per bar, each split in three, like a gondola rocking.", "Zwei grosse Schläge pro Takt, jeder in drei geteilt, wie eine schaukelnde Gondel.", "Due grandi tempi per battuta, ognuno diviso in tre, come una gondola che dondola.", "Deux grands temps par mesure, chacun divisé en trois, comme une gondole qui berce.", "Dois tempos grandes por compasso, cada um dividido em três, como uma gôndola balançando.") },
+  { id: "airtwo", lvl: 1, st: "I4", key: "D", meter: "4/4", bpm: 58, mark: "Lento", style: "air", comp: "J. S. Bach (1685–1750)",
+    prog: ["D", "Bm", "G", "A", "D", "G", "A7", "D"],
+    title: tt("Air in two voices", "Air für zwei Stimmen", "Aria a due voci", "Air à deux voix", "Ária a duas vozes"),
+    note: tt("Real polyphony: a walking bass in quarters under a melody in second position.", "Echte Mehrstimmigkeit: ein laufender Bass in Vierteln unter einer Melodie in der II. Lage.", "Vera polifonia: un basso che cammina in semiminime sotto una melodia in seconda posizione.", "Vraie polyphonie : une basse en noires sous une mélodie en deuxième position.", "Polifonia de verdade: um baixo caminhando em semínimas sob uma melodia na II posição.") },
+  { id: "habanera", lvl: 1, st: "I2", key: "Dm", meter: "4/4", bpm: 72, mark: "Allegretto quasi andantino", style: "habanera", comp: "G. Bizet (1838–1875)",
+    prog: ["Dm", "A7", "A7", "Dm", "Dm", "A7", "A7", "Dm"],
+    title: tt("Habanera", "Habanera", "Habanera", "Habanera", "Habanera"),
+    note: tt("Chords on the downbeat and a bass that never stops dancing.", "Akkorde auf der Eins und ein Bass, der nie aufhört zu tanzen.", "Accordi sul primo tempo e un basso che non smette di ballare.", "Des accords sur le premier temps et une basse qui ne cesse de danser.", "Acordes no primeiro tempo e um baixo que não para de dançar.") },
+  { id: "webern", lvl: 2, st: "A1", key: "row", meter: "4/4", bpm: 56, mark: "Sehr langsam", style: "modern", comp: "A. Webern (1883–1945)",
+    title: tt("Variations on a row", "Variationen über eine Reihe", "Variazioni su una serie", "Variations sur une série", "Variações sobre uma série"),
+    note: tt("Twelve-tone: no note returns before the other eleven have sounded. Wide leaps, the whole fingerboard.", "Zwölfton: kein Ton kehrt zurück, bevor die anderen elf erklungen sind. Weite Sprünge, das ganze Griffbrett.", "Dodecafonia: nessuna nota ritorna prima che suonino le altre undici. Salti ampi, tutta la tastiera.", "Dodécaphonisme : aucune note ne revient avant les onze autres. Grands sauts, tout le manche.", "Dodecafonismo: nenhuma nota volta antes das outras onze. Saltos largos, o braço inteiro.") },
+  { id: "rhapsody", lvl: 2, st: "A2", key: "hung", meter: "4/4", bpm: 92, mark: "Lassan – friska", style: "hungarian", comp: "F. Liszt (1811–1886)",
+    prog: ["Am", "E", "Am", "F", "E", "Am", "E", "Am"],
+    title: tt("Rhapsody, Hungarian minor", "Rhapsodie, Zigeunermoll", "Rapsodia, minore ungherese", "Rhapsodie, mineur hongrois", "Rapsódia, menor húngara"),
+    note: tt("A, B, C, D♯, E, F, G♯: two augmented seconds and a cimbalom in the orchestra.", "A, H, C, Dis, E, F, Gis: zwei übermässige Sekunden und ein Zymbal im Orchester.", "La, Si, Do, Re♯, Mi, Fa, Sol♯: due seconde eccedenti e un cimbalom in orchestra.", "La, Si, Do, Ré♯, Mi, Fa, Sol♯ : deux secondes augmentées et un cymbalum.", "Lá, Si, Dó, Ré♯, Mi, Fá, Sol♯: duas segundas aumentadas e um címbalo na orquestra.") },
+  { id: "enigma", lvl: 2, st: "A2", key: "enig", meter: "4/4", bpm: 54, mark: "Adagio misterioso", style: "dark", comp: "G. Verdi (1813–1901)",
+    prog: ["@0,4,8", "@1,6,10", "@11,4,8", "@0,4,8", "@10,1,6", "@11,4,8", "@1,6,10", "@0,4,8"],
+    title: tt("On the enigmatic scale", "Über die rätselhafte Skala", "Sulla scala enigmatica", "Sur la gamme énigmatique", "Sobre a escala enigmática"),
+    note: tt("C, D♭, E, F♯, G♯, A♯, B: the riddle Verdi set for his Ave Maria. Read every accidental.", "C, Des, E, Fis, Gis, Ais, H: das Rätsel, das Verdi für sein Ave Maria stellte. Lies jedes Vorzeichen.", "Do, Re♭, Mi, Fa♯, Sol♯, La♯, Si: l'enigma che Verdi propose per la sua Ave Maria. Leggi ogni alterazione.", "Do, Ré♭, Mi, Fa♯, Sol♯, La♯, Si : l'énigme que Verdi posa pour son Ave Maria. Lis chaque altération.", "Dó, Ré♭, Mi, Fá♯, Sol♯, Lá♯, Si: o enigma que Verdi propôs para sua Ave Maria. Leia cada acidente.") },
+  { id: "nocturne", lvl: 2, st: "A3", key: "quart", meter: "4/4", bpm: 54, mark: "Nocturne", style: "harmonics", comp: "C. Debussy (1862–1918)",
+    title: tt("Nocturne in fourths and clusters", "Nocturne in Quarten und Clustern", "Notturno in quarte e cluster", "Nocturne en quartes et clusters", "Noturno em quartas e clusters"),
+    note: tt("Complex chords anywhere on the neck: stacked fourths, ♯11, ♯9, clusters. Each one is a real guitar shape.", "Komplexe Akkorde überall auf dem Griffbrett: Quarten, ♯11, ♯9, Cluster. Jeder ist ein echter Gitarrengriff.", "Accordi complessi ovunque sulla tastiera: quarte, ♯11, ♯9, cluster. Ognuno è una vera diteggiatura.", "Des accords complexes partout sur le manche : quartes, ♯11, ♯9, clusters. Chacun est un vrai doigté.", "Acordes complexos em todo o braço: quartas, ♯11, ♯9, clusters. Cada um é um desenho real no violão.") },
+  { id: "bartok", lvl: 2, st: "A4", key: "acou", meter: "7/8", bpm: 84, mark: "Allegro molto, 2+2+3", style: "bulgarian", comp: "B. Bartók (1881–1945)",
+    prog: ["D7", "D7", "C", "D7", "E", "D7", "C", "D7"],
+    title: tt("Dance in seven", "Tanz in Sieben", "Danza in sette", "Danse à sept temps", "Dança em sete"),
+    note: tt("7/8 counted 2+2+3, on the acoustic scale (D, E, F♯, G♯, A, B, C), Bulgarian style.", "7/8, gezählt 2+2+3, auf der akustischen Skala (D, E, Fis, Gis, A, H, C), bulgarischer Stil.", "7/8 contato 2+2+3, sulla scala acustica (Re, Mi, Fa♯, Sol♯, La, Si, Do), alla bulgara.", "7/8 compté 2+2+3, sur la gamme acoustique (Ré, Mi, Fa♯, Sol♯, La, Si, Do), à la bulgare.", "7/8 contado 2+2+3, na escala acústica (Ré, Mi, Fá♯, Sol♯, Lá, Si, Dó), à búlgara.") },
+  { id: "cadenza", lvl: 2, st: "A5", key: "cad", meter: "4/4", bpm: 56, mark: "Cadenza – con bravura", style: "cadenza", comp: "N. Paganini (1782–1840)",
+    prog: ["Am", "@9,11,1,3,5,7", "@7,8,10,11,1,2,4,5", "@0,1,2,3,4,5,6,7,8,9,10,11", "E7", "Am"],
+    title: tt("Cadenza for the virtuoso", "Kadenz für Virtuosen", "Cadenza per il virtuoso", "Cadence pour le virtuose", "Cadência para o virtuoso"),
+    note: tt("The orchestra stops and looks at you. Sixteenth-note runs over the whole neck: Paganini would approve.", "Das Orchester hört auf und schaut dich an. Sechzehntel-Läufe übers ganze Griffbrett: Paganini wäre einverstanden.", "L'orchestra si ferma e ti guarda. Scale in semicrome su tutta la tastiera: Paganini approverebbe.", "L'orchestre s'arrête et te regarde. Des traits en doubles croches sur tout le manche : Paganini approuverait.", "A orquestra para e olha para você. Escalas em semicolcheias pelo braço todo: Paganini aprovaria.") }
+];
+PIECES.forEach((p, i) => p.n = i);
+const keyOf = p => KEYS[p.key] || XKEYS[p.key];
+const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+function keyLabel(p) {
+  const k = keyOf(p);
+  if (k.mode === "atonal") return t("atonal");
+  const sp = spell(60 + k.tonic, k), nm = noteName(sp.l, sp.a);
+  if (k.mode === "x") return nm + " · " + L10(k.xname);
+  return nm + " " + t(k.mode === "maj" ? "maj" : "min");
+}
+</script>
+<script>
+"use strict";
+/* ---------------- rhythms ---------------- */
+const METERS = {
+  "4/4": { num: 4, den: 4, q: 4, g: [0, 1, 2, 3, 4], strong: [0, 2], beats: [0, 1, 2, 3] },
+  "3/4": { num: 3, den: 4, q: 3, g: [0, 1, 2, 3], strong: [0], beats: [0, 1, 2] },
+  "6/8": { num: 6, den: 8, q: 3, g: [0, 1.5, 3], strong: [0, 1.5], beats: [0, 1.5] },
+  "5/8": { num: 5, den: 8, q: 2.5, g: [0, 1, 2.5], strong: [0, 1], beats: [0, 1] },
+  "7/8": { num: 7, den: 8, q: 3.5, g: [0, 1, 2, 3.5], strong: [0, 1, 2], beats: [0, 1, 2] }
+};
+const RB = {
+  "4/4": [
+    [[4], [2, 2], [2, 1, 1], [1, 1, 2], [1, 1, 1, 1], [1, 1, 1, -1], [2, -2]],
+    [[.5, .5, 1, 1, 1], [1, .5, .5, 1, 1], [1, 1, .5, .5, 1], [1.5, .5, 1, 1], [1.5, .5, 2], [.5, .5, .5, .5, 2], [1, 1, 1, .5, .5]],
+    [[.5, 1, .5, 1, 1], [.75, .25, 1, 1, 1], [1, .75, .25, 1, 1], [.25, .25, .5, 1, 2], [-.5, .5, 1, 1, 1], [1, -.5, .5, 1, 1], [.5, .5, .5, .5, .5, .5, 1]],
+    [[.25, .25, .25, .25, 1, 1, 1], [.5, .25, .25, .5, .5, 1, 1], [1, .25, .25, .25, .25, .5, .5, 1], [.25, .25, .5, .25, .25, .5, 2], [-.25, .25, .25, .25, 1, 1, 1]],
+    [[.25, .25, .25, .25, .25, .25, .25, .25, .25, .25, .25, .25, .25, .25, .25, .25], [.25, .25, .25, .25, .25, .25, .25, .25, .5, .5, .5, .5], [.5, .5, .25, .25, .25, .25, .5, .5, .25, .25, .25, .25], [.25, .25, .25, .25, 1, .25, .25, .25, .25, 1]]
+  ],
+  "3/4": [
+    [[3], [2, 1], [1, 1, 1], [1, 2], [-1, 1, 1]],
+    [[1, .5, .5, 1], [.5, .5, 1, 1], [1.5, .5, 1], [1, 1, .5, .5]],
+    [[.5, 1, .5, 1], [.75, .25, 1, 1], [-.5, .5, 1, 1], [.5, .5, .5, .5, 1]],
+    [[.25, .25, .25, .25, 1, 1], [1, .25, .25, .25, .25, 1], [.5, .25, .25, .5, .5, 1]]
+  ],
+  "6/8": [
+    [[3], [1.5, 1.5], [1, .5, 1.5]],
+    [[1, .5, 1, .5], [.5, .5, .5, 1.5], [1.5, 1, .5]],
+    [[.5, .5, .5, 1, .5], [.5, .5, .5, .5, .5, .5], [-.5, .5, .5, 1.5]],
+    [[.25, .25, .5, .5, 1.5], [.5, .25, .25, .5, 1, .5]]
+  ],
+  "5/8": [
+    [[1, 1.5], [.5, .5, 1.5]],
+    [[1, .5, .5, .5], [.5, .5, .5, .5, .5]],
+    [[-.5, .5, 1.5], [1, 1, .5]],
+    [[.25, .25, .5, .5, .5, .5], [.5, .5, .25, .25, .5, .5]]
+  ],
+  "7/8": [
+    [[1, 1, 1.5], [.5, .5, 1, 1.5]],
+    [[1, .5, .5, .5, .5, .5], [.5, .5, .5, .5, 1.5]],
+    [[1, 1, .5, .5, .5], [-.5, .5, 1, 1.5]],
+    [[.25, .25, .5, 1, .5, .5, .5], [.5, .5, .25, .25, .5, 1.5]]
+  ]
+};
+const LASTP = { "4/4": [[4], [2, 2], [1, 1, 2]], "3/4": [[3], [1, 2]], "6/8": [[3], [1.5, 1.5]], "5/8": [[1, 1.5]], "7/8": [[1, 1, 1.5]] };
+function patternFor(meter, tier, last, o) {
+  o = o || {};
+  if (last) return pickR(LASTP[meter]);
+  const banks = RB[meter], top = Math.min(tier, banks.length - 1), opts = [];
+  for (let k = 0; k <= top; k++) for (const p of banks[k]) {
+    if (o.noRest && p.some(x => x < 0)) continue;
+    if (o.firstLong && Math.abs(p[0]) < 1) continue;
+    if (o.firstLong && p[0] < 0) continue;
+    opts.push([p, k === top ? 3 : 1]);
+  }
+  return wpick(opts) || LASTP[meter][0];
+}
+const near = (a, b) => Math.abs(a - b) < 1e-6;
+
+/* ---------------- one page of music ---------------- */
+const SETS = [[0, 5, 10], [0, 5, 10, 3], [0, 4, 11, 6], [0, 4, 10, 3], [0, 3, 7, 11], [0, 1, 6], [0, 6, 11], [0, 2, 7], [0, 1, 5], [0, 4, 8, 11], [0, 3, 6, 10]];
+const STRSETS = [[1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5, 6], [1, 2, 4], [2, 3, 5], [1, 3, 4], [2, 4, 5], [3, 4, 6]];
+const STRSETS4 = [[1, 2, 3, 4], [2, 3, 4, 5], [3, 4, 5, 6], [1, 2, 3, 5], [2, 3, 4, 6], [1, 2, 4, 5]];
+function voicing(pcs, lo, hi, o) {
+  o = o || {};
+  for (let a = 0; a < 500; a++) {
+    const set = pickR(o.sets || STRSETS), fr = []; let ok = true;
+    for (const s of set) {
+      const c = [];
+      for (let f = lo; f <= hi; f++) if (pcs.includes(pc(OPENW[s] + f))) c.push(f);
+      if (lo > 0 && pcs.includes(pc(OPENW[s])) && o.open) c.push(0);
+      if (!c.length) { ok = false; break; }
+      fr.push([s, pickR(c)]);
+    }
+    if (!ok) continue;
+    const fretted = fr.map(x => x[1]).filter(f => f > 0);
+    if (fretted.length && Math.max(...fretted) - Math.min(...fretted) > 3) continue;
+    const ns = fr.map(([s, f]) => OPENW[s] + f).sort((x, y) => x - y);
+    if (new Set(ns).size < ns.length) continue;
+    if (new Set(ns.map(pc)).size < Math.min(o.minDistinct || 2, pcs.length)) continue;
+    if (o.root != null && pc(ns[0]) !== o.root && a < 300) continue;
+    if (o.maxTop && ns[ns.length - 1] > o.maxTop) continue;
+    return ns;
+  }
+  return null;
+}
+function pageProg(p, nb, extra) {
+  let pr = p.prog || extra;
+  const out = [];
+  if (nb === pr.length) return pr.slice();
+  if (nb < pr.length) return pr.slice(0, nb - 2).concat(pr.slice(-2));
+  for (let i = 0; i < nb - 1; i++) out.push(pr[i % (pr.length - 1)]);
+  out.push(pr[pr.length - 1]);
+  return out;
+}
+function makeBars(syms, mi) {
+  return syms.map(s => {
+    const parts = s.split(" "), d = mi.q / parts.length;
+    return { chords: parts.map((sym, i) => ({ sym, pcs: chordPcs(sym), t: i * d, d })) };
+  });
+}
+const chordAt = (bar, t) => bar.chords.filter(c => c.t <= t + 1e-6).pop() || bar.chords[0];
+function allowedPcs(key, ch) {
+  if (key.mode === "atonal") return ch.pcs.length >= 6 ? ch.pcs.slice() : RANGE(0, 11);
+  let s = key.scale.slice();
+  for (const x of ch.pcs) if (!s.includes(x)) { s = s.filter(y => Math.abs(pc(y - x + 6) - 6) !== 1); s.push(x); }
+  return s;
+}
+function genLine(o) {
+  const ev = [], nb = o.bars.length, mi = o.mi; let prev = o.start != null ? o.start : null, reps = 0, dir = 1;
+  const mid = o.pool[Math.floor(o.pool.length / 2)];
+  for (let b = 0; b < nb; b++) {
+    const pat = o.pat ? o.pat(b) : patternFor(o.meter, o.tier, b === nb - 1, { noRest: o.noRest, firstLong: o.firstLong });
+    let t = 0;
+    pat.forEach((x, i) => {
+      const d = Math.abs(x);
+      if (x < 0) { ev.push({ bar: b, t, d, ns: [], rest: true, v: 1 }); t += d; return; }
+      if (o.skip && o.skip(b, t, i)) { t += d; return; }
+      const ch = chordAt(o.bars[b], t), ok = o.pcsAt ? o.pcsAt(b, t) : allowedPcs(o.key, ch), strong = (METERS[o.meter].strong).some(s => near(s, t));
+      const isLast = b === nb - 1 && i === pat.length - 1;
+      const pool = o.poolAt ? o.poolAt(b, t) : o.pool;
+      let cands = pool.filter(m => ok.includes(pc(m)) && (o.minPitch == null || m >= o.minPitch(b, t)));
+      if (!cands.length) cands = pool.slice();
+      if (isLast && o.key.tonic != null) { const ton = cands.filter(m => pc(m) === o.key.tonic); const cc = ton.length ? ton : cands.filter(m => ch.pcs.includes(pc(m))); if (cc.length) cands = cc; }
+      const opts = cands.map(m => {
+        let w;
+        if (prev == null) w = 1 / (1 + Math.abs(m - mid) / 4);
+        else {
+          const dd = Math.abs(m - prev); if (dd > o.leap) return [m, 0];
+          if (o.run) { const s = Math.sign(m - prev); w = dd === 0 ? 0 : dd <= 2 ? (s === dir ? 8 : 1) : dd <= 4 ? (s === dir ? 2 : .4) : .05; }
+          else w = dd === 0 ? (reps >= 1 ? 0 : o.rep) : dd <= 2 ? 5 : dd <= 4 ? 3 : dd <= 7 ? 1.2 : .4;
+        }
+        if (strong && ch.pcs.includes(pc(m))) w *= 3;
+        return [m, w];
+      });
+      let m = wpick(opts);
+      if (m == null) m = prev == null ? pickR(cands) : cands.reduce((a, c) => Math.abs(c - prev) < Math.abs(a - prev) ? c : a);
+      if (o.run && prev != null) { if (m >= pool[pool.length - 2]) dir = -1; else if (m <= pool[1]) dir = 1; else if (rnd() < .08) dir = -dir; }
+      reps = m === prev ? reps + 1 : 0; prev = m;
+      ev.push({ bar: b, t, d, ns: [m], v: 1 }); t += d;
+    });
+  }
+  return ev;
+}
+function genRow(o) {
+  const row = RANGE(0, 11).sort(() => rnd() - .5);
+  const I = row.map(x => pc(2 * row[0] - x)), R = row.slice().reverse(), RI = I.slice().reverse();
+  const forms = [row, I, R, RI, row.map(x => pc(x + 5)), I.map(x => pc(x + 7))];
+  const seq = [].concat(...forms);
+  let k = 0, prev = null;
+  const ev = [];
+  for (let b = 0; b < o.nb; b++) {
+    const pat = patternFor(o.meter, 3, b === o.nb - 1);
+    let t = 0;
+    for (const x of pat) {
+      const d = Math.abs(x);
+      if (x < 0) { ev.push({ bar: b, t, d, ns: [], rest: true, v: 1 }); t += d; continue; }
+      const target = seq[k++ % seq.length];
+      const cands = o.pool.filter(m => pc(m) === target);
+      const opts = cands.map(m => { if (prev == null) return [m, 1 / (1 + Math.abs(m - 70) / 6)]; const dd = Math.abs(m - prev); return [m, dd < 3 ? .5 : dd <= 7 ? 1.4 : dd <= 14 ? 2 : dd <= 19 ? .8 : .1]; });
+      const m = wpick(opts) || pickR(cands); prev = m;
+      ev.push({ bar: b, t, d, ns: [m], v: 1, pref: 0 }); t += d;
+    }
+  }
+  // the orchestra harmonises with trichords cut from the same row
+  const tri = []; for (let b = 0; b < o.nb; b++) tri.push("@" + [0, 1, 2].map(j => RI[(b * 3 + j) % 12]).join(","));
+  return { ev, prog: tri, row };
+}
+function newPage(p) {
+  const st = ST[p.st], key = keyOf(p);
+  let meter = p.meter;
+  if (st.kind === "row") meter = pickR(["4/4", "3/4", "5/8", "4/4"]);
+  const mi = METERS[meter], nb = st.bars;
+  let ev = [], syms, marks = [];
+  if (st.kind === "row") {
+    const r = genRow({ nb, meter, pool: st.pool });
+    ev = r.ev; syms = r.prog;
+  } else if (st.kind === "xchords") {
+    syms = []; const wins = [];
+    for (let b = 0; b < nb; b++) { const s = pickR(SETS), r = Math.floor(rnd() * 12); syms.push("@" + s.map(x => pc(x + r)).join(",")); wins.push(Math.floor(rnd() * 8) + 1); }
+    syms[nb - 1] = "@" + [4, 9, 2, 7, 11].join(",");
+    const bars = makeBars(syms, mi);
+    for (let b = 0; b < nb; b++) {
+      const lo = wins[b], pat = b === nb - 1 ? [4] : patternFor(meter, 2, false, { noRest: true, firstLong: true });
+      let t = 0;
+      pat.forEach((x, i) => {
+        const d = Math.abs(x), ch = chordAt(bars[b], t);
+        if (i === 0 || (b === nb - 1)) {
+          const v = voicing(ch.pcs, lo, lo + 3, { sets: rnd() < .5 ? STRSETS : STRSETS4, minDistinct: 3 }) || voicing(ch.pcs, lo, lo + 4, { minDistinct: 2 }) || [OPENW[3] + lo];
+          ev.push({ bar: b, t, d, ns: v, v: 1, mark: i === 0 ? { pos: ROMAN[lo] } : null });
+        } else {
+          const pool = poolPos(lo, lo + 4, [1, 2, 3]), prev = ev[ev.length - 1].ns.slice(-1)[0];
+          const c = pool.filter(m => Math.abs(m - prev) <= 7 && m !== prev);
+          ev.push({ bar: b, t, d, ns: [pickR(c.length ? c : pool)], v: 1 });
+        }
+        t += d;
+      });
+    }
+  } else {
+    syms = pageProg(p, nb);
+    const bars = makeBars(syms, mi);
+    const base = { bars, mi, meter, key, tier: st.tier, leap: st.leap || 7, rep: st.rep == null ? .5 : st.rep };
+    if (st.kind === "bass" || st.kind === "poly") {
+      const bass = []; let pb = null;
+      for (let b = 0; b < nb; b++) {
+        const slots = st.kind === "bass" ? [[0, mi.q]] : mi.beats.map((x, i) => [x, (mi.beats[i + 1] != null ? mi.beats[i + 1] : mi.q) - x]);
+        slots.forEach(([t, d], i) => {
+          const ch = chordAt(bars[b], t), root = ch.pcs[0];
+          let c = st.bassPool.filter(m => i === 0 ? pc(m) === root : ch.pcs.includes(pc(m)));
+          if (i > 0 && rnd() < .35) c = st.bassPool.filter(m => allowedPcs(key, ch).includes(pc(m)) && pb != null && Math.abs(m - pb) <= 2 && m !== pb);
+          if (!c.length) c = st.bassPool.filter(m => ch.pcs.includes(pc(m)));
+          if (!c.length) c = st.bassPool;
+          const m = pb == null ? c[0] : c.reduce((a, x) => Math.abs(x - pb) < Math.abs(a - pb) ? x : a);
+          pb = m; bass.push({ bar: b, t, d, ns: [m], v: 2 });
+        });
+      }
+      const bassAt = (b, t) => { const x = bass.filter(e => e.bar === b && e.t <= t + 1e-6).pop(); return x ? x.ns[0] : 52; };
+      const mel = genLine(Object.assign({}, base, { pool: st.pool, noRest: true, minPitch: (b, t) => bassAt(b, t) + 3 }));
+      ev = mel.concat(bass);
+      if (st.pos) marks.push({ bar: 0, t: 0, pos: st.pos });
+    } else if (st.kind === "chords") {
+      const win = pickR(st.win), lo = win[0], hi = win[1];
+      const mel = genLine(Object.assign({}, base, { pool: poolPos(lo, hi, [1, 2, 3]), noRest: true, firstLong: true,
+        skip: (b, t, i) => i === 0 }));
+      const chords = [];
+      for (let b = 0; b < nb; b++) {
+        const first = mel.find(e => e.bar === b) || { t: mi.q };
+        const d = b === nb - 1 && !mel.some(e => e.bar === b) ? mi.q : first.t;
+        const ch = chordAt(bars[b], 0);
+        const v = voicing(ch.pcs, lo, hi, { open: lo === 0, root: ch.pcs[0], minDistinct: 2 }) || voicing(ch.pcs, Math.max(0, lo - 1), hi + 1, { open: true }) || [OPENW[5] + 0];
+        chords.push({ bar: b, t: 0, d: d > 0 ? d : mi.q, ns: v, v: 1 });
+      }
+      ev = mel.concat(chords);
+      if (lo > 0) marks.push({ bar: 0, t: 0, pos: ROMAN[lo] });
+    } else if (st.kind === "pos") {
+      const w1 = pickR(st.wins), w2 = rnd() < .6 ? pickR(st.wins) : w1, half = nb / 2;
+      const winAt = b => b < half ? w1 : w2;
+      ev = genLine(Object.assign({}, base, { pool: poolPos(5, 13, [1, 2, 3, 4, 5]), poolAt: b => poolPos(winAt(b)[0], winAt(b)[1], [1, 2, 3, 4, 5]) }));
+      marks.push({ bar: 0, t: 0, pos: ROMAN[w1[0]] });
+      if (w2 !== w1) marks.push({ bar: half, t: 0, pos: ROMAN[w2[0]] });
+    } else if (st.kind === "cad") {
+      const pat = b => b === nb - 1 ? [4] : b === 0 ? [.25, .25, .25, .25, .25, .25, .25, .25, .5, .5, .5, .5] : pickR(RB["4/4"][4]);
+      ev = genLine(Object.assign({}, base, { pool: st.pool, pat, leap: 4, run: true, rep: 0, pcsAt: (b, t) => { const ch = chordAt(bars[b], t); return ch.pcs.length >= 5 ? ch.pcs : allowedPcs(XKEYS.cad.tonic != null ? { mode: "x", scale: tr(NMIN, 9).concat([8]) } : key, ch); } }));
+    } else {
+      ev = genLine(Object.assign({}, base, { pool: st.pool }));
+      if (st.pos) marks.push({ bar: 0, t: 0, pos: st.pos });
+    }
+  }
+  ev.sort((a, b) => a.bar - b.bar || a.t - b.t || a.v - b.v);
+  for (const m of marks) { const e = ev.find(x => x.bar === m.bar && !x.rest && x.v === 1); if (e) e.mark = { pos: m.pos }; }
+  if (st.str1) { let run = false; for (const e of ev) { if (e.rest) continue; const hi = e.ns[0] > st.str1; if (hi && !run) e.mark = { str: 1 }; run = hi; } }
+  const page = { p, st, key, meter, mi, nb, syms, bars: makeBars(syms, mi), ev, bpm: p.bpm };
+  return page;
+}
+function checklist(page) {
+  const notes = page.ev.filter(e => !e.rest).flatMap(e => e.ns), lo = Math.min(...notes), hi = Math.max(...notes);
+  const nm = w => { const s = spell(w, page.key, 0); return noteName(s.l, s.a) + (s.oct); };
+  const sh = Math.min(...page.ev.map(e => e.d));
+  const durName = { 4: "𝅝", 3: "𝅗𝅥.", 2: "𝅗𝅥", 1.5: "♩.", 1: "♩", .75: "♪.", .5: "♪", .25: "𝅘𝅥𝅯" }[sh] || "♪";
+  const pos = page.ev.filter(e => e.mark && e.mark.pos).map(e => e.mark.pos);
+  return [[t("ck_key"), keyLabel(page.p)], [t("ck_meter"), page.meter], [t("ck_range"), nm(lo) + " · " + nm(hi)], [t("ck_rhythm"), durName], [t("ck_pos"), pos.length ? pos.join(" → ") : page.st.str1 ? "I → ① XII" : "I"]];
+}
+
+/* ---------------- engraving ---------------- */
+const CLEF = 'M13 31 C9 31 8 26 12 24 C18 21 23 27 21 33 C19 40 6 41 4 33 C2 25 10 17 15 11 C20 5 21 -6 17 -12 C14 -16 10 -10 11 -4 L16 48 C17 54 11 56 9 52';
+const SHARP_STEPS = [38, 35, 39, 36, 33, 37, 34], FLAT_STEPS = [34, 37, 33, 36, 32, 35, 31];
+let LAYOUT = null;
+function engrave(page, W) {
+  const dense = Math.max(...RANGE(0, page.nb - 1).map(b => new Set(page.ev.filter(e => e.bar === b).map(e => e.t)).size)) > 10;
+  const sp = W >= 700 ? 9 : 8, perSys = W >= 760 ? (dense ? 3 : 4) : 2, mi = page.mi, key = page.key, sig = key.sig || 0, nsig = Math.abs(sig);
+  const sysH = 21 * sp, top0 = 2 * sp;
+  const nSys = Math.ceil(page.nb / perSys), H = top0 + nSys * sysH + sp;
+  const f = n => n.toFixed(1);
+  let g = "";
+  const lay = { sys: [], bars: [], ev: [], sp, perSys, W, H };
+  // spelled notes
+  const spelt = page.ev.map(e => e.rest ? [] : e.ns.map(w => spell(w, key, e.pref != null ? e.pref : 0)));
+  // per bar natural widths
+  const barW = [];
+  for (let b = 0; b < page.nb; b++) {
+    const evs = page.ev.map((e, i) => [e, i]).filter(([e]) => e.bar === b);
+    const on = [...new Set(evs.map(([e]) => e.t))].sort((x, y) => x - y);
+    let w = 1.6 * sp; const xs = {};
+    on.forEach((t0, k) => {
+      const acc = evs.some(([e, i]) => near(e.t, t0) && spelt[i].some(s => s.a !== 0));
+      if (acc) w += 1.1 * sp;
+      xs[t0] = w;
+      const nx = k < on.length - 1 ? on[k + 1] : mi.q;
+      w += 2.2 * sp + 2.6 * sp * Math.sqrt(nx - t0);
+    });
+    barW.push({ w: w + .6 * sp, xs, on });
+  }
+  for (let s = 0; s < nSys; s++) {
+    const y0 = top0 + s * sysH + 8 * sp, bars = RANGE(s * perSys, Math.min(page.nb, (s + 1) * perSys) - 1);
+    const Y = st => y0 + 4 * sp - (st - 30) * sp / 2;
+    let x = 4;
+    const lineAt = g.length;
+    g += `<line x1="4" x2="4" y1="${y0}" y2="${y0 + 4 * sp}" stroke="currentColor" stroke-width="1.2"/>`;
+    g += `<g transform="translate(${x + 4},${y0}) scale(${sp / 10})"><path d="${CLEF}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="9.6" cy="51" r="2.8" fill="currentColor"/><text x="10" y="68" text-anchor="middle" style="font:700 11px Archivo,sans-serif" fill="currentColor">8</text></g>`;
+    x += 3.4 * sp;
+    for (let k = 0; k < nsig; k++) { const st = sig > 0 ? SHARP_STEPS[k] : FLAT_STEPS[k]; g += accGlyph(x + k * 1.2 * sp, Y(st), sig > 0 ? 1 : -1, sp); }
+    x += nsig * 1.2 * sp + .8 * sp;
+    if (s === 0) {
+      g += `<text x="${f(x + sp)}" y="${f(y0 + 1.95 * sp)}" text-anchor="middle" style="font:800 ${f(2.6 * sp)}px Archivo,sans-serif;font-stretch:90%" fill="currentColor">${mi.num}</text><text x="${f(x + sp)}" y="${f(y0 + 3.95 * sp)}" text-anchor="middle" style="font:800 ${f(2.6 * sp)}px Archivo,sans-serif;font-stretch:90%" fill="currentColor">${mi.den}</text>`;
+      x += 2.6 * sp;
+    }
+    g += `<text x="4" y="${f(y0 - 1.2 * sp)}" style="font:400 ${f(1.2 * sp)}px 'Chivo Mono',monospace" fill="currentColor" opacity=".55">${bars[0] + 1}</text>`;
+    const tot = bars.reduce((a, b) => a + barW[b].w, 0), avail = W - 6 - x;
+    let k = avail / tot;
+    if (bars.length < perSys && lay.k) k = Math.min(k, lay.k * 1.15); else lay.k = k;
+    const xEnd = x + tot * k;
+    let staff = ""; for (let q = 0; q < 5; q++) staff += `<line x1="4" x2="${f(xEnd)}" y1="${f(y0 + q * sp)}" y2="${f(y0 + q * sp)}" stroke="currentColor" stroke-width="1" opacity=".8"/>`;
+    g = g.slice(0, lineAt) + staff + g.slice(lineAt);
+    lay.sys.push({ y0, sp });
+    bars.forEach(b => {
+      const bw = barW[b].w * k, x0 = x;
+      lay.bars[b] = { s, x0, x1: x0 + bw, xs: Object.fromEntries(Object.entries(barW[b].xs).map(([t0, v]) => [t0, x0 + v * k])), on: barW[b].on, y0 };
+      x += bw;
+      const last = b === page.nb - 1;
+      if (last) g += `<line x1="${f(x - 5)}" x2="${f(x - 5)}" y1="${y0}" y2="${y0 + 4 * sp}" stroke="currentColor" stroke-width="1.2"/><line x1="${f(x - 1.5)}" x2="${f(x - 1.5)}" y1="${y0}" y2="${y0 + 4 * sp}" stroke="currentColor" stroke-width="3.5"/>`;
+      else g += `<line x1="${f(x)}" x2="${f(x)}" y1="${y0}" y2="${y0 + 4 * sp}" stroke="currentColor" stroke-width="1.2"/>`;
+    });
+  }
+  // notes, bar by bar
+  for (let b = 0; b < page.nb; b++) {
+    const B = lay.bars[b], y0 = B.y0, Y = st => y0 + 4 * sp - (st - 30) * sp / 2;
+    const idx = page.ev.map((e, i) => i).filter(i => page.ev[i].bar === b);
+    const twoV = idx.some(i => page.ev[i].v === 2);
+    const accState = {}; const ka = keyAcc(sig);
+    // accidentals in time order
+    const accOf = {};
+    idx.slice().sort((i, j) => page.ev[i].t - page.ev[j].t || page.ev[i].v - page.ev[j].v).forEach(i => {
+      accOf[i] = spelt[i].map(s => { const cur = accState[s.step] != null ? accState[s.step] : ka[s.l]; if (s.a !== cur) { accState[s.step] = s.a; return s.a === 0 ? 0 : s.a; } return null; });
+    });
+    // stems and beams per voice
+    for (const v of [1, 2]) {
+      const vi = idx.filter(i => page.ev[i].v === v);
+      if (!vi.length) continue;
+      const units = METERS[page.meter].g;
+      const unitOf = t => { let u = 0; for (let k = 0; k < units.length - 1; k++) if (t >= units[k] - 1e-6) u = k; return u; };
+      const groups = []; let cur = [];
+      const flush = () => { if (cur.length) groups.push(cur); cur = []; };
+      vi.forEach(i => {
+        const e = page.ev[i];
+        if (e.rest || e.d >= 1) { flush(); groups.push([i]); return; }
+        const u = unitOf(e.t), endU = e.t + e.d <= units[u + 1] + 1e-6;
+        if (!endU) { flush(); groups.push([i]); return; }
+        if (cur.length && unitOf(page.ev[cur[0]].t) !== u) flush();
+        cur.push(i);
+      });
+      flush();
+      for (const gr of groups) {
+        const evs = gr.map(i => page.ev[i]);
+        if (evs[0].rest) { g += restGlyph(gr[0], evs[0], B, Y, sp, twoV ? v : 0); continue; }
+        const steps = gr.map(i => spelt[i].map(s => s.step));
+        const avg = steps.flat().reduce((a, c) => a + c, 0) / steps.flat().length;
+        const up = twoV ? v === 1 : avg < 34;
+        const heads = gr.map((i, k) => noteHeads(i, page.ev[i], spelt[i], accOf[i], B, Y, sp, up));
+        heads.forEach(h => g += h.svg);
+        if (gr.length === 1) {
+          const e = evs[0], h = heads[0];
+          if (e.d < 4) {
+            const tip = up ? h.yTop - 3.5 * sp : h.yBot + 3.5 * sp;
+            g += `<g data-e="${gr[0]}" class="ev"><line x1="${f(h.sx)}" x2="${f(h.sx)}" y1="${f(up ? h.yBot : h.yTop)}" y2="${f(tip)}" stroke="currentColor" stroke-width="1.4"/>`;
+            const fl = e.d === .5 || e.d === .75 ? 1 : e.d === .25 ? 2 : 0;
+            for (let q = 0; q < fl; q++) { const ty = tip + (up ? 1 : -1) * q * .8 * sp; g += up ? `<path d="M${f(h.sx)} ${f(ty)} c${f(.1 * sp)} ${f(.75 * sp)} ${f(.95 * sp)} ${f(.85 * sp)} ${f(.75 * sp)} ${f(2 * sp)} c${f(-.1 * sp)} ${f(-.75 * sp)} ${f(-.4 * sp)} ${f(-.95 * sp)} ${f(-.75 * sp)} ${f(-1.15 * sp)}z" fill="currentColor"/>` : `<path d="M${f(h.sx)} ${f(ty)} c${f(.1 * sp)} ${f(-.75 * sp)} ${f(.95 * sp)} ${f(-.85 * sp)} ${f(.75 * sp)} ${f(-2 * sp)} c${f(-.1 * sp)} ${f(.75 * sp)} ${f(-.4 * sp)} ${f(.95 * sp)} ${f(-.75 * sp)} ${f(1.15 * sp)}z" fill="currentColor"/>`; }
+            g += `</g>`;
+          }
+        } else {
+          // beam
+          const xs = heads.map(h => h.sx), ys = heads.map(h => up ? h.yTop - 3.3 * sp : h.yBot + 3.3 * sp);
+          let y1 = ys[0], y2 = ys[ys.length - 1];
+          const dy = Math.max(-sp, Math.min(sp, y2 - y1)); y2 = y1 + dy;
+          const at = x0 => y1 + (y2 - y1) * (x0 - xs[0]) / (xs[xs.length - 1] - xs[0] || 1);
+          let shift = 0;
+          heads.forEach((h, k) => { const need = up ? (h.yTop - 2.6 * sp) - at(xs[k]) : at(xs[k]) - (h.yBot + 2.6 * sp); if (need < shift) shift = need; });
+          y1 += up ? shift : -shift; y2 += up ? shift : -shift;
+          const th = .5 * sp, s2 = up ? .8 * sp : -.8 * sp;
+          g += `<g data-e="${gr.join(" ")}" class="ev">`;
+          heads.forEach((h, k) => g += `<line x1="${f(h.sx)}" x2="${f(h.sx)}" y1="${f(up ? h.yBot : h.yTop)}" y2="${f(at(xs[k]))}" stroke="currentColor" stroke-width="1.4"/>`);
+          const beam = (xa, xb, off) => `<polygon points="${f(xa)},${f(at(xa) + off)} ${f(xb)},${f(at(xb) + off)} ${f(xb)},${f(at(xb) + off + (up ? th : -th))} ${f(xa)},${f(at(xa) + off + (up ? th : -th))}" fill="currentColor"/>`;
+          g += beam(xs[0], xs[xs.length - 1], 0);
+          evs.forEach((e, k) => {
+            if (e.d > .25) return;
+            const prevS = k > 0 && evs[k - 1].d <= .25, nextS = k < evs.length - 1 && evs[k + 1].d <= .25;
+            if (nextS) g += beam(xs[k], xs[k + 1], s2);
+            else if (!prevS) { const dir = k > 0 ? -1 : 1; g += beam(dir < 0 ? xs[k] - 1.1 * sp : xs[k], dir < 0 ? xs[k] : xs[k] + 1.1 * sp, s2); }
+          });
+          g += `</g>`;
+        }
+        // marks above
+        gr.forEach((i, k) => {
+          const e = page.ev[i]; if (!e.mark) return;
+          const yy = Math.min(y0 - 1.6 * sp, heads[k].yTop - (up ? 4.6 : 1.6) * sp);
+          if (e.mark.pos) g += `<text x="${f(heads[k].x - .6 * sp)}" y="${f(yy)}" style="font:italic 700 ${f(1.6 * sp)}px Archivo,serif" fill="currentColor">${e.mark.pos}</text>`;
+          if (e.mark.str) g += `<circle cx="${f(heads[k].x)}" cy="${f(yy - .5 * sp)}" r="${f(.9 * sp)}" fill="none" stroke="currentColor" stroke-width="1.1"/><text x="${f(heads[k].x)}" y="${f(yy - .5 * sp + .45 * sp)}" text-anchor="middle" style="font:700 ${f(1.2 * sp)}px Archivo,sans-serif" fill="currentColor">${e.mark.str}</text>`;
+        });
+      }
+    }
+  }
+  lay.ev = page.ev.map((e, i) => ({ b: e.bar, x: (lay.bars[e.bar].xs[e.t] || lay.bars[e.bar].x0) }));
+  LAYOUT = lay;
+  const ph = `<rect id="ph" x="0" y="0" width="${f(1.4 * sp)}" height="${f(9 * sp)}" rx="${f(.7 * sp)}" fill="#f5c518" opacity="0" style="mix-blend-mode:multiply"/>`;
+  return `<svg viewBox="0 0 ${W} ${f(H)}" role="img" aria-label="score" style="color:var(--paperInk)">${ph}${g}</svg>`;
+}
+function accGlyph(x, y, a, sp) {
+  const f = n => n.toFixed(1), h = sp;
+  if (a === 1 || a === 2) return `<g stroke="currentColor" fill="currentColor"><line x1="${f(x - .25 * h)}" x2="${f(x - .25 * h)}" y1="${f(y - 1.3 * h)}" y2="${f(y + 1.4 * h)}" stroke-width="1"/><line x1="${f(x + .25 * h)}" x2="${f(x + .25 * h)}" y1="${f(y - 1.4 * h)}" y2="${f(y + 1.3 * h)}" stroke-width="1"/><polygon points="${f(x - .55 * h)},${f(y - .3 * h)} ${f(x + .55 * h)},${f(y - .55 * h)} ${f(x + .55 * h)},${f(y - .3 * h)} ${f(x - .55 * h)},${f(y - .05 * h)}" stroke-width=".5"/><polygon points="${f(x - .55 * h)},${f(y + .45 * h)} ${f(x + .55 * h)},${f(y + .2 * h)} ${f(x + .55 * h)},${f(y + .45 * h)} ${f(x - .55 * h)},${f(y + .7 * h)}" stroke-width=".5"/></g>`;
+  if (a === -1 || a === -2) return `<path d="M${f(x - .3 * h)} ${f(y - 1.9 * h)} L${f(x - .3 * h)} ${f(y + .5 * h)} C${f(x + .3 * h)} ${f(y + .15 * h)} ${f(x + .75 * h)} ${f(y - .2 * h)} ${f(x + .55 * h)} ${f(y - .45 * h)} C${f(x + .35 * h)} ${f(y - .7 * h)} ${f(x - .05 * h)} ${f(y - .45 * h)} ${f(x - .3 * h)} ${f(y - .2 * h)}" fill="none" stroke="currentColor" stroke-width="1.3"/>`;
+  return `<g stroke="currentColor"><line x1="${f(x - .3 * h)}" x2="${f(x - .3 * h)}" y1="${f(y - 1.3 * h)}" y2="${f(y + .45 * h)}" stroke-width="1"/><line x1="${f(x + .3 * h)}" x2="${f(x + .3 * h)}" y1="${f(y - .45 * h)}" y2="${f(y + 1.3 * h)}" stroke-width="1"/><line x1="${f(x - .3 * h)}" x2="${f(x + .3 * h)}" y1="${f(y - .2 * h)}" y2="${f(y - .4 * h)}" stroke-width="2.2"/><line x1="${f(x - .3 * h)}" x2="${f(x + .3 * h)}" y1="${f(y + .4 * h)}" y2="${f(y + .2 * h)}" stroke-width="2.2"/></g>`;
+}
+function noteHeads(i, e, sp_, acc, B, Y, sp, up) {
+  const f = n => n.toFixed(1), x = B.xs[e.t];
+  const st = sp_.map(s => s.step), order = st.map((s, k) => k).sort((a, b) => st[a] - st[b]);
+  let svg = `<g data-e="${i}" class="ev">`;
+  const hollow = e.d >= 2, rx = .66 * sp, ry = .48 * sp;
+  let yTop = 1e9, yBot = -1e9, prevStep = null, shifted = false;
+  const sx = up ? x + rx * .92 : x - rx * .92;
+  // ledger lines
+  const lo = Math.min(...st), hi = Math.max(...st);
+  for (let s = 28; s >= lo; s -= 2) svg += `<line x1="${f(x - 1.1 * sp)}" x2="${f(x + 1.1 * sp)}" y1="${f(Y(s))}" y2="${f(Y(s))}" stroke="currentColor" stroke-width="1.1"/>`;
+  for (let s = 40; s <= hi; s += 2) svg += `<line x1="${f(x - 1.1 * sp)}" x2="${f(x + 1.1 * sp)}" y1="${f(Y(s))}" y2="${f(Y(s))}" stroke="currentColor" stroke-width="1.1"/>`;
+  let accX = x - 1.6 * sp, accN = 0;
+  order.slice().reverse().forEach(k => {
+    const a = acc && acc[k];
+    if (a != null) { svg += accGlyph(accX - (accN % 2) * 1.1 * sp, Y(st[k]), a === 0 ? 0 : a, sp); accN++; }
+  });
+  order.forEach(k => {
+    const s = st[k], y = Y(s);
+    let hx = x;
+    if (prevStep != null && s - prevStep === 1 && !shifted) { hx = up ? x + 2 * rx * .92 : x - 2 * rx * .92; shifted = true; } else shifted = false;
+    prevStep = s;
+    svg += `<ellipse cx="${f(hx)}" cy="${f(y)}" rx="${f(rx)}" ry="${f(ry)}" transform="rotate(-20 ${f(hx)} ${f(y)})" fill="${hollow ? "none" : "currentColor"}" stroke="currentColor" stroke-width="${hollow ? 1.6 : 0}"/>`;
+    if (hollow) svg += `<ellipse cx="${f(hx)}" cy="${f(y)}" rx="${f(rx * .55)}" ry="${f(ry * .45)}" transform="rotate(-35 ${f(hx)} ${f(y)})" fill="var(--paper)"/>`;
+    if ([3, 1.5, .75].includes(e.d)) svg += `<circle cx="${f(x + 1.25 * sp)}" cy="${f(y - (s % 2 === 0 ? .5 * sp : 0))}" r="${f(.18 * sp)}" fill="currentColor"/>`;
+    yTop = Math.min(yTop, y); yBot = Math.max(yBot, y);
+    if (S.names) { const sp1 = sp_[k]; svg += `<text x="${f(hx)}" y="${f(B.y0 + 4 * sp + 6 * sp + (e.v === 2 ? 1.6 * sp : 0) - (sp_.length - 1 - order.indexOf(k)) * 1.3 * sp)}" text-anchor="middle" style="font:600 ${f(1.15 * sp)}px Archivo,sans-serif" fill="currentColor" opacity=".7">${noteName(sp1.l, sp1.a)}</text>`; }
+  });
+  svg += `</g>`;
+  return { svg, x, sx, yTop, yBot };
+}
+function restGlyph(i, e, B, Y, sp, v) {
+  const f = n => n.toFixed(1), x = B.xs[e.t], mid = Y(34) + (v === 1 ? -2 * sp : v === 2 ? 2 * sp : 0);
+  let s = "";
+  if (e.d >= 4) s = `<rect x="${f(x - .6 * sp)}" y="${f(Y(36))}" width="${f(1.2 * sp)}" height="${f(.5 * sp)}" fill="currentColor"/>`;
+  else if (e.d >= 2) s = `<rect x="${f(x - .6 * sp)}" y="${f(Y(34) - .5 * sp)}" width="${f(1.2 * sp)}" height="${f(.5 * sp)}" fill="currentColor"/>`;
+  else if (e.d >= 1) s = `<path d="M${f(x - .2 * sp)} ${f(mid - 1.5 * sp)} l${f(.6 * sp)} ${f(.8 * sp)} l${f(-.55 * sp)} ${f(.75 * sp)} l${f(.6 * sp)} ${f(.75 * sp)} c${f(-.6 * sp)} ${f(-.25 * sp)} ${f(-.9 * sp)} ${f(.2 * sp)} ${f(-.3 * sp)} ${f(.85 * sp)} c${f(-.95 * sp)} ${f(-.7 * sp)} ${f(-.6 * sp)} ${f(-1.4 * sp)} ${f(.1 * sp)} ${f(-1.15 * sp)} l${f(-.6 * sp)} ${f(-.7 * sp)} l${f(.5 * sp)} ${f(-.7 * sp)}z" fill="currentColor"/>`;
+  else {
+    const n = e.d <= .25 ? 2 : 1;
+    s = `<line x1="${f(x + .45 * sp)}" y1="${f(mid - .9 * sp)}" x2="${f(x - .15 * sp)}" y2="${f(mid + (n === 2 ? 1.6 : .9) * sp)}" stroke="currentColor" stroke-width="1.3"/>`;
+    for (let k = 0; k < n; k++) s += `<circle cx="${f(x - .25 * sp - k * .25 * sp)}" cy="${f(mid - .7 * sp + k * .9 * sp)}" r="${f(.32 * sp)}" fill="currentColor"/><path d="M${f(x - .25 * sp - k * .25 * sp)} ${f(mid - .5 * sp + k * .9 * sp)} q${f(.4 * sp)} ${f(.2 * sp)} ${f(.75 * sp - k * .05 * sp)} ${f(-.25 * sp)}" stroke="currentColor" stroke-width="1" fill="none"/>`;
+  }
+  return `<g data-e="${i}" class="ev rest">${s}</g>`;
+}
+</script>
+<script>
+"use strict";
+/* ---------------- sound: a small orchestra in the browser ---------------- */
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const AU = {
+  ctx: null, out: null, rev: null, bus: null, srcs: [], ks: {},
+  init() {
+    if (this.ctx) { if (this.ctx.state !== "running") this.ctx.resume(); return; }
+    const C = window.AudioContext || window.webkitAudioContext; this.ctx = new C({ latencyHint: "interactive" });
+    const c = this.ctx, comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3; comp.connect(c.destination);
+    this.out = c.createGain(); this.out.gain.value = S.vol; this.out.connect(comp);
+    this.rev = c.createConvolver(); this.rev.buffer = this.impulse(2.6); const rg = c.createGain(); rg.gain.value = .32; this.rev.connect(rg); rg.connect(this.out);
+  },
+  impulse(sec) { const c = this.ctx, n = Math.floor(c.sampleRate * sec), b = c.createBuffer(2, n, c.sampleRate); for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.4); } return b; },
+  newBus() { this.kill(); const c = this.ctx; this.bus = c.createGain(); this.bus.connect(this.out); this.bus.connect(this.rev); return this.bus; },
+  kill() {
+    if (!this.bus) return;
+    const b = this.bus, now = this.ctx.currentTime; try { b.gain.cancelScheduledValues(now); b.gain.setTargetAtTime(0, now, .04); } catch (e) { }
+    const s = this.srcs; this.srcs = []; setTimeout(() => { s.forEach(x => { try { x.stop(); } catch (e) { } }); try { b.disconnect(); } catch (e) { } }, 250);
+    this.bus = null;
+  },
+  env(g, t, a, peak, d, rel) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.setValueAtTime(peak, t + Math.max(a, d - .02)); g.gain.exponentialRampToValueAtTime(.0003, t + d + rel); },
+  osc(type, f, t, end, dest, det) { const o = this.ctx.createOscillator(); o.type = type; o.frequency.value = f; if (det) o.detune.value = det; o.connect(dest); o.start(t); o.stop(end); this.srcs.push(o); return o; },
+  strings(t, m, d, v) {
+    const c = this.ctx, g = c.createGain(), lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = Math.min(4200, 700 + mtof(m) * 2.2); lp.Q.value = .4;
+    this.env(g, t, Math.min(.22, d * .35), (v || .5) * .085, d, .5); lp.connect(g); g.connect(this.bus);
+    for (const det of [-9, 0, 8]) this.osc("sawtooth", mtof(m), t, t + d + .6, lp, det);
+  },
+  bass(t, m, d, v) {
+    const c = this.ctx, g = c.createGain(), lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 520; lp.Q.value = .7;
+    this.env(g, t, .04, (v || .5) * .22, d, .25); lp.connect(g); g.connect(this.bus);
+    this.osc("sawtooth", mtof(m), t, t + d + .35, lp); this.osc("sine", mtof(m), t, t + d + .35, lp);
+  },
+  wind(t, m, d, v) {
+    const c = this.ctx, g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+    lfo.frequency.value = 5.2; lg.gain.value = 6; lfo.connect(lg); lfo.start(t); lfo.stop(t + d + .4); this.srcs.push(lfo);
+    this.env(g, t, .06, (v || .5) * .16, d, .18); g.connect(this.bus);
+    const o1 = this.osc("triangle", mtof(m), t, t + d + .3, g); lg.connect(o1.detune);
+    const g2 = c.createGain(); g2.gain.value = .3; g2.connect(g); const o2 = this.osc("sine", mtof(m) * 2, t, t + d + .3, g2); lg.connect(o2.detune);
+  },
+  ksBuf(m, dec, bright) {
+    const key = m + "|" + dec + "|" + bright; if (this.ks[key]) return this.ks[key];
+    const c = this.ctx, sr = c.sampleRate, f = mtof(m), N = Math.max(2, Math.round(sr / f)), len = Math.floor(sr * dec), out = new Float32Array(len), ring = new Float32Array(N);
+    let s = 0, pk = 0; for (let i = 0; i < N; i++) { s += bright * ((Math.random() * 2 - 1) - s); ring[i] = s; pk = Math.max(pk, Math.abs(s)); }
+    for (let i = 0; i < N; i++) ring[i] /= (pk || 1);
+    const g = Math.pow(.001, 1 / (f * dec));
+    for (let i = 0; i < len; i++) { const k = i % N, a = ring[k], b = ring[(k + 1) % N]; out[i] = a; ring[k] = g * .5 * (a + b); }
+    const fade = Math.floor(len * .15); for (let i = 0; i < fade; i++) out[len - 1 - i] *= i / fade;
+    const buf = c.createBuffer(1, len, sr); buf.copyToChannel ? buf.copyToChannel(out, 0) : buf.getChannelData(0).set(out);
+    return (this.ks[key] = buf);
+  },
+  pluck(kind, t, m, v) {
+    const P = { guitar: [2.4, .55, .5], pizz: [.6, .35, .45], harp: [1.8, .7, .32], harpsi: [1.2, .95, .22], cimb: [1.4, .9, .2] }[kind];
+    const src = this.ctx.createBufferSource(), g = this.ctx.createGain(); src.buffer = this.ksBuf(m, P[0], P[1]); g.gain.value = (v || .6) * P[2];
+    src.connect(g); g.connect(this.bus); src.start(t); this.srcs.push(src);
+  },
+  timp(t, m, v) {
+    const c = this.ctx, g = c.createGain(); g.gain.setValueAtTime((v || .5) * .5, t); g.gain.exponentialRampToValueAtTime(.0005, t + 1.6); g.connect(this.bus);
+    const o = this.osc("sine", mtof(m) * 1.02, t, t + 1.7, g); o.frequency.exponentialRampToValueAtTime(mtof(m), t + .12);
+    const o2 = this.osc("sine", mtof(m) * 1.5, t, t + .5, g);
+  },
+  click(t, acc) { const c = this.ctx, g = c.createGain(); g.gain.setValueAtTime(acc ? .32 : .18, t); g.gain.exponentialRampToValueAtTime(.0005, t + .05); g.connect(this.bus); this.osc("square", acc ? 1760 : 1180, t, t + .06, g); },
+  applause(level) {
+    const c = this.ctx, sr = c.sampleRate, dur = 2.5 + 2.5 * level, n = Math.floor(sr * dur), buf = c.createBuffer(2, n, sr);
+    const claps = Math.floor(40 + 380 * level * level);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      for (let k = 0; k < claps; k++) {
+        const t0 = Math.floor(Math.pow(Math.random(), 1.4) * (n - sr * .05)), amp = (.04 + Math.random() * .08) * (.4 + .6 * level), L = Math.floor(sr * (.008 + Math.random() * .012));
+        let prev = 0; for (let i = 0; i < L * 3; i++) { const w = Math.random() * 2 - 1, hp = w - prev; prev = w; d[t0 + i] += hp * amp * Math.exp(-i / L); }
+      }
+      for (let i = 0; i < n; i++) d[i] *= Math.min(1, (n - i) / (sr * 1.2));
+    }
+    const src = c.createBufferSource(), g = c.createGain(); g.gain.value = .9; src.buffer = buf; src.connect(g); g.connect(this.out); g.connect(this.rev); src.start(c.currentTime + .1);
+  }
+};
+// the orchestra plays the harmony of each bar, in the style of the piece
+function spreadV(pcs) {
+  const set = pcs.length > 4 ? [pcs[0], pcs[1], pcs[Math.floor(pcs.length / 2)], pcs[pcs.length - 1]] : pcs;
+  const bass = 36 + pc(set[0]);
+  const mid = set.map(p => 55 + pc(p - 55)).sort((a, b) => a - b);
+  const top = mid.map(x => x + 12).filter(x => x <= 86).slice(-2);
+  return { bass, mid, top };
+}
+function arrange(style, bars, mi, t0, spb, meter, opt) {
+  opt = opt || {};
+  bars.forEach((bar, b) => {
+    const T0 = t0 + b * mi.q * spb;
+    if (style === "cadenza") {
+      const v = spreadV(bar.chords[0].pcs);
+      if (b === 0 && !opt.intro) { v.mid.concat(v.top).forEach(m => AU.strings(T0, m, 1.6 * spb, .7)); AU.bass(T0, v.bass, 1.6 * spb, .7); AU.timp(T0, 33, .8); }
+      else if (b > 0 && b < bars.length - 1) AU.strings(T0, 81, mi.q * spb, .12);
+      return;
+    }
+    bar.chords.forEach(ch => {
+      const T = T0 + ch.t * spb, D = ch.d * spb, v = spreadV(ch.pcs), beats = Math.round(ch.d / (mi.den === 8 ? .5 : 1));
+      const unit = mi.den === 8 ? .5 : 1, U = unit * spb;
+      switch (style) {
+        case "air":
+          v.mid.forEach(m => AU.strings(T, m, D, .5)); v.top.slice(-1).forEach(m => AU.strings(T, m, D, .3));
+          for (let k = 0; k < beats; k++) AU.bass(T + k * U, v.bass + (k % 2 ? 12 : 0), U * .9, .45);
+          break;
+        case "classical":
+          v.top.forEach(m => AU.strings(T, m, D, .28));
+          for (let k = 0; k < beats * 2; k++) v.mid.forEach(m => AU.pluck("pizz", T + k * U / 2, m, .55));
+          for (let k = 0; k < beats; k += 2) AU.bass(T + k * U, v.bass, U * .8, .5);
+          break;
+        case "pizz":
+          v.top.forEach(m => AU.strings(T, m, D, .2));
+          for (let k = 0; k < beats; k++) v.mid.forEach(m => AU.pluck("pizz", T + k * U, m + (k % 2 ? 12 : 0), .7));
+          AU.pluck("pizz", T, v.bass, .9);
+          break;
+        case "canon":
+          AU.bass(T, v.bass, D * .97, .55); v.mid.forEach(m => AU.strings(T, m, D, .4)); v.top.slice(-1).forEach(m => AU.strings(T, m, D, .25));
+          break;
+        case "sarabande":
+          AU.bass(T, v.bass, U, .55); v.mid.forEach(m => AU.strings(T, m, U * .9, .4));
+          if (beats > 1) v.mid.concat(v.top.slice(-1)).forEach(m => AU.strings(T + U, m, U * Math.max(1, beats - 1), .5));
+          break;
+        case "satie":
+          AU.pluck("harp", T, v.bass, .9); v.top.forEach(m => AU.strings(T, m, D, .14));
+          for (let k = 1; k < beats; k++) v.mid.forEach(m => AU.pluck("harp", T + k * U, m, .55));
+          break;
+        case "romantic":
+          v.mid.forEach(m => AU.strings(T, m, D, .45)); v.top.forEach(m => AU.strings(T, m, D, .25)); AU.bass(T, v.bass, D, .45);
+          { const arp = v.mid.concat(v.top); for (let k = 0; k < beats * 2; k++) AU.pluck("harp", T + k * U / 2, arp[k % arp.length], .5); }
+          break;
+        case "minuet":
+          AU.bass(T, v.bass, U * .9, .55);
+          for (let k = 1; k < beats; k++) v.mid.forEach(m => AU.pluck("harp", T + k * U, m, .55));
+          v.top.slice(-1).forEach(m => AU.strings(T, m, D, .18));
+          break;
+        case "baroque":
+          for (let k = 0; k < beats; k++) AU.bass(T + k * U, k % 2 ? v.bass + 7 : v.bass, U * .85, .5);
+          for (let k = 0; k < beats * 2; k++) AU.pluck("harpsi", T + k * U / 2, v.mid.concat(v.top)[k % (v.mid.length + v.top.length)], .6);
+          v.top.slice(-1).forEach(m => AU.strings(T, m, D, .18));
+          break;
+        case "ostinato":
+          AU.bass(T, v.bass, D, .45);
+          [[0, 1], [1, .5], [1.5, .5], [2, 1], [3, 1]].forEach(([x, d]) => { if (x < ch.d) v.mid.concat(v.top.slice(-1)).forEach(m => AU.strings(T + x * spb, m, d * spb * .8, .42)); });
+          break;
+        case "sixeight":
+          for (let k = 0; k < Math.max(1, Math.round(ch.d / 1.5)); k++) AU.bass(T + k * 1.5 * spb, v.bass, 1.4 * spb, .5);
+          { const arp = [v.bass + 12].concat(v.mid, v.top); for (let k = 0; k < Math.round(ch.d / .5); k++) AU.pluck("harp", T + k * .5 * spb, arp[(k % 6) < 3 ? k % 6 : 6 - k % 6] || arp[0], .5); }
+          break;
+        case "habanera":
+          v.mid.forEach(m => AU.strings(T, m, D, .3));
+          for (let h = 0; h < ch.d; h += 2) [[0, .75, 0], [.75, .25, 0], [1, .5, 7], [1.5, .5, 0]].forEach(([x, d, iv]) => AU.bass(T + (h + x) * spb, v.bass + iv, d * spb * .85, .55));
+          break;
+        case "modern": {
+          const oct = p => pickR([48, 60, 72]) + p;
+          ch.pcs.forEach(p => AU.strings(T, oct(p), D, .16));
+          const n = 3 + Math.floor(rnd() * 3); for (let k = 0; k < n; k++) AU.pluck("pizz", T + Math.floor(rnd() * ch.d * 4) * spb / 4, pickR([60, 72, 84]) + pickR(ch.pcs), .6);
+          if (b % 4 === 0) AU.timp(T, 33 + pc(ch.pcs[0] - 9) % 12, .35);
+          break; }
+        case "dark":
+          v.mid.forEach(m => AU.strings(T, m - 12, D, .4)); v.mid.forEach(m => AU.strings(T, m, D, .22)); AU.bass(T, v.bass, D, .4);
+          if (b === 0) AU.timp(T, 36, .3);
+          break;
+        case "hungarian": {
+          AU.bass(T, v.bass, D, .45); AU.bass(T, v.bass + 7, D, .3);
+          const a = v.top.length > 1 ? v.top : v.mid.slice(-2);
+          for (let k = 0; k < ch.d * 4; k++) AU.pluck("cimb", T + k * spb / 4, a[k % 2] || a[0], k % 4 ? .45 : .7);
+          break; }
+        case "harmonics":
+          ch.pcs.forEach((p, k) => AU.strings(T, 72 + pc(p) + (k % 2 ? 12 : 0), D, .14)); AU.bass(T, 28 + pc(ch.pcs[0] - 4) + 12, D, .3);
+          for (let k = 0; k < 3; k++) AU.pluck("harp", T + rnd() * D, 72 + pickR(ch.pcs) + pickR([0, 12]), .35);
+          break;
+        case "bulgarian": {
+          const gs = METERS[meter].g;
+          gs.slice(0, -1).forEach((x, k) => { if (x >= ch.t - 1e-6 && x < ch.t + ch.d - 1e-6) { const tt0 = T0 + x * spb; AU.pluck("pizz", tt0, v.bass, .9); v.mid.forEach(m => AU.strings(tt0, m, (gs[k + 1] - x) * spb * .55, .42)); if (k === 0) AU.timp(tt0, 38, .45); } });
+          break; }
+        default:
+          v.mid.forEach(m => AU.strings(T, m, D, .4)); AU.bass(T, v.bass, D, .4);
+      }
+    });
+  });
+}
+function coda(style, pcs, T, spb, mi) {
+  const v = spreadV(pcs), D = Math.max(2.2, mi.q * spb * 1.2);
+  if (style === "cadenza") {
+    const e7 = spreadV([4, 8, 11, 2]); e7.mid.concat(e7.top).forEach(m => AU.strings(T, m, spb * 1.8, .6)); AU.bass(T, e7.bass, spb * 1.8, .6); AU.timp(T, 40, .6);
+    T += 2 * spb;
+  }
+  v.mid.concat(v.top).forEach(m => AU.strings(T, m, D, .55)); AU.bass(T, v.bass, D, .6); AU.bass(T, v.bass - 12 >= 28 ? v.bass - 12 : v.bass, D, .4);
+  AU.timp(T, 33 + ((v.bass - 33) % 12), .6);
+  return T + D + .8;
+}
+
+/* ---------------- listening: pitch of a single note (normalised autocorrelation) ---------------- */
+const MIC = {
+  ok: false, an: null, buf: null, denied: false,
+  async start() {
+    if (this.ok) return true;
+    if (window.__pvFake) { this.ok = true; return true; }
+    try {
+      const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      const c = AU.ctx, src = c.createMediaStreamSource(st); this.an = c.createAnalyser(); this.an.fftSize = 2048; this.buf = new Float32Array(2048); src.connect(this.an);
+      this.ok = true; return true;
+    } catch (e) { this.denied = true; return false; }
+  },
+  read() { if (!this.ok) return null; if (window.__pvFake) { const m = window.__pvFake(AU.ctx.currentTime); return m == null ? null : { m, c: 1, r: .1 }; } this.an.getFloatTimeDomainData(this.buf); return detectPitch(this.buf, AU.ctx.sampleRate); }
+};
+function detectPitch(x, sr) {
+  const N = x.length; let rms = 0; for (let i = 0; i < N; i++) rms += x[i] * x[i]; rms = Math.sqrt(rms / N);
+  if (rms < .006) return null;
+  const minT = Math.floor(sr / 1400), maxT = Math.min(Math.floor(sr / 75), N - 600), W = N - maxT;
+  const ns = new Float32Array(maxT + 2);
+  for (let tau = minT; tau <= maxT + 1; tau++) { let r = 0, m = 0; for (let j = 0; j < W; j++) { const a = x[j], b = x[j + tau]; r += a * b; m += a * a + b * b; } ns[tau] = m > 1e-9 ? 2 * r / m : 0; }
+  let tau = minT; while (tau < maxT && ns[tau] > 0) tau++;
+  let gmax = 0; for (let k = tau; k <= maxT; k++) if (ns[k] > gmax) gmax = ns[k];
+  if (gmax < .82) return null;
+  let best = -1;
+  for (let k = tau + 1; k < maxT; k++) if (ns[k] > ns[k - 1] && ns[k] >= ns[k + 1] && ns[k] >= .9 * gmax) { best = k; break; }
+  if (best < 0) return null;
+  const a = ns[best - 1], b = ns[best], c = ns[best + 1], sh = (a - c) / (2 * (a - 2 * b + c) || 1);
+  const f = sr / (best + sh);
+  return { m: 69 + 12 * Math.log2(f / 440), c: b, r: rms };
+}
+
+/* ---------------- a performance ---------------- */
+let PAGE = null, PERF = null, LEVEL = S.level || 0;
+const bpmNow = p => Math.round(p.bpm * S.tempo / 100);
+function stopPerf(silent) {
+  if (!PERF) return;
+  PERF.timers.forEach(x => clearTimeout(x)); clearInterval(PERF.iv); cancelAnimationFrame(PERF.raf);
+  AU.kill(); const ph = $("ph"); if (ph) ph.setAttribute("opacity", "0");
+  PERF = null;
+  if (!silent) setStatus("");
+}
+function setStatus(html) { const s = $("status"); if (s) s.innerHTML = html; }
+function groupsOf(page) {
+  const m = new Map();
+  page.ev.forEach((e, i) => { if (e.rest) return; const k = e.bar + ":" + e.t; if (!m.has(k)) m.set(k, { bar: e.bar, t: e.t, d: e.d, idx: [], exp: [] }); const g = m.get(k); g.idx.push(i); g.d = Math.min(g.d, e.d); e.ns.forEach(w => g.exp.push(w - 12)); });
+  return [...m.values()].sort((a, b) => a.bar - b.bar || a.t - b.t);
+}
+async function perform(mode) {
+  stopPerf(true);
+  AU.init();
+  const page = PAGE, p = page.p, mi = page.mi, spb = 60 / bpmNow(p);
+  const useMic = mode === "play" && S.mic && await MIC.start();
+  if (mode === "play" && S.mic && !useMic) setStatus(`<span>${t("micdenied")}</span>`);
+  $("result").innerHTML = "";
+  document.querySelectorAll("#score .ev").forEach(x => x.classList.remove("hit", "miss"));
+  const perf = PERF = { timers: [], frames: [], mode, useMic, judged: 0, hits: 0, groups: groupsOf(page), raf: 0, iv: 0 };
+  renderCtl();
+  // study the page
+  if (mode === "play" && S.study > 0) {
+    let left = S.study;
+    const tick = () => {
+      if (PERF !== perf) return;
+      if (left <= 0) return go();
+      setStatus(`<span>${t("study")}: ${left} ${t("sec")}</span> <button class="pill solid" id="goNow">${t("ready")}</button>`);
+      $("goNow").onclick = () => { left = 0; go(); };
+      left--; perf.timers.push(setTimeout(tick, 1000));
+    };
+    perf.study = true; tick();
+  } else go();
+  function go() {
+    if (PERF !== perf || perf.started) return; perf.started = true; perf.study = false;
+    const bus = AU.newBus(), c = AU.ctx, t0 = c.currentTime + .25;
+    let solo = t0, introBars = 0;
+    if (mode === "play" || mode === "hear") {
+      if (p.intro && mode === "play") {
+        const ib = makeBars(p.intro.prog, mi); introBars = ib.length;
+        arrange(p.style === "cadenza" ? "air" : p.style, ib, mi, t0, spb, page.meter, { intro: true });
+        let x = t0; (p.intro.mel || []).forEach(([m, d]) => { if (m) AU.wind(x, m, d * spb * .92, .7); x += d * spb; });
+        x = t0; (p.intro.bass || []).forEach(([m, d]) => { AU.bass(x, m, d * spb * .95, .8); x += d * spb; });
+        setStatus(`<span>${t("tutti")}</span>`);
+      } else {
+        introBars = 1;
+        const eighth = mi.den === 8, n = eighth ? Math.round(mi.q * 2) : mi.q, u = eighth ? spb / 2 : spb;
+        for (let k = 0; k < n; k++) AU.click(t0 + k * u, METERS[page.meter].g.some(g => near(g, k * (eighth ? .5 : 1))) && (k === 0 || eighth));
+      }
+      solo = t0 + introBars * mi.q * spb;
+      if (mode === "play") {
+        if (p.style !== "cadenza" || true) arrange(p.style, page.bars, mi, solo, spb, page.meter);
+        if (S.metro) for (let b = 0; b < page.nb; b++) mi.beats.forEach((x, k) => AU.click(solo + (b * mi.q + x) * spb, k === 0));
+      }
+      if (mode === "hear") page.ev.forEach(e => { if (!e.rest) e.ns.forEach((w, k) => AU.pluck("guitar", solo + (e.bar * mi.q + e.t) * spb + k * .012, w - 12, .9)); });
+    }
+    const end = solo + page.nb * mi.q * spb;
+    const fin = mode === "play" ? coda(p.style, page.bars[page.nb - 1].chords.slice(-1)[0].pcs, end, spb, mi) : end + 1.5;
+    perf.solo = solo; perf.end = end; perf.spb = spb;
+    const lat = (c.outputLatency || 0) + (c.baseLatency || 0);
+    perf.groups.forEach(g => { const ts = solo + (g.bar * mi.q + g.t) * spb + lat; g.a = ts - .12; g.b = ts + Math.max(.25, Math.min(.8, g.d * spb)) + .12; });
+    if (useMic) perf.iv = setInterval(() => {
+      const r = MIC.read(), now = c.currentTime;
+      if (r) { perf.frames.push({ t: now - .04, m: r.m }); const hd = $("heard"); if (hd) { const w = Math.round(r.m) + 12, s = spell(w, page.key, 0); hd.textContent = t("heard") + ": " + noteName(s.l, s.a) + s.oct; } }
+      judge(perf, now);
+    }, 35);
+    // count-in dots and the playhead
+    const ph = $("ph");
+    const frame = () => {
+      if (PERF !== perf) return;
+      const now = c.currentTime;
+      if (now < solo) {
+        const beatsLeft = Math.ceil((solo - now) / spb - 1e-3), nq = Math.round(mi.q);
+        if (beatsLeft <= nq && beatsLeft !== perf.bl) { perf.bl = beatsLeft; setStatus(`<span>${t("count")}</span><span class="beats">${Array.from({ length: nq }, (_, k) => `<i class="${k < nq - beatsLeft + 1 ? "on" : ""}"></i>`).join("")}</span>`); }
+      } else if (now < end) {
+        if (!perf.soloShown) { perf.soloShown = true; setStatus(`<span>${p.style === "cadenza" && mode === "play" ? t("fermata") : t("yours")}</span>${useMic ? `<span class="micdot live"></span><span class="heard" id="heard"></span>` : ""}`); }
+        movePH(ph, (now - solo) / spb, page);
+      } else if (ph) ph.setAttribute("opacity", "0");
+      if (now > fin) return finish(perf);
+      perf.raf = requestAnimationFrame(frame);
+    };
+    perf.raf = requestAnimationFrame(frame);
+  }
+}
+function movePH(ph, beat, page) {
+  if (!ph || !LAYOUT) return;
+  const q = page.mi.q, b = Math.min(page.nb - 1, Math.floor(beat / q)), w = beat - b * q, B = LAYOUT.bars[b]; if (!B) return;
+  const on = B.on.map(Number);
+  let x = B.x0;
+  for (let k = 0; k < on.length; k++) {
+    const t0 = on[k], t1 = k < on.length - 1 ? on[k + 1] : q, x0 = B.xs[t0], x1 = k < on.length - 1 ? B.xs[t1] : B.x1 - LAYOUT.sp;
+    if (w >= t0 - 1e-6 && w <= t1 + 1e-6) { x = x0 + (x1 - x0) * (w - t0) / ((t1 - t0) || 1); break; }
+    if (k === 0 && w < t0) x = B.x0 + (x0 - B.x0) * w / (t0 || 1);
+  }
+  const sp = LAYOUT.sp;
+  ph.setAttribute("x", (x - .7 * sp).toFixed(1)); ph.setAttribute("y", (B.y0 - 2.5 * sp).toFixed(1)); ph.setAttribute("opacity", ".55");
+  if (PERF && PERF.lastSys !== B.s) {
+    PERF.lastSys = B.s; const r = ph.getBoundingClientRect();
+    if (r.top < 70 || r.bottom > innerHeight - 40) window.scrollBy({ top: r.top - innerHeight * .3, behavior: "smooth" });
+  }
+}
+function judge(perf, now) {
+  for (const g of perf.groups) {
+    if (g.done || now < g.b + .05) continue;
+    g.done = true; perf.judged++;
+    const hit = perf.frames.some(f => f.t >= g.a && f.t <= g.b && g.exp.some(e => Math.abs(f.m - e) <= .5 || (e < 52 && Math.abs(f.m - e - 12) <= .5)));
+    if (hit) perf.hits++;
+    g.idx.forEach(i => document.querySelectorAll(`#score [data-e="${i}"]`).forEach(el => el.classList.add(hit ? "hit" : "miss")));
+  }
+}
+function finish(perf) {
+  if (PERF !== perf) return;
+  if (perf.useMic) judge(perf, 1e9);
+  clearInterval(perf.iv); PERF = null;
+  const page = PAGE, p = page.p;
+  renderCtl();
+  if (perf.mode !== "play") { setStatus(""); return; }
+  setStatus(`<span>${t("fine")}</span>`);
+  if (perf.useMic) {
+    const total = perf.groups.length, acc = total ? perf.hits / total : 0;
+    const stars = acc >= .95 ? 3 : acc >= .8 ? 2 : acc >= .6 ? 1 : 0;
+    result(p, stars, acc, t("ofn", { a: perf.hits, b: total }));
+  } else {
+    $("result").innerHTML = `<div class="result"><div class="pct">?</div><div><h3>${t("howwent")}</h3><p>${t("nomic")}</p><div class="self"><button class="btn" data-self="3">★★★ ${t("s3")}</button><button class="btn ghost" data-self="2">★★ ${t("s2")}</button><button class="btn ghost" data-self="0">${t("s1")}</button></div></div></div>`;
+    document.querySelectorAll("[data-self]").forEach(b => b.onclick = () => { const s = +b.dataset.self; result(p, s, s / 3, ""); });
+  }
+}
+function result(p, stars, acc, line) {
+  S.plays++; S.stars[p.id] = Math.max(S.stars[p.id] || 0, stars); save();
+  const msg = t("r" + stars);
+  $("result").innerHTML = `<div class="result"><div><div class="pct">${Math.round(acc * 100)}%</div><div class="stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</div></div>
+    <div><h3>${msg}</h3><p>${line}</p><div class="meter"><i style="width:0"></i></div><p class="note">${rankLine()}</p></div>
+    <div class="acts"><button class="btn big" id="bis">${t("newpage")}</button><button class="btn ghost" id="again">${t("again")}</button><button class="btn ghost" id="hearSolo">♪ ${t("hear")}</button><button class="btn ghost" id="toProg">${t("back")}</button></div></div>`;
+  requestAnimationFrame(() => { const m = document.querySelector(".result .meter i"); if (m) m.style.width = Math.round(acc * 100) + "%"; });
+  $("bis").onclick = () => { PAGE = newPage(p); drawPage(); };
+  $("again").onclick = () => perform("play");
+  $("hearSolo").onclick = () => perform("hear");
+  $("toProg").onclick = () => { stopPerf(true); renderHome(); };
+  try { AU.applause(Math.max(.1, acc)); } catch (e) { }
+  if (stars === 3) flowers();
+  $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function flowers() {
+  for (let k = 0; k < 18; k++) {
+    const f = document.createElement("span"); f.className = "flower"; f.textContent = pickR(["🌹", "💐", "🌹", "🌸"]);
+    f.style.left = (rnd() * 96) + "vw"; f.style.animationDuration = (2.4 + rnd() * 2) + "s"; f.style.animationDelay = (rnd() * 1.2) + "s";
+    document.body.appendChild(f); setTimeout(() => f.remove(), 5200);
+  }
+}
+</script>
+<script>
+"use strict";
+/* ---------------- screens ---------------- */
+const LOGO = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f5c518"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="13.3" fill="none" stroke="#17140d" stroke-opacity=".25" stroke-width="1.5"/><path d="M13 13 H51 L47 34 H17 Z" fill="#fffaf0" stroke="#17140d" stroke-width="2.6" stroke-linejoin="round"/><g stroke="#17140d" stroke-width="1.2"><line x1="16.5" y1="19" x2="47.6" y2="19"/><line x1="17.2" y1="23" x2="46.8" y2="23"/><line x1="18" y1="27" x2="46" y2="27"/></g><ellipse cx="26" cy="25" rx="2.6" ry="2" transform="rotate(-20 26 25)" fill="#17140d"/><line x1="28.4" y1="24.6" x2="28.4" y2="16" stroke="#17140d" stroke-width="1.3"/><ellipse cx="36" cy="21" rx="2.6" ry="2" transform="rotate(-20 36 21)" fill="#17140d"/><line x1="38.4" y1="20.6" x2="38.4" y2="12.5" stroke="#17140d" stroke-width="1.3"/><path d="M32 34 V52 M21 56 L32 47 L43 56" fill="none" stroke="#17140d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ROM = n => { const r = [["X", 10], ["IX", 9], ["V", 5], ["IV", 4], ["I", 1]]; let s = ""; for (const [k, v] of r) while (n >= v) { s += k; n -= v; } return s; };
+const TH = [0, 3, 9, 18, 30, 45];
+function rankInfo() { const total = Object.values(S.stars).reduce((a, b) => a + b, 0); let r = 0; TH.forEach((x, k) => { if (total >= x) r = k; }); return { total, r, next: TH[r + 1] }; }
+function rankLine() { const R = rankInfo(); return R.next != null ? t("rkn", { n: R.next - R.total, r: t("rk" + (R.r + 1)) }) : t("rkmax"); }
+function stageSvg() {
+  let dots = "";
+  for (let y = 0; y < 15; y++) for (let x = 0; x < 22; x++) { const cx = 60 + x * 13, cy = 40 + y * 13, d = Math.hypot((cx - 200) / 1.3, cy - 150), r = Math.max(0, 3.6 - d / 34); if (r > .25) dots += `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(2)}" fill="#f5c518" opacity=".55"/>`; }
+  let heads = ""; for (let k = 0; k < 16; k++) heads += `<circle cx="${12 + k * 25 + (k % 2) * 6}" cy="${336 - (k % 3) * 4}" r="${13 + (k % 4)}" fill="#12090a"/>`;
+  return `<svg viewBox="0 0 400 350" aria-hidden="true"><defs><linearGradient id="cu" x1="0" x2="1"><stop offset="0" stop-color="#5d0f1a"/><stop offset=".5" stop-color="#9a2234"/><stop offset="1" stop-color="#5d0f1a"/></linearGradient><radialGradient id="sl" cx=".5" cy=".85" r=".6"><stop offset="0" stop-color="#fff3b0" stop-opacity=".55"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient></defs>
+  <rect width="400" height="350" fill="#2a0a10"/><rect y="250" width="400" height="100" fill="#3a1a0c"/><path d="M0 250 H400" stroke="#f5c518" stroke-opacity=".5"/>
+  <path d="M200 0 L120 290 L280 290 Z" fill="url(#sl)"/>${dots}
+  <g transform="translate(200 175)"><path d="M-46 -40 H46 L40 6 H-40 Z" fill="#fffaf0"/><g stroke="#17140d" stroke-width="1.3"><line x1="-41" y1="-28" x2="41" y2="-28"/><line x1="-40" y1="-21" x2="40" y2="-21"/><line x1="-39" y1="-14" x2="39" y2="-14"/><line x1="-38" y1="-7" x2="38" y2="-7"/><line x1="-37" y1="0" x2="37" y2="0"/></g><g fill="#17140d"><ellipse cx="-22" cy="-17" rx="3.4" ry="2.5" transform="rotate(-20 -22 -17)"/><ellipse cx="-6" cy="-24" rx="3.4" ry="2.5" transform="rotate(-20 -6 -24)"/><ellipse cx="10" cy="-10" rx="3.4" ry="2.5" transform="rotate(-20 10 -10)"/><ellipse cx="26" cy="-3" rx="3.4" ry="2.5" transform="rotate(-20 26 -3)"/></g><g stroke="#17140d" stroke-width="1.3"><line x1="-19" y1="-17.5" x2="-19" y2="-36"/><line x1="-3" y1="-24.5" x2="-3" y2="-40"/><line x1="13" y1="-10.5" x2="13" y2="-29"/><line x1="29" y1="-3.5" x2="29" y2="-22"/></g><path d="M0 6 V92 M-26 112 L0 88 L26 112" stroke="#f5c518" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M0 0 H120 C112 60 100 170 112 300 C80 306 40 306 0 300 Z" fill="url(#cu)"/><path d="M400 0 H280 C288 60 300 170 288 300 C320 306 360 306 400 300 Z" fill="url(#cu)"/>
+  <g fill="#9a2234">${Array.from({ length: 9 }, (_, k) => `<path d="M${k * 45} 0 h45 v22 q-22.5 22 -45 0z"/>`).join("")}</g><path d="M0 22 ${Array.from({ length: 9 }, (_, k) => `q22.5 22 45 0`).join(" ")}" fill="none" stroke="#f5c518" stroke-width="2.5"/>
+  ${heads}</svg>`;
+}
+const medal = r => `<svg class="medal" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" fill="var(--fg)"/><circle cx="27" cy="27" r="20" fill="none" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="2 3"/><text x="27" y="33" text-anchor="middle" style="font:800 17px Archivo,sans-serif;font-stretch:110%" fill="var(--bg)">${ROM(r + 1)}</text></svg>`;
+function topBar() {
+  return `<header class="top"><button class="brand" data-go="home" aria-label="Primavista">${LOGO}<span><b>Primavista</b><small>${t("tag")}</small></span></button>
+  <div class="tools">${BETA ? `<span class="beta">beta</span><a class="pill" href="/members/#primavista">🔑 ${t("login")}</a>` : ""}<button class="pill" id="setBtn">⚙ ${t("settings")}</button></div></header>`;
+}
+const foot = () => `<footer class="foot"><span>Primavista · <a href="/pita/">pitá</a> · Lucas Correia Lima da Silva</span><span class="mono">© 2026 · <a href="mailto:${MAIL}?subject=Primavista">${MAIL}</a></span></footer>`;
+const locked = p => BETA && p.n >= BETA_N;
+function pieceCard(p) {
+  const s = S.stars[p.id] || 0, lk = locked(p);
+  return `<button class="piece${lk ? " locked" : ""}" data-piece="${p.id}"><span class="no">${ROM(p.n + 1)} · ${esc(p.mark)}</span><h3>${esc(L10(p.title))}</h3><span class="by">${t("after")} ${esc(p.comp)}</span><span class="note">${esc(L10(p.note))}</span><span class="meta">${esc(keyLabel(p))} · ${p.meter} · ♩ = ${p.bpm}</span><span class="stars" aria-label="${s}/3">${"★".repeat(s)}${"☆".repeat(3 - s)}</span>${lk ? `<span class="lock" aria-label="${t("locked")}">🔒</span>` : ""}</button>`;
+}
+const membersCard = () => `<div class="members" id="members"><div style="max-width:640px"><b>${t("mtitle")}</b><p style="margin:4px 0 0">${t("mtext")}</p></div><div class="tools"><a class="btn" href="/members/#primavista">🔑 ${t("login")}</a><a class="btn" href="mailto:${MAIL}?subject=Primavista">✉ ${t("write")}</a></div></div>`;
+function renderHome() {
+  stopPerf(true); PAGE = null;
+  const R = rankInfo(), lv = LEVEL, list = PIECES.filter(p => p.lvl === lv);
+  const pct = R.next != null ? Math.round(100 * (R.total - TH[R.r]) / (R.next - TH[R.r])) : 100;
+  app.innerHTML = topBar() + `<section class="hero"><div><h1>${t("h1")}</h1><p>${t("lead")}</p><p class="note">🎧 ${t("head")}</p>
+    <div class="rank">${medal(R.r)}<div style="flex:1"><b>${t("rk" + R.r)}</b><small>${R.total} ${t("stars")} · ${rankLine()}</small><div class="bar"><i style="width:${pct}%"></i></div></div></div></div>
+    <div class="stage">${stageSvg()}</div></section>
+    <h2 style="font-stretch:118%;font-size:clamp(24px,3vw,34px);margin:10px 0 10px">${t("prog")}</h2>
+    <div class="tabs" role="tablist">${[0, 1, 2].map(k => `<button data-lv="${k}" aria-pressed="${k === lv}">${t("lv" + k)} <span class="mono" style="font-weight:400;font-size:12px">${t("pieceof", { n: PIECES.filter(p => p.lvl === k).length })}</span></button>`).join("")}</div>
+    <p class="lvlintro">${t("lvd" + lv)}</p>
+    <div class="prog">${list.map(pieceCard).join("")}</div>${BETA ? membersCard() : ""}<p class="note" style="margin-top:14px">${t("saved")}</p>${foot()}`;
+  window.scrollTo(0, 0);
+}
+function tempoMark(p) { const b = bpmNow(p); return p.meter === "6/8" ? `♩. = ${Math.round(b / 1.5)}` : `♩ = ${b}`; }
+function openPiece(p) {
+  if (locked(p)) { const m = $("members"); if (m) m.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  S.onboarded = true; save();
+  PAGE = newPage(p); drawPage(); window.scrollTo(0, 0);
+}
+function drawPage() {
+  stopPerf(true);
+  const p = PAGE.p, poly = ["I1", "I2", "I4", "A3"].includes(p.st);
+  app.innerHTML = topBar() + `<div class="phead"><button class="pill" id="backBtn">← ${t("back")}</button><span class="mono note">${ROM(p.n + 1)} · ${t("lv" + p.lvl)} · ${esc(keyLabel(p))} · ${PAGE.meter}</span></div>
+    <div class="paper"><div class="ttl"><span class="l">${t("solo")}</span><h2>${esc(L10(p.title))}</h2><span class="r">${t("after")} ${esc(p.comp)}</span></div><p class="tempo">${esc(p.mark)} <span class="mono" style="font-style:normal;font-weight:400" id="tmark">${tempoMark(p)}</span></p><div id="score"></div></div>
+    <div class="status" id="status"></div><div class="ctl" id="ctl"></div>
+    <ul class="checklist" id="check"></ul><p class="note" style="margin-top:12px">${esc(L10(p.note))}${poly ? " " + t("chordnote") : ""}</p><div id="result"></div>${foot()}`;
+  engraveNow(); renderCtl();
+  $("check").innerHTML = checklist(PAGE).map(([k, v]) => `<li><b>${k}</b>${esc(v)}</li>`).join("");
+}
+function engraveNow() { const el = $("score"); if (!el || !PAGE) return; el.innerHTML = engrave(PAGE, Math.max(300, Math.round(el.clientWidth))); }
+function renderCtl() {
+  const c = $("ctl"); if (!c || !PAGE) return;
+  if (PERF) { c.innerHTML = `<button class="btn big" id="stopBtn">■ ${t("stop")}</button>`; $("stopBtn").onclick = () => { stopPerf(); renderCtl(); }; return; }
+  c.innerHTML = `<button class="btn big" id="playBtn">▶ ${t("play")}</button><button class="btn ghost" id="newBtn">↻ ${t("newpage").replace(/^[^ ]+ /, "")}</button>
+    <span class="tempoctl" aria-label="${t("tempo")}"><button id="tdown" aria-label="−">−</button><span>${t("tempo")} ${S.tempo}%</span><button id="tup" aria-label="+">+</button></span>
+    <span class="grow"></span><span class="note"><span class="micdot${S.mic && MIC.ok ? " live" : ""}"></span> ${S.mic ? (MIC.denied ? t("micdenied") : "🎙 " + t("mic1")) : t("nomic")}</span>`;
+  $("playBtn").onclick = () => perform("play");
+  $("newBtn").onclick = () => { PAGE = newPage(PAGE.p); drawPage(); };
+  const tm = d => { S.tempo = Math.max(50, Math.min(130, S.tempo + d)); save(); renderCtl(); const x = $("tmark"); if (x) x.textContent = tempoMark(PAGE.p); };
+  $("tdown").onclick = () => tm(-5); $("tup").onclick = () => tm(5);
+}
+function seg(name, opts, cur) { return `<span class="seg">${opts.map(([v, l]) => `<button data-set="${name}" data-v="${v}" aria-pressed="${String(cur) === String(v)}">${l}</button>`).join("")}</span>`; }
+function openSettings() {
+  const m = document.createElement("div"); m.className = "modal";
+  const onoff = [["1", t("on")], ["0", t("off")]];
+  m.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="${t("settings")}"><h2>${t("settings")}</h2>
+    <div class="row"><span>${t("lang")}</span><select id="langSel">${LANGS.map((l, i) => `<option value="${l}"${l === S.lang ? " selected" : ""}>${LANG_NAMES[i]}</option>`).join("")}</select></div>
+    <div class="row"><span>${t("theme")}</span>${seg("theme", [["auto", t("th_auto")], ["light", t("th_light")], ["dark", t("th_dark")]], S.theme)}</div>
+    <div class="row"><span>${t("micset")}</span>${seg("mic", onoff, S.mic ? 1 : 0)}</div>
+    <div class="row"><span>${t("studyset")}</span>${seg("study", [[0, "0"], [5, "5"], [10, "10"], [20, "20"]].map(([v, l]) => [v, l + " " + t("sec")]), S.study)}</div>
+    <div class="row"><span>${t("namesset")}</span>${seg("names", onoff, S.names ? 1 : 0)}</div>
+    <div class="row"><span>${t("metroset")}</span>${seg("metro", onoff, S.metro ? 1 : 0)}</div>
+    <div class="row"><span>${t("volset")}</span><input type="range" id="volR" min="0" max="1" step=".05" value="${S.vol}"></div>
+    <p class="note">🎧 ${t("head")}</p>
+    <div style="margin-top:14px;text-align:right"><button class="btn" id="closeSet">${t("close")}</button></div></div>`;
+  document.body.appendChild(m);
+  const close = () => { m.remove(); applyTheme(); if (PAGE) { if (!PERF) drawPage(); } else renderHome(); };
+  m.addEventListener("click", e => {
+    if (e.target === m || e.target.id === "closeSet") return close();
+    const b = e.target.closest("[data-set]"); if (!b) return;
+    const k = b.dataset.set, v = b.dataset.v;
+    S[k] = k === "theme" ? v : k === "study" ? +v : v === "1"; save();
+    m.querySelectorAll(`[data-set="${k}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    if (k === "theme") applyTheme();
+  });
+  m.querySelector("#langSel").onchange = e => { S.lang = e.target.value; save(); applyTheme(); m.remove(); openSettings(); };
+  m.querySelector("#volR").oninput = e => { S.vol = +e.target.value; save(); if (AU.out) AU.out.gain.value = S.vol; };
+  m.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  m.querySelector("#closeSet").focus();
+}
+app.addEventListener("click", e => {
+  const pc_ = e.target.closest("[data-piece]"); if (pc_) return openPiece(PIECES.find(p => p.id === pc_.dataset.piece));
+  const lv = e.target.closest("[data-lv]"); if (lv) { LEVEL = S.level = +lv.dataset.lv; save(); renderHome(); return; }
+  if (e.target.closest("[data-go=home]") || e.target.closest("#backBtn")) return renderHome();
+  if (e.target.closest("#setBtn")) return openSettings();
+});
+let rsz = 0;
+addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(() => { if (PAGE && !PERF) engraveNow(); }, 200); });
+addEventListener("pagehide", () => stopPerf(true));
+document.addEventListener("keydown", e => { if (e.code === "Space" && PAGE && !e.target.closest("input,select,textarea,button")) { e.preventDefault(); if (PERF) { stopPerf(); renderCtl(); } else if (!document.querySelector(".modal")) perform("play"); } });
+renderHome();
+</script>
+</body>
+</html>

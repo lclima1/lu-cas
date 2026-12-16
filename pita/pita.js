@@ -232,6 +232,26 @@
     }, function () { try { sessionStorage.setItem("vamp-from", end); } catch (e) { } location.href = href || "/vamp/"; });
   }
 
+  /* ---------- into Primavista: the dots fall into five staff lines and the hall lights up gold ---------- */
+  function toPrimavista(fromEl, href) {
+    var O = overlay(90), ctx = O.ctx, W = O.W, H = O.H, F = fromRect(fromEl), k0 = F.s / 100;
+    var span = Math.min(W * .76, 620), cy = H / 2, gap = Math.min(26, H / 22), P = subset(160), N = P.length;
+    if (F.mark) fromEl.style.visibility = "hidden";
+    function room(k) { if (k < .45) return mix("#000000", "#2a2000", sm(k / .45)); return mix("#2a2000", "#f5c518", sm((k - .45) / .45)); }
+    anim(reduce ? 700 : 2800, function (k) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = sm((k - .02) / .22); ctx.fillStyle = room(k); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+      if (F.mark) drawMark(ctx, F.x, F.y, F.s, { sq: 1 - sm(k / .2), dots: 1 - sm(k / .1) });
+      var u = ease(k / .45), ink = mix("#f2f2f2", "#17140d", sm((k - .5) / .3)), fade = 1 - sm((k - .82) / .16);
+      P.forEach(function (p, i) {
+        var line = i % 5, q = Math.floor(i / 5) / (Math.ceil(N / 5) - 1), lx = W / 2 - span / 2 + q * span, ly = cy + (line - 2) * gap;
+        var sx = F.x + p[0] * k0, sy = F.y + p[1] * k0, x = sx + (lx - sx) * u, y = sy + (ly - sy) * u;
+        ctx.globalAlpha = fade; ctx.fillStyle = F.mark && k < .3 ? PAPER : ink; ctx.beginPath(); ctx.arc(x, y, 1.3 + .7 * u, 0, TAU); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    }, function () { try { sessionStorage.setItem("pv-from", "#f5c518"); } catch (e) { } location.href = href || "/primavista/"; });
+  }
+
   /* ---------- the interactive mark: near the pointer the letters open into dots; a tap plays them ---------- */
   var AC = null, PENT = [0, 2, 4, 7, 9];
   function note(i) {
@@ -275,5 +295,5 @@
     document.addEventListener("visibilitychange", function () { if (document.hidden) run = false; else if (!run) { run = true; requestAnimationFrame(f); } });
   }
 
-  G.Pita = { D: D, points: points, halftone: halftone, drawMark: drawMark, fromSite: fromSite, arrive: arrive, toCapiva: toCapiva, arriveCapiva: arriveCapiva, toTactus: toTactus, toVamp: toVamp, mark: mark, capyImg: capyImg };
+  G.Pita = { D: D, points: points, halftone: halftone, drawMark: drawMark, fromSite: fromSite, arrive: arrive, toCapiva: toCapiva, arriveCapiva: arriveCapiva, toTactus: toTactus, toVamp: toVamp, toPrimavista: toPrimavista, mark: mark, capyImg: capyImg };
 })(window);
