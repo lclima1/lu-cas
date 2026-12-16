@@ -55,7 +55,7 @@ const ASK={de:"Noch kein Login? Die Vollversionen sind für Mitglieder. <a href=
 const NAMES={capiva:"Capiva",electric:"Capiva Electric",tactus:"Tactus"};
 const b2u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
-let KEY=null;
+let KEY=null;const ASKTXT=({de:"Diese Vollversion ist für dein Login nicht freigeschaltet. Schreib mir: info@lu-cas.org",it:"Questa versione completa non è inclusa nel tuo login. Scrivimi: info@lu-cas.org",pt:"Este app completo não está incluído no seu login. Escreva para info@lu-cas.org",pl:"Ta pełna wersja nie jest w twoim loginie. Napisz: info@lu-cas.org"})[document.documentElement.lang]||"This full app is not included in your login. Write to info@lu-cas.org",_x=0;
 async function login(user,pw){
   const d=await (await fetch("users.json",{cache:"no-store"})).json();
   const rec=d.users[hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(user.toLowerCase())))];
@@ -68,18 +68,19 @@ async function login(user,pw){
 async function openApp(name,kraw){
   $("m").textContent=L.wait;
   try{
-    const key=await crypto.subtle.importKey("raw",kraw,"AES-GCM",false,["decrypt"]);
+    const ks=JSON.parse(new TextDecoder().decode(kraw));if(!ks[name]){$("m").textContent=ASKTXT;choose(kraw,1);return}
+    const key=await crypto.subtle.importKey("raw",b2u(ks[name]),"AES-GCM",false,["decrypt"]);
     const txt=await (await fetch(name+".enc",{cache:"no-store"})).text(),raw=b2u(txt.trim());
     const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},key,raw.slice(12)));
     try{history.replaceState(null,"","#"+name)}catch(e){}
     document.open();document.write(html);document.close();
   }catch(e){$("m").textContent=L.gone;try{sessionStorage.removeItem("lu-k")}catch(_){}$("f").hidden=false;$("pick").hidden=true}
 }
-function choose(kraw){
-  const want=(location.hash||"").slice(1);
-  if(NAMES[want])return openApp(want,kraw);
+function choose(kraw,noauto){
+  const want=(location.hash||"").slice(1),ks=JSON.parse(new TextDecoder().decode(kraw));
+  if(!noauto&&NAMES[want]&&ks[want])return openApp(want,kraw);
   $("f").hidden=true;const p=$("pick");p.hidden=false;
-  p.innerHTML='<label>'+L.pick+'</label>'+Object.keys(NAMES).map(n=>'<a class="app" href="#'+n+'" data-n="'+n+'">'+NAMES[n]+'</a>').join("")+'<button id="out" type="button">'+L.out+'</button>';
+  p.innerHTML='<label>'+L.pick+'</label>'+Object.keys(NAMES).filter(n=>ks[n]).map(n=>'<a class="app" href="#'+n+'" data-n="'+n+'">'+NAMES[n]+'</a>').join("")+'<button id="out" type="button">'+L.out+'</button>';
   p.querySelectorAll(".app").forEach(a=>a.onclick=e=>{e.preventDefault();openApp(a.dataset.n,kraw)});
   $("out").onclick=()=>{try{sessionStorage.removeItem("lu-k")}catch(e){};location.hash="";location.reload()};
 }
