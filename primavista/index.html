@@ -207,6 +207,10 @@ const T = {
   mic1: ["Microphone on", "Mikrofon an", "Microfono attivo", "Micro activé", "Microfone ligado"],
   mictest: ["Test the microphone", "Mikrofon testen", "Prova il microfono", "Tester le micro", "Testar o microfone"],
   playnote: ["play a note…", "spiel einen Ton…", "suona una nota…", "joue une note…", "toque uma nota…"],
+  tuner: ["Tuner", "Stimmgerät", "Accordatore", "Accordeur", "Afinador"],
+  tunehelp: ["Play one open string. The needle in the middle means in tune. Tap a string to hear its note.", "Spiel eine leere Saite. Zeiger in der Mitte heisst gestimmt. Tipp auf eine Saite, um den Ton zu hören.", "Suona una corda a vuoto. L'ago al centro vuol dire accordato. Tocca una corda per sentire la nota.", "Joue une corde à vide. L'aiguille au milieu veut dire accordé. Touche une corde pour entendre la note.", "Toque uma corda solta. Ponteiro no meio quer dizer afinado. Toque numa corda para ouvir a nota."],
+  low: ["too low: tighten", "zu tief: anziehen", "troppo basso: tendi", "trop bas : tends", "baixo: aperte"], high: ["too high: loosen", "zu hoch: lockern", "troppo alto: allenta", "trop haut : détends", "alto: afrouxe"], intune: ["in tune", "gestimmt", "accordato", "accordé", "afinado"],
+  micerr: ["The microphone did not start ({e}). Allow it for this site in the browser (the icon next to the address), then try again.", "Das Mikrofon ist nicht gestartet ({e}). Erlaube es für diese Seite im Browser (Symbol neben der Adresse) und versuch es nochmal.", "Il microfono non è partito ({e}). Permettilo per questo sito nel browser (l'icona accanto all'indirizzo) e riprova.", "Le micro n'a pas démarré ({e}). Autorise-le pour ce site dans le navigateur (l'icône à côté de l'adresse), puis réessaie.", "O microfone não ligou ({e}). Permita para este site no navegador (o ícone ao lado do endereço) e tente de novo."],
   micon: ["Listening", "Hört zu", "In ascolto", "À l'écoute", "Ouvindo"],
   howwent: ["How did it go?", "Wie lief es?", "Com'è andata?", "Comment ça s'est passé ?", "Como foi?"],
   s3: ["Clean", "Sauber", "Pulito", "Propre", "Limpo"], s2: ["A few slips", "Ein paar Fehler", "Qualche sbavatura", "Quelques accrocs", "Alguns tropeços"], s1: ["Train wreck", "Totalschaden", "Un disastro", "La catastrophe", "Um desastre"],
@@ -533,6 +537,9 @@ function genLine(o) {
       const pool = o.poolAt ? o.poolAt(b, t) : o.pool;
       let cands = pool.filter(m => ok.includes(pc(m)) && (o.minPitch == null || m >= o.minPitch(b, t)));
       if (!cands.length) cands = pool.slice();
+      // consonance: notes on a beat, and every note of a beat or longer, belong to the chord; only short notes between beats may pass
+      const onBeat = Math.abs(t - Math.round(t)) < 1e-6 && METERS[o.meter].den === 4 || METERS[o.meter].g.some(g => near(g, t));
+      if (o.key.mode !== "atonal" && !o.run && (strong || d >= 1 || (onBeat && o.tier <= 1))) { const ct = cands.filter(m => ch.pcs.includes(pc(m))); if (ct.length) cands = ct; }
       if (isLast && o.key.tonic != null) { const ton = cands.filter(m => pc(m) === o.key.tonic); const cc = ton.length ? ton : cands.filter(m => ch.pcs.includes(pc(m))); if (cc.length) cands = cc; }
       const opts = cands.map(m => {
         let w;
@@ -925,7 +932,7 @@ const AU = {
   strings(t, m, d, v) {
     const c = this.ctx, g = c.createGain(), lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = Math.min(4200, 700 + mtof(m) * 2.2); lp.Q.value = .4;
     this.env(g, t, Math.min(.22, d * .35), (v || .5) * .085, d, .5); lp.connect(g); g.connect(this.bus);
-    for (const det of [-9, 0, 8]) this.osc("sawtooth", mtof(m), t, t + d + .6, lp, det);
+    for (const det of [-5, 0, 4]) this.osc("sawtooth", mtof(m), t, t + d + .6, lp, det);
   },
   bass(t, m, d, v) {
     const c = this.ctx, g = c.createGain(), lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 520; lp.Q.value = .7;
@@ -1125,22 +1132,26 @@ function coda(style, pcs, T, spb, mi) {
     return { rms, freq: p.freq, clarity: p.clarity, midi: 69 + 12 * Math.log2(p.freq / 440) };
   }
 
+let TUNER = null;
 const MIC = {
   ok: false, an: null, buf: null, denied: false, floor: [], last: null, iv: 0,
   async start() {
     if (this.ok) return true;
     if (window.__pvFake) { this.ok = true; return true; }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.denied = true; return false; }
+    if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.denied = true; this.err = "NotSupported"; return false; }
     try {
+      AU.init();
       const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      try { await AU.ctx.resume(); } catch (e) { }
       const c = AU.ctx, src = c.createMediaStreamSource(st); this.an = c.createAnalyser(); this.an.fftSize = 2048; this.an.smoothingTimeConstant = 0; this.buf = new Float32Array(2048); src.connect(this.an);
       this.ok = true; this.denied = false;
       this.iv = setInterval(() => this.tick(), 25);
       return true;
-    } catch (e) { this.denied = true; return false; }
+    } catch (e) { this.denied = true; this.err = (e && e.name) || "Error"; return false; }
   },
   tick() {
-    const fr = this.frame(); this.last = fr;
+    if (AU.ctx && AU.ctx.state !== "running") AU.ctx.resume();
+    const fr = this.frame(); this.last = fr; if (TUNER) TUNER(this.raw);
     if (PERF && PERF.listen && fr) PERF.frames.push({ t: AU.ctx.currentTime - .03, m: fr.m });
     const hd = $("heard");
     if (hd) { if (fr) { const w = Math.round(fr.m) + 12, k = PAGE ? PAGE.key : { sig: 0 }, sp = spell(w, k, 0); hd.textContent = "🎙 " + noteName(sp.l, sp.a) + sp.oct; hd.classList.add("on"); } else hd.classList.remove("on"); }
@@ -1149,7 +1160,7 @@ const MIC = {
     if (!this.ok) return null;
     if (window.__pvFake) { const m = window.__pvFake(AU.ctx.currentTime); return m == null ? null : { m, c: 1, r: .1 }; }
     this.an.getFloatTimeDomainData(this.buf);
-    const fr = analyzeFrame(this.buf, AU.ctx.sampleRate);
+    const fr = analyzeFrame(this.buf, AU.ctx.sampleRate); this.raw = fr; this.level = fr.rms;
     this.floor.push(fr.rms); if (this.floor.length > 240) this.floor.shift();
     const gate = Math.min(.05, Math.max(.003, Math.min.apply(null, this.floor) * 3 + .002));
     if (fr.midi == null || fr.clarity < .8 || fr.rms < gate) return null;
@@ -1332,7 +1343,7 @@ function stageSvg() {
 const medal = r => `<svg class="medal" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" fill="var(--fg)"/><circle cx="27" cy="27" r="20" fill="none" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="2 3"/><text x="27" y="33" text-anchor="middle" style="font:800 17px Archivo,sans-serif;font-stretch:110%" fill="var(--bg)">${ROM(r + 1)}</text></svg>`;
 function topBar() {
   return `<header class="top"><button class="brand" data-go="home" aria-label="Primavista">${LOGO}<span><b>Primavista</b><small>${t("tag")}</small></span></button>
-  <div class="tools">${BETA ? `<span class="beta">beta</span><a class="pill" href="/members/#primavista">🔑 ${t("login")}</a>` : ""}<button class="pill" id="setBtn">⚙ ${t("settings")}</button></div></header>`;
+  <div class="tools">${BETA ? `<span class="beta">beta</span><a class="pill" href="/members/#primavista">🔑 ${t("login")}</a>` : ""}<button class="pill" id="topTune">🎚 ${t("tuner")}</button><button class="pill" id="setBtn">⚙ ${t("settings")}</button></div></header>`;
 }
 const foot = () => `<footer class="foot"><span>Primavista · <a href="/pita/">pitá</a> · Lucas Correia Lima da Silva</span><span class="mono">© 2026 · <a href="mailto:${MAIL}?subject=Primavista">${MAIL}</a></span></footer>`;
 const locked = p => BETA && p.n >= BETA_N;
@@ -1373,12 +1384,13 @@ function drawPage() {
 function engraveNow() { const el = $("score"); if (!el || !PAGE) return; el.innerHTML = engrave(PAGE, Math.max(300, Math.round(el.clientWidth))); }
 function renderCtl() {
   const c = $("ctl"); if (!c || !PAGE) return;
-  const heard = S.mic ? (MIC.ok ? `<span class="heard" id="heard">🎙 ${t("playnote")}</span>` : MIC.denied ? `<span class="note">${t("micdenied")}</span>` : `<button class="pill" id="micBtn">🎙 ${t("mictest")}</button>`) : `<span class="note">${t("nomic")}</span>`;
-  if (PERF) { c.innerHTML = `<button class="btn big" id="stopBtn">■ ${t("stop")}</button><span class="grow"></span>${heard}`; $("stopBtn").onclick = () => { stopPerf(); renderCtl(); }; return; }
+  const heard = (S.mic ? (MIC.ok ? `<span class="heard" id="heard">🎙 ${t("playnote")}</span>` : `<button class="pill" id="micBtn">🎙 ${t("mictest")}</button>${MIC.denied ? `<span class="note" style="flex-basis:100%">${t("micerr", { e: esc(MIC.err || "?") })}</span>` : ""}`) : `<span class="note">${t("nomic")}</span>`) + `<button class="pill" id="tuneBtn">🎚 ${t("tuner")}</button>`;
+  if (PERF) { c.innerHTML = `<button class="btn big" id="stopBtn">■ ${t("stop")}</button><span class="grow"></span>${heard.replace(/<button class="pill" id="tuneBtn">.*?<\/button>/, "")}`; $("stopBtn").onclick = () => { stopPerf(); renderCtl(); }; return; }
   c.innerHTML = `<button class="btn big" id="playBtn">▶ ${t("play")}</button><button class="btn ghost" id="newBtn">↻ ${t("newpage").replace(/^[^ ]+ /, "")}</button>
     <span class="tempoctl" aria-label="${t("tempo")}"><button id="tdown" aria-label="−">−</button><span>${t("tempo")} ${S.tempo}%</span><button id="tup" aria-label="+">+</button></span>
     <span class="grow"></span>${heard}`;
-  const mb = $("micBtn"); if (mb) mb.onclick = async () => { AU.init(); await MIC.start(); renderCtl(); };
+  const mb = $("micBtn"); if (mb) mb.onclick = async () => { AU.init(); MIC.denied = false; await MIC.start(); renderCtl(); };
+  const tb = $("tuneBtn"); if (tb) tb.onclick = openTuner;
   $("playBtn").onclick = () => perform("play");
   $("newBtn").onclick = () => { PAGE = newPage(PAGE.p); drawPage(); };
   const tm = d => { S.tempo = Math.max(50, Math.min(130, S.tempo + d)); save(); renderCtl(); const x = $("tmark"); if (x) x.textContent = tempoMark(PAGE.p); };
@@ -1413,11 +1425,40 @@ function openSettings() {
   m.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   m.querySelector("#closeSet").focus();
 }
+const STRINGS = [[64, 1], [59, 2], [55, 3], [50, 4], [45, 5], [40, 6]];
+async function openTuner() {
+  stopPerf(true); AU.init();
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="${t("tuner")}"><h2>🎚 ${t("tuner")}</h2><p class="note">${t("tunehelp")}</p>
+    <div style="text-align:center;margin:10px 0"><div id="tnNote" style="font-weight:800;font-stretch:125%;font-size:64px;line-height:1">–</div><div id="tnTxt" class="mono" style="min-height:22px;margin-top:4px"></div></div>
+    <svg viewBox="0 0 300 70" style="width:100%;height:auto"><line x1="20" y1="40" x2="280" y2="40" stroke="currentColor" opacity=".3" stroke-width="2"/>${[-50, -25, 0, 25, 50].map(c => `<line x1="${150 + c * 2.6}" y1="${c ? 32 : 22}" x2="${150 + c * 2.6}" y2="48" stroke="currentColor" stroke-width="${c ? 1.5 : 3}" opacity="${c ? .4 : 1}"/><text x="${150 + c * 2.6}" y="64" text-anchor="middle" style="font:500 10px 'Chivo Mono',monospace" fill="currentColor" opacity=".6">${c > 0 ? "+" + c : c}</text>`).join("")}<circle id="tnDot" cx="150" cy="40" r="9" fill="var(--velvet)" opacity="0"/></svg>
+    <div class="tabs" style="justify-content:center;margin-top:12px">${STRINGS.map(([mm, n]) => { const sp = spell(mm + 12, { sig: 0 }, 0); return `<button data-ref="${mm}">${n} · ${noteName(sp.l, sp.a)}</button>`; }).join("")}</div>
+    <p id="tnMic" class="note"></p><div style="text-align:right"><button class="btn" id="tnClose">${t("close")}</button></div></div>`;
+  document.body.appendChild(m);
+  const close = () => { TUNER = null; AU.kill(); m.remove(); };
+  m.addEventListener("click", e => { if (e.target === m || e.target.id === "tnClose") return close(); const r = e.target.closest("[data-ref]"); if (r) { AU.newBus(); const now = AU.ctx.currentTime; AU.pluck("guitar", now + .02, +r.dataset.ref, 1); } });
+  const ok = await MIC.start();
+  if (!ok) { m.querySelector("#tnMic").textContent = t("micerr", { e: MIC.err || "?" }); return; }
+  let hold = [];
+  TUNER = fr => {
+    if (!fr || fr.midi == null || fr.clarity < .85 || fr.rms < .004) return;
+    hold.push(fr.midi); if (hold.length > 5) hold.shift();
+    const mid = hold.slice().sort((a, b) => a - b)[hold.length >> 1];
+    const target = STRINGS.reduce((a, s) => Math.abs(s[0] - mid) < Math.abs(a[0] - mid) ? s : a);
+    const cents = Math.max(-50, Math.min(50, Math.round((mid - target[0]) * 100)));
+    const sp = spell(target[0] + 12, { sig: 0 }, 0), nt = $("tnNote"), tx = $("tnTxt"), dot = $("tnDot"); if (!nt) return;
+    nt.textContent = target[1] + " · " + noteName(sp.l, sp.a);
+    tx.textContent = (cents > 0 ? "+" : "") + cents + " ct · " + (Math.abs(cents) <= 4 ? t("intune") : cents < 0 ? t("low") : t("high"));
+    dot.setAttribute("cx", 150 + cents * 2.6); dot.setAttribute("opacity", "1"); dot.setAttribute("fill", Math.abs(cents) <= 4 ? "var(--ok)" : "var(--velvet)");
+  };
+  m.querySelector("#tnMic").textContent = "🎙 " + t("mic1");
+}
 app.addEventListener("click", e => {
   const pc_ = e.target.closest("[data-piece]"); if (pc_) return openPiece(PIECES.find(p => p.id === pc_.dataset.piece));
   const lv = e.target.closest("[data-lv]"); if (lv) { LEVEL = S.level = +lv.dataset.lv; save(); renderHome(); return; }
   if (e.target.closest("[data-go=home]") || e.target.closest("#backBtn")) return renderHome();
   if (e.target.closest("#setBtn")) return openSettings();
+  if (e.target.closest("#topTune")) return openTuner();
 });
 let rsz = 0;
 addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(() => { if (PAGE && !PERF) engraveNow(); }, 200); });
