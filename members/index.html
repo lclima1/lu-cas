@@ -35,6 +35,7 @@ a{color:inherit}
 </form>
 <div id="pick" hidden></div>
 <p class="msg" id="m" role="status"></p>
+<p class="small" id="ask">No login yet? The full apps are for members. <a href="mailto:info@lu-cas.org?subject=Login">Write to me</a>.</p>
 <p class="small"><a href="/">lu-cas.org</a> · <a href="mailto:info@lu-cas.org?subject=Login">info@lu-cas.org</a></p>
 </main>
 <script>
@@ -50,6 +51,7 @@ let lg="en";try{lg=localStorage.getItem("lucas.lang")||(navigator.language||"en"
 const L=T[lg]||T.en,$=i=>document.getElementById(i);
 document.documentElement.lang=T[lg]?lg:"en";
 $("t").textContent=L.t;$("lu").textContent=L.u;$("lp").textContent=L.p;$("go").textContent=L.go;
+const ASK={de:"Noch kein Login? Die Vollversionen sind für Mitglieder. <a href=\"mailto:info@lu-cas.org?subject=Login\">Schreib mir</a>.",it:"Non hai ancora un login? Le versioni complete sono per gli iscritti. <a href=\"mailto:info@lu-cas.org?subject=Login\">Scrivimi</a>.",pt:"Ainda sem login? Os apps completos são para membros. <a href=\"mailto:info@lu-cas.org?subject=Login\">Entre em contato comigo</a>.",pl:"Nie masz jeszcze loginu? Pełne wersje są dla członków. <a href=\"mailto:info@lu-cas.org?subject=Login\">Napisz do mnie</a>."};if(ASK[lg])$("ask").innerHTML=ASK[lg];
 const NAMES={capiva:"Capiva",electric:"Capiva Electric",tactus:"Tactus"};
 const b2u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");

@@ -3743,6 +3743,7 @@ function renderSettings() {
   const opt = (v, cur, label) => `<option value="${v}"${v === cur ? " selected" : ""}>${label}</option>`;
   const d = document.createElement("div"); d.className = "modal"; d.id = "modal";
   d.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="st"><h2 id="st">${t("settings")}</h2>
+  <div class="row" style="justify-content:flex-start"><button class="btn" data-act="restart">${t("s_start")}</button></div>
   <div class="row"><label for="set-lang">${t("s_lang")}</label><select id="set-lang">${LANGS.map((l, i) => opt(l, s.lang, LANG_NAMES[i])).join("")}</select></div>
   <div class="row"><label for="set-input">${t("s_input")}</label><select id="set-input">${opt("mic", s.input, t("in_mic"))}${opt("tap", s.input, t("in_tap"))}</select></div>
   <div class="row"><label for="set-theme">Appearance<small>Light is easiest to read. Dark is gentler at night.</small></label><select id="set-theme">${opt("light", s.theme || "light", "Light")}${opt("dark", s.theme, "Dark")}${opt("auto", s.theme, "Same as my device")}</select></div>
@@ -3754,7 +3755,7 @@ function renderSettings() {
   <div class="row"><label for="set-keep">${t("s_keep")}<small>${t("s_keepS")}</small></label><input type="checkbox" id="set-keep"${s.keep ? " checked" : ""}></div>
   <div class="row"><label for="set-sens">${t("s_sens")}<small>${t("s_sensS")}</small></label><input type="range" id="set-sens" min="1.5" max="6" step="0.5" value="${7.5 - s.sens}"></div>
 
-  <div class="pb" style="margin-top:18px;justify-content:space-between">${P.student ? `<button class="btn ghost" data-act="leave">${t("leaveClass")}</button>` : ""}<button class="btn ghost" data-act="restart">${t("s_start")}</button><button class="btn ghost" data-act="replay">${t("s_intro")}</button><button class="btn ghost" data-act="reset">${t("reset")}</button><button class="btn" data-act="closeSettings">${t("close")}</button></div></div>`;
+  <div class="pb" style="margin-top:18px;justify-content:space-between">${P.student ? `<button class="btn ghost" data-act="leave">${t("leaveClass")}</button>` : ""}<button class="btn ghost" data-act="replay">${t("s_intro")}</button><button class="btn ghost" data-act="reset">${t("reset")}</button><button class="btn" data-act="closeSettings">${t("close")}</button></div></div>`;
   document.body.appendChild(d);
   d.addEventListener("input", e => {
     const el = e.target;
