@@ -65,7 +65,7 @@ const b2u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
 let KEY=null;const ASKTXT=({de:"Diese Vollversion ist für dein Login nicht freigeschaltet. Schreib mir: info@lu-cas.org",it:"Questa versione completa non è inclusa nel tuo login. Scrivimi: info@lu-cas.org",pt:"Este app completo não está incluído no seu login. Escreva para info@lu-cas.org",pl:"Ta pełna wersja nie jest w twoim loginie. Napisz: info@lu-cas.org"})[document.documentElement.lang]||"This full app is not included in your login. Write to info@lu-cas.org",_x=0;
 async function login(user,pw){
-  const d=await (await fetch("users.json",{cache:"no-store"})).json();
+  const d=await (await fetch("users.json",{cache:"no-store"})).json();try{sessionStorage.setItem("lu-s",d.salt)}catch(e){}
   const rec=d.users[hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(user.toLowerCase())))];
   if(!rec)return null;
   const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
@@ -106,7 +106,7 @@ $("f").addEventListener("submit",async e=>{
   choose(k);
 });
 (async()=>{const q=new URLSearchParams((location.hash||"").split("&").slice(1).join("&"));if(q.get("u")&&q.get("p")){const w=(location.hash||"").slice(1).split("&")[0];try{history.replaceState(null,"","/members/#"+w)}catch(e){}$("m").textContent=L.wait;const k=await login(q.get("u").trim(),q.get("p"));if(!k){$("m").textContent=L.bad;return}$("m").textContent="";try{sessionStorage.setItem("lu-k",btoa(String.fromCharCode(...k)))}catch(e){}choose(k)}})();
-try{const s=sessionStorage.getItem("lu-k");if(s)choose(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))}catch(e){}
+(async()=>{try{const s=sessionStorage.getItem("lu-k");if(!s)return;const d=await (await fetch("users.json",{cache:"no-store"})).json();if(sessionStorage.getItem("lu-s")!==d.salt){sessionStorage.removeItem("lu-k");return}choose(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))}catch(e){}})();
 })();
 </script>
 </body>
