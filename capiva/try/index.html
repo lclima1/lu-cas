@@ -3446,6 +3446,7 @@ const T = {
   view_flat: ["Flat, same orientation", "Flach, gleiche Ausrichtung", "Piatto, stesso orientamento", "À plat, même orientation", "Plano, mesma orientação", "Płasko, ta sama orientacja"],
   next: ["Next", "Weiter", "Avanti", "Suivant", "Próximo", "Dalej"],
   skip: ["Skip intro", "Intro überspringen", "Salta l'intro", "Passer l'intro", "Pular introdução", "Pomiń wstęp"],
+  chinst: ["Change instrument", "Instrument ändern", "Cambia strumento", "Changer d'instrument", "Mudar de instrumento", "Zmień instrument"],
   letsgo: ["Let's go!", "Los geht's!", "Andiamo!", "C'est parti !", "Bora!", "Ruszamy!"],
   iprev: ["← Back", "← Zurück", "← Indietro", "← Retour", "← Voltar", "← Wstecz"],
   betaT: ["Enjoying Capy?", "Gefällt dir Capy?", "Ti piace Capy?", "Capy te plaît ?", "Gostou do Capy?", "Podoba ci się Capy?"],
@@ -4236,7 +4237,7 @@ function renderSetup() {
   screen = "setup";
   const inst = setupInst;
   const ib = (k, ttl, sub) => `<button class="ibtn" data-act="inst" data-i="${k}" aria-pressed="${inst === k}">${instSvg(k)}<span><b>${t(ttl)}</b>${t(sub)}</span></button>`;
-  const levels = inst && BETA ? `<div class="bb" style="justify-content:center;margin-top:18px"><button class="btn" data-act="level" data-w="0">${t("letsgo")}</button></div>` : inst ? `<h2 class="q">${t("levelQ")}</h2><div class="cards">${WORLDS.map((w, wi) => `<div class="scard w${wi}"><span class="lvl" style="align-self:flex-start;background:var(--a${wi + 1})">${t("lvl" + wi)}</span>${miniNeck(wi)}<h3>${esc(L10(w.title))}</h3><p>${t("lvlD" + wi)}</p><button class="btn" data-act="level" data-w="${wi}">${t("lvl" + wi)}</button></div>`).join("")}</div>` : "";
+  const levels = inst && (BETA || !P.onboarded) ? `<div class="bb" style="justify-content:center;margin-top:18px"><button class="btn" data-act="setupgo">${t("letsgo")}</button></div>` : inst ? `<h2 class="q">${t("levelQ")}</h2><div class="cards">${WORLDS.map((w, wi) => `<div class="scard w${wi}"><span class="lvl" style="align-self:flex-start;background:var(--a${wi + 1})">${t("lvl" + wi)}</span>${miniNeck(wi)}<h3>${esc(L10(w.title))}</h3><p>${t("lvlD" + wi)}</p><button class="btn" data-act="level" data-w="${wi}">${t("lvl" + wi)}</button></div>`).join("")}</div>` : "";
   app.innerHTML = `<header class="hero"><div class="hin" style="display:block">${topline(false)}</div></header>
   <main class="start setup"><div class="capyrow"><svg viewBox="0 0 160 120" aria-hidden="true">${capyG(inst ? "happy" : "neutral")}</svg><div class="bubble l"><h3>${t("instQ")}</h3></div></div>
   <div class="choice">${ib("nylon", "inst_nylon", "inst_nylonS")}${ib("electric", "inst_electric", "inst_electricS")}</div>
@@ -4709,7 +4710,7 @@ const ACT = {
   lang: b => { P.settings.lang = b.dataset.l; saveP(); rerender(); },
   voice: () => { P.settings.voice = !P.settings.voice; saveP(); if (!P.settings.voice) Voice.stop(); const b = app.querySelector('[data-act="voice"]'); if (b) { b.innerHTML = P.settings.voice ? SPK_SVG : MUTE_SVG; b.setAttribute("aria-pressed", P.settings.voice); } if (P.settings.voice && screenTexts.length && screen !== "home" && screen !== "lesson") Voice.say(screenTexts); },
   readaloud: () => { if (Voice.busy()) return Voice.stop(); if (!P.settings.voice) { P.settings.voice = true; saveP(); } Voice.say(screenTexts, true); },
-  inext: () => { const st = ISTEPS[IK]; if (st.s === "map" && !IANS) return zoomToSA(); if (st.opts && !IANS) return answerQuiz(st.right); if (IK < ISTEPS.length - 1) renderIntro(IK + 1); else { P.onboarded = true; P.settings.inst = "nylon"; saveP(); bkChapter(1); } window.scrollTo(0, 0); },
+  inext: () => { const st = ISTEPS[IK]; if (st.s === "map" && !IANS) return zoomToSA(); if (st.opts && !IANS) return answerQuiz(st.right); if (IK < ISTEPS.length - 1) renderIntro(IK + 1); else { P.onboarded = true; if (!P.settings.instPicked) P.settings.inst = "nylon"; saveP(); bkChapter(1); } window.scrollTo(0, 0); },
   sa: () => zoomToSA(),
   iprev: () => { if (IK > 0) { renderIntro(IK - 1); window.scrollTo(0, 0); } },
   land: b => { if (IANS) return; const tp = app.querySelector(".itap"); b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 900);
@@ -4727,7 +4728,9 @@ const ACT = {
   chear: () => { if (!L || !L.cards) return; const cd = L.cards[L.ci]; playNotes(cd.play || cd.staff || cd.neck); },
   cnext: () => { if (!L || !L.cards) return; if (++L.ci < L.cards.length) renderCard(); else startExercise(); window.scrollTo(0, 0); },
   playsong: b => { const id = b.dataset.s, ph = C.songPhrases(id, lastRes && lastRes.read && lastRes.song === id ? "read" : "ear"); Audio.ensure(); Audio.playPhrases(b.dataset.first ? ph.slice(0, 1) : ph, C.SONGS[id].drone, P.settings.bpm); },
-  restart: () => { const m = document.getElementById("modal"); if (m) m.remove(); if (L) quit(); bkAbout(true); },
+  restart: () => { const m = document.getElementById("modal"); if (m) m.remove(); if (L) quit(); setupInst = P.settings.inst; renderSetup(); window.scrollTo(0, 0); },
+  setupgo: () => { if (P.onboarded) bkHome(); else if (P.book && P.book.about) renderIntro(0); else bkAbout(true); window.scrollTo(0, 0); },
+  setupback: () => { P.settings.instPicked = false; saveP(); setupInst = null; renderSetup(); window.scrollTo(0, 0); },
   replay: () => { const m = document.getElementById("modal"); if (m) m.remove(); if (L) quit(); renderIntro(0); },
   listen: () => { if (L && L.ex) playTarget(false); },
   countin: () => { if (!L || !L.ex || L.ex.done || L.counting) return; Object.assign(L.ex, { i: 0 }); L.ring = null; renderLesson(); countIn(P.settings.bpm).then(ok => { if (ok && L && L.ex) say(firstText() + " " + t("readGo"), "neutral"); }); },
@@ -6894,7 +6897,7 @@ function bkAbout(first) {
   <li><b>2</b><span><strong>The app.</strong> The same book in digital form. It listens while you play (or you tap the neck), checks notes and rhythm, plays duets with you, and has its own ear training and a reading game, Fly with Capy. You can skip ahead when it's easy or go back when it's hard.</span></li>
   <li><b>3</b><span><strong>Your teacher.</strong> Capy helps you practise between lessons, but it does not replace a teacher: learning with a teacher is essential. Teachers can choose pieces for each stage.</span></li></ol>
   ${first ? "" : bkAuthorHtml("au-app")}
-  <div class="pb" style="margin-top:20px">${first ? `<button class="btn" data-act="bkmeet">Meet Capy ▶</button><button class="btn ghost" data-act="bkskipintro">Skip the story</button>` : `<button class="btn" data-act="bkhome">Back</button>`}</div></main>`;
+  <div class="pb" style="margin-top:20px">${first ? `<button class="btn" data-act="bkmeet">Meet Capy ▶</button><button class="btn ghost" data-act="bkskipintro">Skip the story</button><button class="btn ghost" data-act="setupback">${t("chinst")}</button>` : `<button class="btn" data-act="bkhome">Back</button>`}</div></main>`;
 }
 
 document.addEventListener("click", e => { if (!e.target.closest("[data-act]") && e.target.closest("#staff.tappable")) bkScoreTap(e); });
