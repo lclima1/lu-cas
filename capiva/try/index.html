@@ -961,6 +961,7 @@ button.sch:hover{border-color:var(--yuzu)}
 @media (min-width:760px){.tabs{grid-template-columns:repeat(6,1fr)}}
 @media (max-width:560px){.tabs{gap:6px;padding:6px}.tabs button{font-size:16px;min-height:58px;padding:6px 2px}}
 .backpill{min-height:46px;font-size:17px;font-weight:700}
+.menupill{padding:0 16px;background:var(--ink);color:#fff;border-color:var(--ink)}.menupill.lb{padding:0 12px}
 </style>
 <meta name="robots" content="noindex">
 </head>
@@ -4228,8 +4229,9 @@ function staffSvg(notes, durs, o) {
 }
 
 /* ---------------- onboarding: story, instrument + level, tuning, how it works ---------------- */
+function menuBtn(cls) { return /to Menu"/.test(navBackBtn()) || ["bkhome", "home", "setup", "intro", "bkabout", "how", "tune"].includes(screen) || !P.onboarded ? "" : `<button class="backpill menupill${cls ? " " + cls : ""}" data-act="bkhome" aria-label="Menu"><span aria-hidden="true">☰</span><span class="lbl"> Menu</span></button>`; }
 function topline(tools) {
-  return `<div class="topline"><div class="tl-left">${navBackBtn()}<button class="brand brandbtn" data-act="home" aria-label="Capiva">${capyMark("cmark")}<h1 aria-label="Capiva">Cap<span class="idot" aria-hidden="true">ı</span><b>va</b></h1>${BETA || SHOWBETA ? '<span class="betatag">beta</span>' : ""}</button></div>${tools ? toolsHtml() : ""}</div>`;
+  return `<div class="topline"><div class="tl-left">${navBackBtn()}${menuBtn()}<button class="brand brandbtn" data-act="home" aria-label="Capiva">${capyMark("cmark")}<h1 aria-label="Capiva">Cap<span class="idot" aria-hidden="true">ı</span><b>va</b></h1>${BETA || SHOWBETA ? '<span class="betatag">beta</span>' : ""}</button></div>${tools ? toolsHtml() : ""}</div>`;
 }
 function langPills() { return langPillsOld(); }
 function langPillsOld() { return `<div class="langs" role="group" aria-label="${t("s_lang")}">${LANGS.map((l, i) => `<button data-act="lang" data-l="${l}" aria-pressed="${P.settings.lang === l}">${LANG_NAMES[i]}</button>`).join("")}</div>`; }
@@ -4390,7 +4392,7 @@ function lessonHead(prog) {
   if (L.lesson && L.lesson.bookL) return bkHead(prog);
   const test = L.test;
   const right = test ? `<span class="hearts" aria-label="${test.hearts}/${HEARTS}">${"♥".repeat(test.hearts)}${"♡".repeat(HEARTS - test.hearts)}</span>` : `<span class="lx">${L.xp} XP</span>`;
-  return `<header class="lbar">${navBackBtn("lb")}<div class="prog"><i style="width:${prog}%"></i></div>${right}</header>`;
+  return `<header class="lbar">${navBackBtn("lb")}${menuBtn("lb")}<div class="prog"><i style="width:${prog}%"></i></div>${right}</header>`;
 }
 function renderCard() {
   screen = "lesson"; const cd = L.cards[L.ci];
@@ -6119,7 +6121,7 @@ function bkHead(prog) {
     : prev ? `<button class="btn ghost small" data-act="bkeasier" title="An easier lesson: ${esc(bkTitle(prev))}" aria-label="Easier lesson">◀<span class="lbl"> Easier</span></button>` : "";
   const nx = inEx && L.k < n - 1 ? `<button class="btn ghost small" data-act="bkgoto" data-k="${L.k + 1}" title="${piece ? "The next passage" : "The next exercise"}" aria-label="${piece ? "Next passage" : "Next exercise"}"><span class="lbl">${piece ? "Part" : "Next"} </span>▶</button>`
     : next ? `<button class="btn ghost small" data-act="bkskip" title="Skip to: ${esc(bkTitle(next))}" aria-label="Skip to the next lesson"><span class="lbl">Skip </span>▶</button>` : "";
-  return `<header class="lbar">${navBackBtn("lb")}<div class="prog"><i style="width:${prog}%"></i></div>
+  return `<header class="lbar">${navBackBtn("lb")}${menuBtn("lb")}<div class="prog"><i style="width:${prog}%"></i></div>
     <div class="lnav">${pv}${nx}</div><span class="lx">${L.xp} XP</span></header>`;
 }
 // choose a passage: from the chips above the music, or by tapping a bar in the score
