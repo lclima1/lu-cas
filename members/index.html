@@ -92,16 +92,16 @@ async function openApp(name,kraw){
       const pill='<a id="lu-apps" href="/members/" onclick="top.location.href=\'/members/\';return false" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1f1b14;color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 14px;font:700 13px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.35)">\u21c4 Apps</a><style>@media print{#lu-apps{display:none}}</style>';
       const i=out.lastIndexOf("</body>");out=i>=0?out.slice(0,i)+pill+out.slice(i):out+pill;
     }
-    // the app runs in a full-page frame of this same page: a rewritten document (document.write) cannot use the microphone
-    const glue='<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(mailto|tel|javascript):/.test(h)||a.target)return;e.preventDefault();top.location.href=a.href;},true);<\/script>';
-    out=/<head[^>]*>/i.test(out)?out.replace(/<head[^>]*>/i,m=>m+glue):glue+out;
-    const tm=/<title>([^<]*)<\/title>/i.exec(out); if(tm) document.title=tm[1];
-    document.querySelectorAll('link[rel*="icon"]').forEach(l=>l.remove());
+    // the app becomes this page (no frame, no document.write): Safari only lets a real top-level page use the microphone
+    const doc=new DOMParser().parseFromString(out,"text/html");
+    const put=(parent,n)=>{if(n.nodeName==="SCRIPT"){const sc=document.createElement("script");for(const a of n.attributes)sc.setAttribute(a.name,a.value);sc.textContent=n.textContent;parent.appendChild(sc);}else parent.appendChild(document.importNode(n,true));};
+    document.title=doc.title||document.title;document.documentElement.lang=doc.documentElement.lang||"en";
+    document.head.innerHTML="";document.body.innerHTML="";document.body.removeAttribute("style");document.body.className=doc.body.className||"";
+    for(const a of doc.body.attributes)document.body.setAttribute(a.name,a.value);
+    for(const n of [...doc.head.childNodes])put(document.head,n);
     if(IC){[["icon",IC[0]],["apple-touch-icon",IC[1]]].forEach(([r,h])=>{const l=document.createElement("link");l.rel=r;l.href=h+"?v=5";document.head.appendChild(l);});}
-    document.body.innerHTML="";document.body.style.cssText="margin:0;display:block;background:#000;overflow:hidden";
-    const fr=document.createElement("iframe");fr.setAttribute("allow","microphone; autoplay; fullscreen; clipboard-write");fr.title=NAMES[name]||name;
-    fr.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#fff";
-    fr.srcdoc=out;document.body.appendChild(fr);fr.addEventListener("load",()=>{try{fr.contentWindow.focus()}catch(e){}});
+    for(const n of [...doc.body.childNodes])put(document.body,n);
+    window.scrollTo(0,0);
   }catch(e){$("m").textContent=L.gone;try{sessionStorage.removeItem("lu-k")}catch(_){}$("f").hidden=false;$("pick").hidden=true}
 }
 function choose(kraw,noauto){
