@@ -203,6 +203,28 @@
     }, function () { location.href = href || "/tactus/"; });
   }
 
+
+  /* ---------- into Vamp: the dots line up into one line of sound, and the line starts to swing ---------- */
+  function toVamp(fromEl, href) {
+    var O = overlay(90), ctx = O.ctx, W = O.W, H = O.H, F = fromRect(fromEl), k0 = F.s / 100;
+    var bg = "#000000", ink = "#f2f2f2", span = Math.min(W * .76, 620), cy = H / 2, P = subset(40), N = P.length;
+    if (F.mark) fromEl.style.visibility = "hidden";
+    anim(reduce ? 700 : 2300, function (k) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = sm((k - .03) / .3); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+      if (F.mark) drawMark(ctx, F.x, F.y, F.s, { sq: 1 - sm(k / .2), dots: 1 - sm(k / .1) });
+      var u = ease(k / .4), sw = sm((k - .38) / .45), ph = k * 9;
+      P.forEach(function (p, i) {
+        var q = i / (N - 1), env = Math.sin(Math.PI * q), lx = W / 2 - span / 2 + q * span, ly = cy + Math.sin(q * Math.PI * 4 + ph) * 70 * env * sw;
+        var sx = F.x + p[0] * k0, sy = F.y + p[1] * k0, x = sx + (lx - sx) * u, y = sy + (ly - sy) * u;
+        var rr = 1.4 + (1 + 2.8 * env * Math.abs(Math.cos(q * Math.PI * 4 + ph)) * sw) * u;
+        ctx.globalAlpha = .4 + .6 * (sw ? (.35 + .65 * env) : 1);
+        ctx.fillStyle = mix(F.mark ? PAPER : INK, ink, sm(k / .3)); ctx.beginPath(); ctx.arc(x, y, rr, 0, TAU); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    }, function () { location.href = href || "/vamp/"; });
+  }
+
   /* ---------- the interactive mark: near the pointer the letters open into dots; a tap plays them ---------- */
   var AC = null, PENT = [0, 2, 4, 7, 9];
   function note(i) {
@@ -246,5 +268,5 @@
     document.addEventListener("visibilitychange", function () { if (document.hidden) run = false; else if (!run) { run = true; requestAnimationFrame(f); } });
   }
 
-  G.Pita = { D: D, points: points, halftone: halftone, drawMark: drawMark, fromSite: fromSite, arrive: arrive, toCapiva: toCapiva, arriveCapiva: arriveCapiva, toTactus: toTactus, mark: mark, capyImg: capyImg };
+  G.Pita = { D: D, points: points, halftone: halftone, drawMark: drawMark, fromSite: fromSite, arrive: arrive, toCapiva: toCapiva, arriveCapiva: arriveCapiva, toTactus: toTactus, toVamp: toVamp, mark: mark, capyImg: capyImg };
 })(window);
