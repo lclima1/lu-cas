@@ -81,7 +81,12 @@ async function openApp(name,kraw){
     const txt=await (await fetch(name+".enc",{cache:"no-store"})).text(),raw=b2u(txt.trim());
     const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},key,raw.slice(12)));
     try{history.replaceState(null,"","#"+name)}catch(e){}
-    document.open();document.write(html);document.close();
+    let out=html;
+    if([ks.capiva||ks.electric,ks.tactus].filter(Boolean).length>1){
+      const pill='<a id="lu-apps" href="/members/" onclick="try{history.replaceState(null,\'\',\'/members/\')}catch(e){}location.href=\'/members/\';return false" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1f1b14;color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 14px;font:700 13px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.35)">\u21c4 Apps</a><style>@media print{#lu-apps{display:none}}</style>';
+      const i=out.lastIndexOf("</body>");out=i>=0?out.slice(0,i)+pill+out.slice(i):out+pill;
+    }
+    document.open();document.write(out);document.close();
   }catch(e){$("m").textContent=L.gone;try{sessionStorage.removeItem("lu-k")}catch(_){}$("f").hidden=false;$("pick").hidden=true}
 }
 function choose(kraw,noauto){
