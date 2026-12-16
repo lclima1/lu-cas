@@ -13,14 +13,14 @@
       app: "Open in my e-mail app", gmail: "Open in Gmail", copy: "Copy message", copied: "Copied", close: "Close",
       note: "The message goes straight to " + TO + ". Prefer your own mail app? Use one of the other buttons.",
       need: "Please add your name and your e-mail.", needmsg: "Please write a short message.", reg: "Kind regards", tel: "Phone", mail: "E-mail",
-      topics: { lessons: "Lessons", performance: "Concert or performance", research: "Research, texts, collaboration", schools: "pitá: Capiva and Tactus for schools and teachers", sonograma: "Sonograma and live coding", other: "Something else" },
-      subj: { lessons: "Lessons", performance: "Concert or performance", research: "Research and collaboration", schools: "pitá · Capiva and Tactus", sonograma: "Sonograma", other: "Message from lu-cas.org" },
+      topics: { lessons: "Lessons", performance: "Concert or performance", research: "Research, texts, collaboration", schools: "pitá: Capiva and Tactus for schools and teachers", sonograma: "Sonograma Impro and live coding", other: "Something else" },
+      subj: { lessons: "Lessons", performance: "Concert or performance", research: "Research and collaboration", schools: "pitá · Capiva and Tactus", sonograma: "Sonograma Impro", other: "Message from lu-cas.org" },
       body: {
         lessons: "Hello Lucas,\n\nI would like to ask about lessons.\n\nInstrument (guitar, electric guitar or ukulele): \nWho the lessons are for (age and level): \nIn Steinhausen or online: \n\nCould you tell me about available times and prices?",
         performance: "Hello Lucas,\n\nI would like to ask about a concert or performance.\n\nEvent or venue: \nDate and place: \nFormat (solo, duo, electroacoustic, live coding): \n\nI look forward to hearing from you.",
         research: "Hello Lucas,\n\nI am writing about your research and texts.\n\nWhat I would like to ask or propose (a text or draft, a talk, a collaboration): \n\nThank you.",
         schools: "Hello Lucas,\n\nI am interested in pitá, Capiva and Tactus for my school or my students.\n\nSchool or institution: \nInstrument and age of the students: \nWhat I would like to know (access, trial, price, training): \n\nThank you.",
-        sonograma: "Hello Lucas,\n\nI have a question about Sonograma and live coding.\n\nMy question or project: \nMy system (macOS version, interface): \n\nThank you.",
+        sonograma: "Hello Lucas,\n\nI have a question about Sonograma Impro and live coding.\n\nMy question or project: \nMy system (macOS version, interface): \n\nThank you.",
         other: "Hello Lucas,\n\n"
       }
     },
@@ -31,14 +31,14 @@
       app: "Im E-Mail-Programm öffnen", gmail: "In Gmail öffnen", copy: "Nachricht kopieren", copied: "Kopiert", close: "Schliessen",
       note: "Die Nachricht geht direkt an " + TO + ". Lieber das eigene Mailprogramm? Nutze einen der anderen Knöpfe.",
       need: "Bitte geben Sie Ihren Namen und Ihre E-Mail an.", needmsg: "Bitte schreiben Sie eine kurze Nachricht.", reg: "Freundliche Grüsse", tel: "Telefon", mail: "E-Mail",
-      topics: { lessons: "Unterricht", performance: "Konzert oder Auftritt", research: "Forschung, Texte, Zusammenarbeit", schools: "pitá: Capiva und Tactus für Schulen und Lehrpersonen", sonograma: "Sonograma und Live Coding", other: "Etwas anderes" },
-      subj: { lessons: "Unterricht", performance: "Konzert oder Auftritt", research: "Forschung und Zusammenarbeit", schools: "pitá · Capiva und Tactus", sonograma: "Sonograma", other: "Nachricht von lu-cas.org" },
+      topics: { lessons: "Unterricht", performance: "Konzert oder Auftritt", research: "Forschung, Texte, Zusammenarbeit", schools: "pitá: Capiva und Tactus für Schulen und Lehrpersonen", sonograma: "Sonograma Impro und Live Coding", other: "Etwas anderes" },
+      subj: { lessons: "Unterricht", performance: "Konzert oder Auftritt", research: "Forschung und Zusammenarbeit", schools: "pitá · Capiva und Tactus", sonograma: "Sonograma Impro", other: "Nachricht von lu-cas.org" },
       body: {
         lessons: "Hallo Lucas\n\nIch möchte mich nach Unterricht erkundigen.\n\nInstrument (Gitarre, E-Gitarre oder Ukulele): \nFür wen der Unterricht ist (Alter und Niveau): \nIn Steinhausen oder online: \n\nKönnen Sie mir freie Zeiten und die Preise nennen?",
         performance: "Hallo Lucas\n\nIch möchte mich nach einem Konzert oder Auftritt erkundigen.\n\nVeranstaltung oder Lokal: \nDatum und Ort: \nFormat (Solo, Duo, elektroakustisch, Live Coding): \n\nIch freue mich auf Ihre Antwort.",
         research: "Hallo Lucas\n\nIch schreibe Ihnen wegen Ihrer Forschung und Ihrer Texte.\n\nWas ich fragen oder vorschlagen möchte (ein Text oder Entwurf, ein Vortrag, eine Zusammenarbeit): \n\nVielen Dank.",
         schools: "Hallo Lucas\n\nIch interessiere mich für pitá, Capiva und Tactus für meine Schule oder meine Schülerinnen und Schüler.\n\nSchule oder Institution: \nInstrument und Alter der Lernenden: \nWas ich wissen möchte (Zugang, Testen, Preis, Weiterbildung): \n\nVielen Dank.",
-        sonograma: "Hallo Lucas\n\nIch habe eine Frage zu Sonograma und Live Coding.\n\nMeine Frage oder mein Projekt: \nMein System (macOS-Version, Audio-Interface): \n\nVielen Dank.",
+        sonograma: "Hallo Lucas\n\nIch habe eine Frage zu Sonograma Impro und Live Coding.\n\nMeine Frage oder mein Projekt: \nMein System (macOS-Version, Audio-Interface): \n\nVielen Dank.",
         other: "Hallo Lucas\n\n"
       }
     },
@@ -49,14 +49,14 @@
       app: "Apri nel mio programma di posta", gmail: "Apri in Gmail", copy: "Copia il messaggio", copied: "Copiato", close: "Chiudi",
       note: "Il messaggio arriva direttamente a " + TO + ". Preferisci il tuo programma di posta? Usa uno degli altri pulsanti.",
       need: "Inserisci il tuo nome e la tua e-mail.", needmsg: "Scrivi un breve messaggio.", reg: "Cordiali saluti", tel: "Telefono", mail: "E-mail",
-      topics: { lessons: "Lezioni", performance: "Concerto o esibizione", research: "Ricerca, testi, collaborazione", schools: "pitá: Capiva e Tactus per scuole e insegnanti", sonograma: "Sonograma e live coding", other: "Altro" },
-      subj: { lessons: "Lezioni", performance: "Concerto o esibizione", research: "Ricerca e collaborazione", schools: "pitá · Capiva e Tactus", sonograma: "Sonograma", other: "Messaggio da lu-cas.org" },
+      topics: { lessons: "Lezioni", performance: "Concerto o esibizione", research: "Ricerca, testi, collaborazione", schools: "pitá: Capiva e Tactus per scuole e insegnanti", sonograma: "Sonograma Impro e live coding", other: "Altro" },
+      subj: { lessons: "Lezioni", performance: "Concerto o esibizione", research: "Ricerca e collaborazione", schools: "pitá · Capiva e Tactus", sonograma: "Sonograma Impro", other: "Messaggio da lu-cas.org" },
       body: {
         lessons: "Buongiorno Lucas,\n\nvorrei informazioni sulle lezioni.\n\nStrumento (chitarra, chitarra elettrica o ukulele): \nPer chi sono le lezioni (età e livello): \nA Steinhausen o online: \n\nPuoi dirmi quali orari sono disponibili e i prezzi?",
         performance: "Buongiorno Lucas,\n\nvorrei informazioni su un concerto o un’esibizione.\n\nEvento o locale: \nData e luogo: \nFormato (solo, duo, elettroacustico, live coding): \n\nResto in attesa di una tua risposta.",
         research: "Buongiorno Lucas,\n\nti scrivo a proposito della tua ricerca e dei tuoi testi.\n\nCosa vorrei chiedere o proporre (un testo o una bozza, un intervento, una collaborazione): \n\nGrazie.",
         schools: "Buongiorno Lucas,\n\nsono interessato/a a pitá, Capiva e Tactus per la mia scuola o i miei studenti.\n\nScuola o istituzione: \nStrumento ed età degli studenti: \nCosa vorrei sapere (accesso, prova, prezzo, formazione): \n\nGrazie.",
-        sonograma: "Buongiorno Lucas,\n\nho una domanda su Sonograma e il live coding.\n\nLa mia domanda o il mio progetto: \nIl mio sistema (versione di macOS, interfaccia audio): \n\nGrazie.",
+        sonograma: "Buongiorno Lucas,\n\nho una domanda su Sonograma Impro e il live coding.\n\nLa mia domanda o il mio progetto: \nIl mio sistema (versione di macOS, interfaccia audio): \n\nGrazie.",
         other: "Buongiorno Lucas,\n\n"
       }
     },
@@ -67,14 +67,14 @@
       app: "Abrir no meu app de e-mail", gmail: "Abrir no Gmail", copy: "Copiar mensagem", copied: "Copiado", close: "Fechar",
       note: "A mensagem vai direto para " + TO + ". Prefere seu app de e-mail? Use um dos outros botões.",
       need: "Informe seu nome e seu e-mail.", needmsg: "Escreva uma mensagem curta.", reg: "Um abraço", tel: "Telefone", mail: "E-mail",
-      topics: { lessons: "Aulas", performance: "Concerto ou apresentação", research: "Pesquisa, textos, colaboração", schools: "pitá: Capiva e Tactus para escolas e professores", sonograma: "Sonograma e live coding", other: "Outro assunto" },
-      subj: { lessons: "Aulas", performance: "Concerto ou apresentação", research: "Pesquisa e colaboração", schools: "pitá · Capiva e Tactus", sonograma: "Sonograma", other: "Mensagem de lu-cas.org" },
+      topics: { lessons: "Aulas", performance: "Concerto ou apresentação", research: "Pesquisa, textos, colaboração", schools: "pitá: Capiva e Tactus para escolas e professores", sonograma: "Sonograma Impro e live coding", other: "Outro assunto" },
+      subj: { lessons: "Aulas", performance: "Concerto ou apresentação", research: "Pesquisa e colaboração", schools: "pitá · Capiva e Tactus", sonograma: "Sonograma Impro", other: "Mensagem de lu-cas.org" },
       body: {
         lessons: "Olá, Lucas,\n\nqueria informações sobre aulas.\n\nInstrumento (violão, guitarra elétrica ou ukulele): \nPara quem são as aulas (idade e nível): \nEm Steinhausen ou online: \n\nPode me dizer os horários disponíveis e os valores?",
         performance: "Olá, Lucas,\n\nqueria informações sobre um concerto ou uma apresentação.\n\nEvento ou local: \nData e cidade: \nFormato (solo, duo, eletroacústico, live coding): \n\nFico no aguardo da sua resposta.",
         research: "Olá, Lucas,\n\nescrevo sobre a sua pesquisa e os seus textos.\n\nO que eu gostaria de perguntar ou propor (um texto ou rascunho, uma palestra, uma colaboração): \n\nObrigado(a).",
         schools: "Olá, Lucas,\n\ntenho interesse na pitá, no Capiva e no Tactus para a minha escola ou os meus alunos.\n\nEscola ou instituição: \nInstrumento e idade dos alunos: \nO que eu gostaria de saber (acesso, teste, preço, formação): \n\nObrigado(a).",
-        sonograma: "Olá, Lucas,\n\ntenho uma pergunta sobre o Sonograma e o live coding.\n\nMinha pergunta ou meu projeto: \nMeu sistema (versão do macOS, interface de áudio): \n\nObrigado(a).",
+        sonograma: "Olá, Lucas,\n\ntenho uma pergunta sobre o Sonograma Impro e o live coding.\n\nMinha pergunta ou meu projeto: \nMeu sistema (versão do macOS, interface de áudio): \n\nObrigado(a).",
         other: "Olá, Lucas,\n\n"
       }
     }

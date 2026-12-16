@@ -16,7 +16,7 @@
 
 SITE.en={
  ui:{sub:"Musician · music educator · researcher",overview:"Overview",sections:"Sections",prev:"Previous section",next:"Next section",back:"Back",on:"Sound · on",off:"Sound · off",enter:"click to enter",write:"Write a message",ibIn:"Back"},
- lines:["Musician, music educator and researcher.","Studies, prizes and videos.","Electroacoustic works and improvised live coding.","Self-efficacy and critical self-reflection.","Adorno, Schoenberg, coloniality, computation.","pitá (Capiva, Tactus), Sonograma, Triad Analysis."],
+ lines:["Musician, music educator and researcher.","Studies, prizes and videos.","Electroacoustic works and improvised live coding.","Self-efficacy and critical self-reflection.","Adorno, Schoenberg, coloniality, computation.","pitá (Capiva, Tactus), Sonograma Impro, Triad Analysis."],
  sections:[
  {label:"Profile",inside:"inside the head",title:"Lucas Correia Lima",
   line:"I’m a musician, music educator and researcher working across music education, critical theory, coloniality and computational musical analysis.",
@@ -38,7 +38,7 @@ SITE.en={
    {h:"Fazendas",b:'<p>On the 1896 voyage of the Moravia from Montréal to Santos.</p>'},
    {h:"Caduti in schiavitù",b:'<p>On the 1836 wreck of the Madonna di Montenero and the ransom raised in Ticino.</p>'},
    {h:"Elegie",w:1,b:Y("mDovBY4nuPM","Elegie")+'<p>Electroacoustic work, 2020.</p>'+A(V4,"YouTube")},
-   {h:"Live coding improvisation",b:'<p>Improvised electroacoustic performance: I write code live with Sonograma, my own live coding instrument for macOS, shaping sound and visuals in real time, with output for up to ten channels.</p>'+G(5,"Sonograma")}
+   {h:"Live coding improvisation",b:'<p>Improvised electroacoustic performance: I write code live with Sonograma Impro, my own live coding instrument for macOS, shaping sound and visuals in real time, with output for up to ten channels.</p>'+G(5,"Sonograma Impro")}
   ]},
  {label:"Education",inside:"inside the spiral",title:"Teaching",
   line:"Listening, improvising and the history of music, toward self-efficacy and critical self-reflection.",
@@ -65,13 +65,14 @@ SITE.en={
   line:"Tools for practice at home, live electronics and analysis.",
   cards:[
    {h:"pitá · Capiva and Tactus",b:'<h4>Books and apps for music lessons</h4><p>Capiva, a guitar book with a companion app for children, and Tactus, home practice for guitar and singing for adults. Published by pitá.</p>'+Z("Enter pitá")},
-   {h:"Sonograma",b:'<p>An electroacoustic live coding instrument for macOS: four tracks, autopilot, live visual projection and output for up to ten channels.</p><p style="color:var(--dim);font-size:12px">Requires Python 3.10+ and SuperCollider.</p>'+A("/sonograma/","Requirements and download")+A("/sonograma/demo/","Online visual demo")},
+   {h:"Sonograma Impro",b:'<p>An electroacoustic live coding instrument for macOS: four tracks, autopilot, live visual projection and output for up to ten channels.</p><p style="color:var(--dim);font-size:12px">Requires Python 3.10+ and SuperCollider.</p>'+A("/sonograma/","Requirements and download")+A("/sonograma/demo/","Online visual demo")},
+   {h:"Sonograma Studio",b:'<p>A companion for REAPER: spatial scenes for multichannel playback, with a bridge script and a 7.1.4 panner. For macOS.</p>'+A("/sonograma-studio/","Requirements and download")},
    {h:"Triad Analysis",b:'<p>Finds explicitly articulated triads in MusicXML scores. Runs in the browser; the score is not uploaded.</p>'+A("/triads/","Open the app")+A("/schoenberg-triads/","Datasets and code")}
   ]}
  ]};
 SITE.de={
  ui:{sub:"Musiker · Musikpädagoge · Forscher",overview:"Übersicht",sections:"Bereiche",prev:"Voriger Bereich",next:"Nächster Bereich",back:"Zurück",on:"Ton · an",off:"Ton · aus",enter:"zum Eintreten klicken",write:"Nachricht schreiben"},
- lines:["Musiker, Musikpädagoge und Forscher.","Studium, Preise und Videos.","Elektroakustische Werke und improvisiertes Live Coding.","Selbstwirksamkeit und kritische Selbstreflexion.","Adorno, Schönberg, Kolonialität, Computation.","pitá (Capiva, Tactus), Sonograma, Triad Analysis."],
+ lines:["Musiker, Musikpädagoge und Forscher.","Studium, Preise und Videos.","Elektroakustische Werke und improvisiertes Live Coding.","Selbstwirksamkeit und kritische Selbstreflexion.","Adorno, Schönberg, Kolonialität, Computation.","pitá (Capiva, Tactus), Sonograma Impro, Triad Analysis."],
  sections:[
  {label:"Profil",inside:"im Kopf",title:"Lucas Correia Lima",
   line:"Ich bin Musiker, Musikpädagoge und Forscher zwischen Musikpädagogik, kritischer Theorie, Kolonialität und computergestützter Musikanalyse.",
@@ -93,7 +94,7 @@ SITE.de={
    {h:"Fazendas",b:'<p>Über die Fahrt der Moravia von Montréal nach Santos im Jahr 1896.</p>'},
    {h:"Caduti in schiavitù",b:'<p>Über den Schiffbruch der Madonna di Montenero 1836 und das im Tessin gesammelte Lösegeld.</p>'},
    {h:"Elegie",w:1,b:Y("mDovBY4nuPM","Elegie")+'<p>Elektroakustisches Werk, 2020.</p>'+A(V4,"YouTube")},
-   {h:"Live-Coding-Improvisation",b:'<p>Improvisierte elektroakustische Performance: Ich schreibe live Code mit Sonograma, meinem eigenen Live-Coding-Instrument für macOS, und forme Klang und Bild in Echtzeit, mit Ausgabe auf bis zu zehn Kanäle.</p>'+G(5,"Sonograma")}
+   {h:"Live-Coding-Improvisation",b:'<p>Improvisierte elektroakustische Performance: Ich schreibe live Code mit Sonograma Impro, meinem eigenen Live-Coding-Instrument für macOS, und forme Klang und Bild in Echtzeit, mit Ausgabe auf bis zu zehn Kanäle.</p>'+G(5,"Sonograma Impro")}
   ]},
  {label:"Unterricht",inside:"in der Spirale",title:"Unterrichten",
   line:"Hören, Improvisieren und Musikgeschichte, hin zu Selbstwirksamkeit und kritischer Selbstreflexion.",
@@ -120,13 +121,14 @@ SITE.de={
   line:"Werkzeuge für das Üben zu Hause, Live-Elektronik und Analyse.",
   cards:[
    {h:"pitá · Capiva und Tactus",b:'<h4>Bücher und Apps für den Musikunterricht</h4><p>Capiva, ein Gitarrenbuch mit Begleit-App für Kinder, und Tactus, Üben zu Hause für Gitarre und Gesang für Erwachsene. Erscheint bei pitá.</p>'+Z("pitá betreten")},
-   {h:"Sonograma",b:'<p>Ein elektroakustisches Live-Coding-Instrument für macOS: vier Spuren, Autopilot, Live-Visualprojektion und Ausgabe auf bis zu zehn Kanäle.</p><p style="color:var(--dim);font-size:12px">Benötigt Python 3.10+ und SuperCollider.</p>'+A("/sonograma/","Voraussetzungen und Download")+A("/sonograma/demo/","Visuelle Online-Demo")},
+   {h:"Sonograma Impro",b:'<p>Ein elektroakustisches Live-Coding-Instrument für macOS: vier Spuren, Autopilot, Live-Visualprojektion und Ausgabe auf bis zu zehn Kanäle.</p><p style="color:var(--dim);font-size:12px">Benötigt Python 3.10+ und SuperCollider.</p>'+A("/sonograma/","Voraussetzungen und Download")+A("/sonograma/demo/","Visuelle Online-Demo")},
+   {h:"Sonograma Studio",b:'<p>Ein Begleiter für REAPER: räumliche Szenen für Mehrkanal-Wiedergabe, mit Bridge-Skript und 7.1.4-Panner. Für macOS.</p>'+A("/sonograma-studio/","Voraussetzungen und Download")},
    {h:"Triad Analysis",b:'<p>Findet ausdrücklich artikulierte Dreiklänge in MusicXML-Partituren. Läuft im Browser; die Partitur wird nicht hochgeladen.</p>'+A("/triads/","App öffnen")+A("/schoenberg-triads/","Datensätze und Code")}
   ]}
  ]};
 SITE.it={
  ui:{sub:"Musicista · educatore musicale · ricercatore",overview:"Panoramica",sections:"Sezioni",prev:"Sezione precedente",next:"Sezione successiva",back:"Indietro",on:"Suono · sì",off:"Suono · no",enter:"clicca per entrare",write:"Scrivi un messaggio"},
- lines:["Musicista, educatore musicale e ricercatore.","Studi, premi e video.","Opere elettroacustiche e live coding improvvisato.","Autoefficacia e autoriflessione critica.","Adorno, Schönberg, colonialità, computazione.","pitá (Capiva, Tactus), Sonograma, Triad Analysis."],
+ lines:["Musicista, educatore musicale e ricercatore.","Studi, premi e video.","Opere elettroacustiche e live coding improvvisato.","Autoefficacia e autoriflessione critica.","Adorno, Schönberg, colonialità, computazione.","pitá (Capiva, Tactus), Sonograma Impro, Triad Analysis."],
  sections:[
  {label:"Profilo",inside:"dentro la testa",title:"Lucas Correia Lima",
   line:"Sono musicista, educatore musicale e ricercatore tra didattica musicale, teoria critica, colonialità e analisi musicale computazionale.",
@@ -148,7 +150,7 @@ SITE.it={
    {h:"Fazendas",b:'<p>Sul viaggio della Moravia da Montréal a Santos nel 1896.</p>'},
    {h:"Caduti in schiavitù",b:'<p>Sul naufragio della Madonna di Montenero nel 1836 e sul riscatto raccolto in Ticino.</p>'},
    {h:"Elegie",w:1,b:Y("mDovBY4nuPM","Elegie")+'<p>Opera elettroacustica, 2020.</p>'+A(V4,"YouTube")},
-   {h:"Improvvisazione con live coding",b:'<p>Performance elettroacustica improvvisata: scrivo il codice dal vivo con Sonograma, il mio strumento di live coding per macOS, plasmando suono e immagini in tempo reale, con uscita fino a dieci canali.</p>'+G(5,"Sonograma")}
+   {h:"Improvvisazione con live coding",b:'<p>Performance elettroacustica improvvisata: scrivo il codice dal vivo con Sonograma Impro, il mio strumento di live coding per macOS, plasmando suono e immagini in tempo reale, con uscita fino a dieci canali.</p>'+G(5,"Sonograma Impro")}
   ]},
  {label:"Didattica",inside:"dentro la spirale",title:"Insegnamento",
   line:"Ascolto, improvvisazione e storia della musica, verso l’autoefficacia e l’autoriflessione critica.",
@@ -175,13 +177,14 @@ SITE.it={
   line:"Strumenti per studiare a casa, elettronica dal vivo e analisi.",
   cards:[
    {h:"pitá · Capiva e Tactus",b:'<h4>Libri e app per le lezioni di musica</h4><p>Capiva, un libro per chitarra con app per bambini, e Tactus, studio a casa per chitarra e canto per adulti. Pubblicati da pitá.</p>'+Z("Entra in pitá")},
-   {h:"Sonograma",b:'<p>Uno strumento di live coding elettroacustico per macOS: quattro tracce, autopilota, proiezione visiva dal vivo e uscita fino a dieci canali.</p><p style="color:var(--dim);font-size:12px">Richiede Python 3.10+ e SuperCollider.</p>'+A("/sonograma/","Requisiti e download")+A("/sonograma/demo/","Demo visiva online")},
+   {h:"Sonograma Impro",b:'<p>Uno strumento di live coding elettroacustico per macOS: quattro tracce, autopilota, proiezione visiva dal vivo e uscita fino a dieci canali.</p><p style="color:var(--dim);font-size:12px">Richiede Python 3.10+ e SuperCollider.</p>'+A("/sonograma/","Requisiti e download")+A("/sonograma/demo/","Demo visiva online")},
+   {h:"Sonograma Studio",b:'<p>Un compagno per REAPER: scene spaziali per la riproduzione multicanale, con script bridge e panner 7.1.4. Per macOS.</p>'+A("/sonograma-studio/","Requisiti e download")},
    {h:"Triad Analysis",b:'<p>Trova le triadi articolate esplicitamente nelle partiture MusicXML. Funziona nel browser; la partitura non viene caricata.</p>'+A("/triads/","Apri l’app")+A("/schoenberg-triads/","Dataset e codice")}
   ]}
  ]};
 SITE.pt={
  ui:{sub:"Músico · educador musical · pesquisador",overview:"Visão geral",sections:"Seções",prev:"Seção anterior",next:"Próxima seção",back:"Voltar",on:"Som · ligado",off:"Som · desligado",enter:"clique para entrar",write:"Escrever uma mensagem"},
- lines:["Músico, educador musical e pesquisador.","Formação, prêmios e vídeos.","Obras eletroacústicas e live coding improvisado.","Autoeficácia e autorreflexão crítica.","Adorno, Schoenberg, colonialidade, computação.","pitá (Capiva, Tactus), Sonograma, Triad Analysis."],
+ lines:["Músico, educador musical e pesquisador.","Formação, prêmios e vídeos.","Obras eletroacústicas e live coding improvisado.","Autoeficácia e autorreflexão crítica.","Adorno, Schoenberg, colonialidade, computação.","pitá (Capiva, Tactus), Sonograma Impro, Triad Analysis."],
  sections:[
  {label:"Perfil",inside:"dentro da cabeça",title:"Lucas Correia Lima",
   line:"Sou músico, educador musical e pesquisador, entre educação musical, teoria crítica, colonialidade e análise musical computacional.",
@@ -203,7 +206,7 @@ SITE.pt={
    {h:"Fazendas",b:'<p>Sobre a viagem do Moravia de Montreal a Santos, em 1896.</p>'},
    {h:"Caduti in schiavitù",b:'<p>Sobre o naufrágio da Madonna di Montenero, em 1836, e o resgate arrecadado no Ticino.</p>'},
    {h:"Elegie",w:1,b:Y("mDovBY4nuPM","Elegie")+'<p>Obra eletroacústica, 2020.</p>'+A(V4,"YouTube")},
-   {h:"Improvisação com live coding",b:'<p>Performance eletroacústica improvisada: escrevo código ao vivo com o Sonograma, meu próprio instrumento de live coding para macOS, moldando som e imagem em tempo real, com saída de até dez canais.</p>'+G(5,"Sonograma")}
+   {h:"Improvisação com live coding",b:'<p>Performance eletroacústica improvisada: escrevo código ao vivo com o Sonograma Impro, meu próprio instrumento de live coding para macOS, moldando som e imagem em tempo real, com saída de até dez canais.</p>'+G(5,"Sonograma Impro")}
   ]},
  {label:"Ensino",inside:"dentro da espiral",title:"Ensino",
   line:"Escuta, improvisação e história da música, rumo à autoeficácia e à autorreflexão crítica.",
@@ -230,7 +233,8 @@ SITE.pt={
   line:"Ferramentas para estudar em casa, eletrônica ao vivo e análise.",
   cards:[
    {h:"pitá · Capiva e Tactus",b:'<h4>Livros e apps para aulas de música</h4><p>Capiva, um livro de violão com app para crianças, e Tactus, estudo em casa de violão e canto para adultos. Publicados pela pitá.</p>'+Z("Entrar na pitá")},
-   {h:"Sonograma",b:'<p>Um instrumento de live coding eletroacústico para macOS: quatro trilhas, piloto automático, projeção visual ao vivo e saída de até dez canais.</p><p style="color:var(--dim);font-size:12px">Requer Python 3.10+ e SuperCollider.</p>'+A("/sonograma/","Requisitos e download")+A("/sonograma/demo/","Demonstração visual on-line")},
+   {h:"Sonograma Impro",b:'<p>Um instrumento de live coding eletroacústico para macOS: quatro trilhas, piloto automático, projeção visual ao vivo e saída de até dez canais.</p><p style="color:var(--dim);font-size:12px">Requer Python 3.10+ e SuperCollider.</p>'+A("/sonograma/","Requisitos e download")+A("/sonograma/demo/","Demonstração visual on-line")},
+   {h:"Sonograma Studio",b:'<p>Um companheiro para o REAPER: cenas espaciais para reprodução multicanal, com script bridge e panner 7.1.4. Para macOS.</p>'+A("/sonograma-studio/","Requisitos e download")},
    {h:"Triad Analysis",b:'<p>Encontra tríades articuladas explicitamente em partituras MusicXML. Roda no navegador; a partitura não é enviada.</p>'+A("/triads/","Abrir o app")+A("/schoenberg-triads/","Conjuntos de dados e código")}
   ]}
  ]};

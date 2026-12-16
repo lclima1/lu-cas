@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Members · Lucas Correia Lima</title>
+<link rel="icon" href="/face-tab.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/face-192.png">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:#f2f2ee;font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+main{width:min(92vw,380px);padding:8px}
+h1{font:600 15px/1.2 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 22px;opacity:.8}
+label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin:14px 0 4px}
+input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #444;background:#0b0b0b;color:#fff;font:inherit}
+input:focus{outline:2px solid #fff;outline-offset:1px}
+button,.app{display:block;width:100%;margin-top:18px;padding:13px 16px;border-radius:999px;border:0;background:#f2f2ee;color:#000;font:600 15px inherit;font-family:inherit;cursor:pointer;text-align:center;text-decoration:none}
+.app{background:#111;color:#f2f2ee;border:1px solid #555;margin-top:10px}
+.app:hover,.app:focus{border-color:#fff}
+.msg{min-height:1.4em;margin-top:14px;font-size:14px;color:#ff9a8a}
+.small{font-size:13px;opacity:.6;margin-top:22px}
+a{color:inherit}
+#out{background:none;border:0;color:#aaa;font-size:13px;margin-top:20px;text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+<h1 id="t">Members</h1>
+<form id="f" autocomplete="on">
+<label for="u" id="lu">Login</label><input id="u" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+<label for="p" id="lp">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required>
+<button id="go" type="submit">Enter</button>
+</form>
+<div id="pick" hidden></div>
+<p class="msg" id="m" role="status"></p>
+<p class="small"><a href="/">lu-cas.org</a> · <a href="mailto:info@lu-cas.org?subject=Login">info@lu-cas.org</a></p>
+</main>
+<script>
+(()=>{
+const T={
+ en:{t:"Members",u:"Login",p:"Password",go:"Enter",bad:"Login or password not right.",wait:"Opening…",pick:"Choose an app",out:"Log out",gone:"Could not load the app. Check your connection."},
+ de:{t:"Mitglieder",u:"Login",p:"Passwort",go:"Öffnen",bad:"Login oder Passwort stimmt nicht.",wait:"Öffne …",pick:"App wählen",out:"Abmelden",gone:"Die App konnte nicht geladen werden. Prüfe deine Verbindung."},
+ it:{t:"Iscritti",u:"Login",p:"Password",go:"Entra",bad:"Login o password non corretti.",wait:"Apro…",pick:"Scegli un’app",out:"Esci",gone:"Impossibile caricare l’app. Controlla la connessione."},
+ pt:{t:"Membros",u:"Login",p:"Senha",go:"Entrar",bad:"Login ou senha incorretos.",wait:"Abrindo…",pick:"Escolha um app",out:"Sair",gone:"Não foi possível carregar o app. Verifique sua conexão."},
+ pl:{t:"Członkowie",u:"Login",p:"Hasło",go:"Wejdź",bad:"Nieprawidłowy login lub hasło.",wait:"Otwieram…",pick:"Wybierz aplikację",out:"Wyloguj",gone:"Nie udało się wczytać aplikacji. Sprawdź połączenie."}
+};
+let lg="en";try{lg=localStorage.getItem("lucas.lang")||(navigator.language||"en").slice(0,2)}catch(e){}
+const L=T[lg]||T.en,$=i=>document.getElementById(i);
+document.documentElement.lang=T[lg]?lg:"en";
+$("t").textContent=L.t;$("lu").textContent=L.u;$("lp").textContent=L.p;$("go").textContent=L.go;
+const NAMES={capiva:"Capiva",electric:"Capiva Electric",tactus:"Tactus"};
+const b2u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+let KEY=null;
+async function login(user,pw){
+  const d=await (await fetch("users.json",{cache:"no-store"})).json();
+  const rec=d.users[hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(user.toLowerCase())))];
+  if(!rec)return null;
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:new TextEncoder().encode(d.salt+":"+user.toLowerCase()),iterations:d.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const raw=b2u(rec);
+  try{return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},k,raw.slice(12)))}catch(e){return null}
+}
+async function openApp(name,kraw){
+  $("m").textContent=L.wait;
+  try{
+    const key=await crypto.subtle.importKey("raw",kraw,"AES-GCM",false,["decrypt"]);
+    const txt=await (await fetch(name+".enc",{cache:"no-store"})).text(),raw=b2u(txt.trim());
+    const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},key,raw.slice(12)));
+    try{history.replaceState(null,"","#"+name)}catch(e){}
+    document.open();document.write(html);document.close();
+  }catch(e){$("m").textContent=L.gone;try{sessionStorage.removeItem("lu-k")}catch(_){}$("f").hidden=false;$("pick").hidden=true}
+}
+function choose(kraw){
+  const want=(location.hash||"").slice(1);
+  if(NAMES[want])return openApp(want,kraw);
+  $("f").hidden=true;const p=$("pick");p.hidden=false;
+  p.innerHTML='<label>'+L.pick+'</label>'+Object.keys(NAMES).map(n=>'<a class="app" href="#'+n+'" data-n="'+n+'">'+NAMES[n]+'</a>').join("")+'<button id="out" type="button">'+L.out+'</button>';
+  p.querySelectorAll(".app").forEach(a=>a.onclick=e=>{e.preventDefault();openApp(a.dataset.n,kraw)});
+  $("out").onclick=()=>{try{sessionStorage.removeItem("lu-k")}catch(e){};location.hash="";location.reload()};
+}
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();$("m").textContent=L.wait;
+  const k=await login($("u").value.trim(),$("p").value);
+  if(!k){$("m").textContent=L.bad;return}
+  $("m").textContent="";
+  try{sessionStorage.setItem("lu-k",btoa(String.fromCharCode(...k)))}catch(e){}
+  choose(k);
+});
+try{const s=sessionStorage.getItem("lu-k");if(s)choose(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))}catch(e){}
+})();
+</script>
+</body>
+</html>
