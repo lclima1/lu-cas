@@ -95,7 +95,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .micdot{width:12px;height:12px;border-radius:50%;background:var(--line);display:inline-block;flex:none}
 .micdot.live{background:#1fbf5a;box-shadow:0 0 0 0 rgba(31,191,90,.6);animation:pulse 1.4s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,191,90,0)}100%{box-shadow:0 0 0 0 rgba(31,191,90,0)}}
-.heard{font:500 13px "Chivo Mono",monospace;color:var(--soft)}
+.heard{font:500 14px "Chivo Mono",monospace;color:var(--soft);border:1.5px dashed var(--line);border-radius:999px;padding:8px 14px;min-width:150px;text-align:center}.heard.on{color:var(--fg);border-style:solid;border-color:var(--fg)}
 .result{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:18px 26px;align-items:center;background:var(--card);border-radius:24px;padding:20px 22px}
 .result .pct{font-weight:800;font-stretch:125%;font-size:clamp(40px,6vw,64px);line-height:.9}
 .result .stars{font-size:34px;letter-spacing:6px}
@@ -205,6 +205,8 @@ const T = {
   head: ["Use headphones: then Primavista hears your guitar and not the orchestra. The sound stays on your device.", "Nimm Kopfhörer: dann hört Primavista deine Gitarre und nicht das Orchester. Der Ton bleibt auf deinem Gerät.", "Usa le cuffie: così Primavista sente la tua chitarra e non l'orchestra. Il suono resta sul tuo dispositivo.", "Mets un casque : Primavista entend alors ta guitare et pas l'orchestre. Le son reste sur ton appareil.", "Use fones de ouvido: assim o Primavista ouve seu violão e não a orquestra. O som fica no seu aparelho."],
   nomic: ["No microphone: play along, then say how it went.", "Kein Mikrofon: spiel mit und sag danach, wie es lief.", "Niente microfono: suona e poi dimmi com'è andata.", "Pas de micro : joue, puis dis comment ça s'est passé.", "Sem microfone: toque junto e depois diga como foi."],
   mic1: ["Microphone on", "Mikrofon an", "Microfono attivo", "Micro activé", "Microfone ligado"],
+  mictest: ["Test the microphone", "Mikrofon testen", "Prova il microfono", "Tester le micro", "Testar o microfone"],
+  playnote: ["play a note…", "spiel einen Ton…", "suona una nota…", "joue une note…", "toque uma nota…"],
   micon: ["Listening", "Hört zu", "In ascolto", "À l'écoute", "Ouvindo"],
   howwent: ["How did it go?", "Wie lief es?", "Com'è andata?", "Comment ça s'est passé ?", "Como foi?"],
   s3: ["Clean", "Sauber", "Pulito", "Propre", "Limpo"], s2: ["A few slips", "Ein paar Fehler", "Qualche sbavatura", "Quelques accrocs", "Alguns tropeços"], s1: ["Train wreck", "Totalschaden", "Un disastro", "La catastrophe", "Um desastre"],
@@ -233,7 +235,7 @@ const T = {
   saved: ["Your stars stay in this browser.", "Deine Sterne bleiben in diesem Browser.", "Le tue stelle restano in questo browser.", "Tes étoiles restent dans ce navigateur.", "Suas estrelas ficam neste navegador."],
   heard: ["heard", "gehört", "sentito", "entendu", "ouvido"],
   micdenied: ["The microphone is blocked. Allow it in the browser, or play without it.", "Das Mikrofon ist blockiert. Erlaube es im Browser oder spiel ohne.", "Il microfono è bloccato. Permettilo nel browser o suona senza.", "Le micro est bloqué. Autorise-le dans le navigateur, ou joue sans.", "O microfone está bloqueado. Permita no navegador ou toque sem ele."],
-  chordnote: ["In chords and two voices Primavista accepts any note of the chord.", "Bei Akkorden und zwei Stimmen zählt jeder Ton des Akkords.", "Negli accordi e a due voci vale qualsiasi nota dell'accordo.", "Pour les accords et à deux voix, toute note de l'accord compte.", "Em acordes e duas vozes, vale qualquer nota do acorde."],
+  chordnote: ["Play the chords fully; the microphone hears one note at a time, so any note of the chord counts.", "Spiel die Akkorde ganz; das Mikrofon hört einen Ton nach dem anderen, darum zählt jeder Ton des Akkords.", "Suona gli accordi interi; il microfono sente una nota alla volta, quindi vale qualsiasi nota dell'accordo.", "Joue les accords en entier ; le micro entend une note à la fois, donc toute note de l'accord compte.", "Toque os acordes inteiros; o microfone ouve uma nota por vez, então vale qualquer nota do acorde."],
   welcome: ["Welcome to the hall. Where do we begin?", "Willkommen im Saal. Wo fangen wir an?", "Benvenuto in sala. Da dove cominciamo?", "Bienvenue dans la salle. Par où commencer ?", "Bem-vindo à sala. Por onde começamos?"],
   pieceof: ["{n} pieces", "{n} Stücke", "{n} brani", "{n} pièces", "{n} peças"],
   string: ["string", "Saite", "corda", "corde", "corda"],
@@ -301,22 +303,22 @@ const XKEYS = {
 // stages: what the solo part may contain
 const FIRST = poolPos(0, 3, [1, 2, 3, 4, 5, 6]);
 const ST = {
-  B1: { pool: [67, 71, 76], tier: 0, bars: 4, leap: 12, rep: 1.4 },
-  B2: { pool: poolPos(0, 3, [1, 2]), tier: 0, bars: 4, leap: 8, rep: 1 },
-  B3: { pool: poolPos(0, 3, [1, 2, 3, 4]), tier: 1, bars: 8, leap: 7, rep: .8 },
-  B4: { pool: FIRST, tier: 1, bars: 8, leap: 8, rep: .7 },
-  B5: { pool: poolPos(0, 4, [1, 2, 3, 4, 5, 6]), tier: 1, bars: 8, leap: 8, rep: .6 },
-  B6: { pool: poolPos(4, 8, [1, 2, 3, 4]), tier: 1, bars: 8, leap: 8, rep: .6, pos: "V" },
-  B7: { pool: [...new Set(poolPos(0, 3, [1, 2, 3, 4]).concat(poolPos(5, 12, [1])))].sort((a, b) => a - b), tier: 1, bars: 8, leap: 9, rep: .5, str1: 79 },
+  B1: { ch: "last", pool: [67, 71, 76], tier: 0, bars: 4, leap: 12, rep: 1.4 },
+  B2: { ch: "last", pool: poolPos(0, 3, [1, 2]), tier: 0, bars: 4, leap: 8, rep: 1 },
+  B3: { ch: "cad", pool: poolPos(0, 3, [1, 2, 3, 4]), tier: 1, bars: 8, leap: 7, rep: .8 },
+  B4: { ch: "cad", pool: FIRST, tier: 1, bars: 8, leap: 8, rep: .7 },
+  B5: { ch: "cad", pool: poolPos(0, 4, [1, 2, 3, 4, 5, 6]), tier: 1, bars: 8, leap: 8, rep: .6 },
+  B6: { ch: "cad", win1: [4, 8], pool: poolPos(4, 8, [1, 2, 3, 4]), tier: 1, bars: 8, leap: 8, rep: .6, pos: "V" },
+  B7: { ch: "cad", pool: [...new Set(poolPos(0, 3, [1, 2, 3, 4]).concat(poolPos(5, 12, [1])))].sort((a, b) => a - b), tier: 1, bars: 8, leap: 9, rep: .5, str1: 79 },
   I1: { kind: "bass", pool: poolPos(0, 3, [1, 2, 3]), bassPool: poolPos(0, 4, [4, 5, 6]), tier: 1, bars: 8, leap: 7, rep: .5 },
   I2: { kind: "chords", win: [[0, 3], [2, 5], [4, 7]], tier: 2, bars: 8, leap: 7, rep: .4 },
-  I3: { kind: "pos", wins: [[5, 8], [7, 10], [9, 12]], tier: 2, bars: 8, leap: 9, rep: .4 },
+  I3: { ch: "all", kind: "pos", wins: [[5, 8], [7, 10], [9, 12]], tier: 2, bars: 8, leap: 9, rep: .4 },
   I4: { kind: "poly", pool: poolPos(2, 7, [1, 2, 3]), bassPool: poolPos(0, 5, [4, 5, 6]), tier: 2, bars: 8, leap: 7, rep: .4, pos: "II" },
   A1: { kind: "row", pool: RANGE(52, 88), tier: 3, bars: 8 },
-  A2: { kind: "line", pool: RANGE(52, 88), tier: 3, bars: 8, leap: 12, rep: .2 },
+  A2: { ch: "alt", kind: "line", pool: RANGE(52, 88), tier: 3, bars: 8, leap: 12, rep: .2 },
   A3: { kind: "xchords", tier: 2, bars: 8, leap: 11, rep: .2 },
-  A4: { kind: "line", pool: RANGE(52, 86), tier: 3, bars: 8, leap: 12, rep: .2 },
-  A5: { kind: "cad", pool: RANGE(52, 88), tier: 4, bars: 6 }
+  A4: { ch: "alt", kind: "line", pool: RANGE(52, 86), tier: 3, bars: 8, leap: 12, rep: .2 },
+  A5: { ch: "last", kind: "cad", pool: RANGE(52, 88), tier: 4, bars: 6 }
 };
 const PIECES = [
   { id: "air", lvl: 0, st: "B1", key: "C", meter: "4/4", bpm: 66, mark: "Adagio", style: "air", comp: "J. S. Bach (1685–1750)",
@@ -576,6 +578,39 @@ function genRow(o) {
   const tri = []; for (let b = 0; b < o.nb; b++) tri.push("@" + [0, 1, 2].map(j => RI[(b * 3 + j) % 12]).join(","));
   return { ev, prog: tri, row };
 }
+// chords under the melody: the melody stays on top, one or two chord notes on lower strings, always a real hand shape
+function addChordUnder(e, pcs, lo, hi) {
+  const m = e.ns[0], opts = fretsOf(m).filter(o => o.s <= 4);
+  if (!opts.length) return false;
+  const inWin = opts.filter(o => o.f >= lo && o.f <= hi), at = (inWin.length ? inWin : opts).sort((a, b) => a.f - b.f)[0];
+  const wlo = at.f === 0 ? 0 : Math.max(0, at.f - 3), whi = at.f === 0 ? 3 : at.f + 2;
+  for (let a = 0; a < 60; a++) {
+    const add = [], frs = at.f > 0 ? [at.f] : [];
+    for (let s = at.s + 1; s <= 6 && add.length < 2; s++) {
+      if (add.length === 1 && rnd() < .35) continue;
+      const c = [];
+      for (let f = wlo; f <= whi; f++) if (pcs.includes(pc(OPENW[s] + f)) && OPENW[s] + f < m) c.push(f);
+      if (pcs.includes(pc(OPENW[s])) && !c.includes(0) && OPENW[s] < m) c.push(0);
+      if (!c.length) continue;
+      const f = pickR(c), all = frs.concat(f > 0 ? [f] : []);
+      if (all.length && Math.max(...all) - Math.min(...all) > 3) continue;
+      if (f > 0) frs.push(f);
+      add.push(OPENW[s] + f);
+    }
+    if (add.length) { e.ns = add.sort((x, y) => x - y).concat([m]); return true; }
+  }
+  return false;
+}
+function chordsUnder(page, rule, win) {
+  if (!rule) return;
+  const nb = page.nb, want = b => rule === "all" || (rule === "alt" && b % 2 === 0) || (rule === "cad" && (b === 0 || b === nb / 2 - 1 || b === nb - 1)) || (rule === "last" && b === nb - 1) || (rule === "cad" && b === nb / 2);
+  for (let b = 0; b < nb; b++) {
+    if (!want(b)) continue;
+    const e = page.ev.find(x => x.bar === b && x.v === 1 && !x.rest && near(x.t, 0)) || (b === nb - 1 ? page.ev.filter(x => x.bar === b && !x.rest).pop() : null);
+    if (!e || e.ns.length > 1) continue;
+    addChordUnder(e, chordAt(page.bars[b], e.t).pcs, win[0], win[1]);
+  }
+}
 function newPage(p) {
   const st = ST[p.st], key = keyOf(p);
   let meter = p.meter;
@@ -660,6 +695,7 @@ function newPage(p) {
   for (const m of marks) { const e = ev.find(x => x.bar === m.bar && !x.rest && x.v === 1); if (e) e.mark = { pos: m.pos }; }
   if (st.str1) { let run = false; for (const e of ev) { if (e.rest) continue; const hi = e.ns[0] > st.str1; if (hi && !run) e.mark = { str: 1 }; run = hi; } }
   const page = { p, st, key, meter, mi, nb, syms, bars: makeBars(syms, mi), ev, bpm: p.bpm };
+  chordsUnder(page, st.ch, st.win1 || [0, 4]);
   return page;
 }
 function checklist(page) {
@@ -912,11 +948,12 @@ const AU = {
     for (let i = 0; i < len; i++) { const k = i % N, a = ring[k], b = ring[(k + 1) % N]; out[i] = a; ring[k] = g * .5 * (a + b); }
     const fade = Math.floor(len * .15); for (let i = 0; i < fade; i++) out[len - 1 - i] *= i / fade;
     const buf = c.createBuffer(1, len, sr); buf.copyToChannel ? buf.copyToChannel(out, 0) : buf.getChannelData(0).set(out);
+    buf._rate = (N + .5) / (sr / f);   // the loop sounds at sr/(N+½): correct it to the exact pitch
     return (this.ks[key] = buf);
   },
   pluck(kind, t, m, v) {
     const P = { guitar: [2.4, .55, .5], pizz: [.6, .35, .45], harp: [1.8, .7, .32], harpsi: [1.2, .95, .22], cimb: [1.4, .9, .2] }[kind];
-    const src = this.ctx.createBufferSource(), g = this.ctx.createGain(); src.buffer = this.ksBuf(m, P[0], P[1]); g.gain.value = (v || .6) * P[2];
+    const src = this.ctx.createBufferSource(), g = this.ctx.createGain(); src.buffer = this.ksBuf(m, P[0], P[1]); src.playbackRate.value = src.buffer._rate || 1; g.gain.value = (v || .6) * P[2];
     src.connect(g); g.connect(this.bus); src.start(t); this.srcs.push(src);
   },
   timp(t, m, v) {
@@ -1052,36 +1089,74 @@ function coda(style, pcs, T, spb, mi) {
   return T + D + .8;
 }
 
-/* ---------------- listening: pitch of a single note (normalised autocorrelation) ---------------- */
+/* ---------------- listening: the same pitch detection as Capiva and Vamp (McLeod pitch method) ---------------- */
+  function mpm(x, sr, minF, maxF) {   // McLeod pitch method
+    const N = x.length, maxTau = Math.min(N - 2, Math.floor(sr / minF)), minTau = Math.max(2, Math.floor(sr / maxF));
+    const nsdf = new Float32Array(maxTau + 2);
+    let m = 0; for (let i = 0; i < N; i++) m += 2 * x[i] * x[i];
+    for (let tau = 0; tau <= maxTau + 1; tau++) {
+      if (tau > 0) m -= x[tau - 1] * x[tau - 1] + x[N - tau] * x[N - tau];
+      let r = 0; const lim = N - tau;
+      for (let j = 0; j < lim; j++) r += x[j] * x[j + tau];
+      nsdf[tau] = m > 1e-12 ? 2 * r / m : 0;
+    }
+    let tau = 1; while (tau <= maxTau && nsdf[tau] > 0) tau++;
+    const peaks = []; let inPos = false, bi = -1, bv = -1;
+    for (; tau <= maxTau; tau++) {
+      if (nsdf[tau] > 0) { inPos = true; if (tau >= minTau && nsdf[tau] > bv) { bv = nsdf[tau]; bi = tau; } }
+      else if (inPos) { if (bi > 0) peaks.push(bi); inPos = false; bi = -1; bv = -1; }
+    }
+    if (inPos && bi > 0) peaks.push(bi);
+    if (!peaks.length) return null;
+    let top = 0; for (const p of peaks) top = Math.max(top, nsdf[p]);
+    const k = peaks.find(p => nsdf[p] >= 0.9 * top);
+    const a = nsdf[k - 1], b = nsdf[k], c = nsdf[k + 1];
+    const den = a - 2 * b + c, sh = den ? 0.5 * (a - c) / den : 0;
+    return { freq: sr / (k + sh), clarity: b };
+  }
+  function analyzeFrame(buf, sr) {
+    let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+    const rms = Math.sqrt(s / buf.length);
+    if (rms < 0.0015) return { rms, midi: null, clarity: 0 };
+    let x = buf, r = sr;
+    if (sr > 32000) { const h = buf.length >> 1; x = new Float32Array(h); for (let i = 0; i < h; i++) x[i] = 0.5 * (buf[2 * i] + buf[2 * i + 1]); r = sr / 2; }
+    const p = mpm(x, r, 72, 1100);
+    if (!p || p.freq < 72 || p.freq > 1100) return { rms, midi: null, clarity: p ? p.clarity : 0 };
+    return { rms, freq: p.freq, clarity: p.clarity, midi: 69 + 12 * Math.log2(p.freq / 440) };
+  }
+
 const MIC = {
-  ok: false, an: null, buf: null, denied: false,
+  ok: false, an: null, buf: null, denied: false, floor: [], last: null, iv: 0,
   async start() {
     if (this.ok) return true;
     if (window.__pvFake) { this.ok = true; return true; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.denied = true; return false; }
     try {
       const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-      const c = AU.ctx, src = c.createMediaStreamSource(st); this.an = c.createAnalyser(); this.an.fftSize = 2048; this.buf = new Float32Array(2048); src.connect(this.an);
-      this.ok = true; return true;
+      const c = AU.ctx, src = c.createMediaStreamSource(st); this.an = c.createAnalyser(); this.an.fftSize = 2048; this.an.smoothingTimeConstant = 0; this.buf = new Float32Array(2048); src.connect(this.an);
+      this.ok = true; this.denied = false;
+      this.iv = setInterval(() => this.tick(), 25);
+      return true;
     } catch (e) { this.denied = true; return false; }
   },
-  read() { if (!this.ok) return null; if (window.__pvFake) { const m = window.__pvFake(AU.ctx.currentTime); return m == null ? null : { m, c: 1, r: .1 }; } this.an.getFloatTimeDomainData(this.buf); return detectPitch(this.buf, AU.ctx.sampleRate); }
+  tick() {
+    const fr = this.frame(); this.last = fr;
+    if (PERF && PERF.listen && fr) PERF.frames.push({ t: AU.ctx.currentTime - .03, m: fr.m });
+    const hd = $("heard");
+    if (hd) { if (fr) { const w = Math.round(fr.m) + 12, k = PAGE ? PAGE.key : { sig: 0 }, sp = spell(w, k, 0); hd.textContent = "🎙 " + noteName(sp.l, sp.a) + sp.oct; hd.classList.add("on"); } else hd.classList.remove("on"); }
+  },
+  frame() {
+    if (!this.ok) return null;
+    if (window.__pvFake) { const m = window.__pvFake(AU.ctx.currentTime); return m == null ? null : { m, c: 1, r: .1 }; }
+    this.an.getFloatTimeDomainData(this.buf);
+    const fr = analyzeFrame(this.buf, AU.ctx.sampleRate);
+    this.floor.push(fr.rms); if (this.floor.length > 240) this.floor.shift();
+    const gate = Math.min(.05, Math.max(.003, Math.min.apply(null, this.floor) * 3 + .002));
+    if (fr.midi == null || fr.clarity < .8 || fr.rms < gate) return null;
+    return { m: fr.midi, c: fr.clarity, r: fr.rms };
+  },
+  read() { return this.frame(); }
 };
-function detectPitch(x, sr) {
-  const N = x.length; let rms = 0; for (let i = 0; i < N; i++) rms += x[i] * x[i]; rms = Math.sqrt(rms / N);
-  if (rms < .006) return null;
-  const minT = Math.floor(sr / 1400), maxT = Math.min(Math.floor(sr / 75), N - 600), W = N - maxT;
-  const ns = new Float32Array(maxT + 2);
-  for (let tau = minT; tau <= maxT + 1; tau++) { let r = 0, m = 0; for (let j = 0; j < W; j++) { const a = x[j], b = x[j + tau]; r += a * b; m += a * a + b * b; } ns[tau] = m > 1e-9 ? 2 * r / m : 0; }
-  let tau = minT; while (tau < maxT && ns[tau] > 0) tau++;
-  let gmax = 0; for (let k = tau; k <= maxT; k++) if (ns[k] > gmax) gmax = ns[k];
-  if (gmax < .82) return null;
-  let best = -1;
-  for (let k = tau + 1; k < maxT; k++) if (ns[k] > ns[k - 1] && ns[k] >= ns[k + 1] && ns[k] >= .9 * gmax) { best = k; break; }
-  if (best < 0) return null;
-  const a = ns[best - 1], b = ns[best], c = ns[best + 1], sh = (a - c) / (2 * (a - 2 * b + c) || 1);
-  const f = sr / (best + sh);
-  return { m: 69 + 12 * Math.log2(f / 440), c: b, r: rms };
-}
 
 /* ---------------- a performance ---------------- */
 let PAGE = null, PERF = null, LEVEL = S.level || 0;
@@ -1149,11 +1224,7 @@ async function perform(mode) {
     perf.solo = solo; perf.end = end; perf.spb = spb;
     const lat = (c.outputLatency || 0) + (c.baseLatency || 0);
     perf.groups.forEach(g => { const ts = solo + (g.bar * mi.q + g.t) * spb + lat; g.a = ts - .12; g.b = ts + Math.max(.25, Math.min(.8, g.d * spb)) + .12; });
-    if (useMic) perf.iv = setInterval(() => {
-      const r = MIC.read(), now = c.currentTime;
-      if (r) { perf.frames.push({ t: now - .04, m: r.m }); const hd = $("heard"); if (hd) { const w = Math.round(r.m) + 12, s = spell(w, page.key, 0); hd.textContent = t("heard") + ": " + noteName(s.l, s.a) + s.oct; } }
-      judge(perf, now);
-    }, 35);
+    if (useMic) { perf.listen = true; perf.iv = setInterval(() => { if (window.__pvFake) MIC.tick(); judge(perf, c.currentTime); }, 35); }
     // count-in dots and the playhead
     const ph = $("ph");
     const frame = () => {
@@ -1163,7 +1234,7 @@ async function perform(mode) {
         const beatsLeft = Math.ceil((solo - now) / spb - 1e-3), nq = Math.round(mi.q);
         if (beatsLeft <= nq && beatsLeft !== perf.bl) { perf.bl = beatsLeft; setStatus(`<span>${t("count")}</span><span class="beats">${Array.from({ length: nq }, (_, k) => `<i class="${k < nq - beatsLeft + 1 ? "on" : ""}"></i>`).join("")}</span>`); }
       } else if (now < end) {
-        if (!perf.soloShown) { perf.soloShown = true; setStatus(`<span>${p.style === "cadenza" && mode === "play" ? t("fermata") : t("yours")}</span>${useMic ? `<span class="micdot live"></span><span class="heard" id="heard"></span>` : ""}`); }
+        if (!perf.soloShown) { perf.soloShown = true; setStatus(`<span>${p.style === "cadenza" && mode === "play" ? t("fermata") : t("yours")}</span>`); }
         movePH(ph, (now - solo) / spb, page);
       } else if (ph) ph.setAttribute("opacity", "0");
       if (now > fin) return finish(perf);
@@ -1193,7 +1264,7 @@ function judge(perf, now) {
   for (const g of perf.groups) {
     if (g.done || now < g.b + .05) continue;
     g.done = true; perf.judged++;
-    const hit = perf.frames.some(f => f.t >= g.a && f.t <= g.b && g.exp.some(e => Math.abs(f.m - e) <= .5 || (e < 52 && Math.abs(f.m - e - 12) <= .5)));
+    const hit = perf.frames.some(f => f.t >= g.a && f.t <= g.b && g.exp.some(e => Math.abs(f.m - e) <= .5 || (e < 57 && Math.abs(Math.abs(f.m - e) - 12) <= .5)));
     if (hit) perf.hits++;
     g.idx.forEach(i => document.querySelectorAll(`#score [data-e="${i}"]`).forEach(el => el.classList.add(hit ? "hit" : "miss")));
   }
@@ -1291,7 +1362,7 @@ function openPiece(p) {
 }
 function drawPage() {
   stopPerf(true);
-  const p = PAGE.p, poly = ["I1", "I2", "I4", "A3"].includes(p.st);
+  const p = PAGE.p, poly = PAGE.ev.some(e => e.ns.length > 1 || e.v === 2);
   app.innerHTML = topBar() + `<div class="phead"><button class="pill" id="backBtn">← ${t("back")}</button><span class="mono note">${ROM(p.n + 1)} · ${t("lv" + p.lvl)} · ${esc(keyLabel(p))} · ${PAGE.meter}</span></div>
     <div class="paper"><div class="ttl"><span class="l">${t("solo")}</span><h2>${esc(L10(p.title))}</h2><span class="r">${t("after")} ${esc(p.comp)}</span></div><p class="tempo">${esc(p.mark)} <span class="mono" style="font-style:normal;font-weight:400" id="tmark">${tempoMark(p)}</span></p><div id="score"></div></div>
     <div class="status" id="status"></div><div class="ctl" id="ctl"></div>
@@ -1302,10 +1373,12 @@ function drawPage() {
 function engraveNow() { const el = $("score"); if (!el || !PAGE) return; el.innerHTML = engrave(PAGE, Math.max(300, Math.round(el.clientWidth))); }
 function renderCtl() {
   const c = $("ctl"); if (!c || !PAGE) return;
-  if (PERF) { c.innerHTML = `<button class="btn big" id="stopBtn">■ ${t("stop")}</button>`; $("stopBtn").onclick = () => { stopPerf(); renderCtl(); }; return; }
+  const heard = S.mic ? (MIC.ok ? `<span class="heard" id="heard">🎙 ${t("playnote")}</span>` : MIC.denied ? `<span class="note">${t("micdenied")}</span>` : `<button class="pill" id="micBtn">🎙 ${t("mictest")}</button>`) : `<span class="note">${t("nomic")}</span>`;
+  if (PERF) { c.innerHTML = `<button class="btn big" id="stopBtn">■ ${t("stop")}</button><span class="grow"></span>${heard}`; $("stopBtn").onclick = () => { stopPerf(); renderCtl(); }; return; }
   c.innerHTML = `<button class="btn big" id="playBtn">▶ ${t("play")}</button><button class="btn ghost" id="newBtn">↻ ${t("newpage").replace(/^[^ ]+ /, "")}</button>
     <span class="tempoctl" aria-label="${t("tempo")}"><button id="tdown" aria-label="−">−</button><span>${t("tempo")} ${S.tempo}%</span><button id="tup" aria-label="+">+</button></span>
-    <span class="grow"></span><span class="note"><span class="micdot${S.mic && MIC.ok ? " live" : ""}"></span> ${S.mic ? (MIC.denied ? t("micdenied") : "🎙 " + t("mic1")) : t("nomic")}</span>`;
+    <span class="grow"></span>${heard}`;
+  const mb = $("micBtn"); if (mb) mb.onclick = async () => { AU.init(); await MIC.start(); renderCtl(); };
   $("playBtn").onclick = () => perform("play");
   $("newBtn").onclick = () => { PAGE = newPage(PAGE.p); drawPage(); };
   const tm = d => { S.tempo = Math.max(50, Math.min(130, S.tempo + d)); save(); renderCtl(); const x = $("tmark"); if (x) x.textContent = tempoMark(PAGE.p); };
