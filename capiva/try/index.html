@@ -907,8 +907,8 @@ button.sch:hover{border-color:var(--yuzu)}
 .pbar .pkey{font:700 11px Nunito,sans-serif;opacity:.65;padding:2px 8px;border:1px solid currentColor;border-radius:6px;margin:0 8px 0 2px}
 @media (hover:none){.pbar .pkey{display:none}}
 
-.micbar{max-width:1100px;margin:10px auto 0;padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;border-radius:14px;background:#fff4e0;border:1.5px solid #ffcf8a;font-weight:700}
-.micbar.on{background:#e8f7ec;border-color:#9fd8b0}.micbar .michelp{flex-basis:100%;margin:0;font-weight:600;font-size:14px;color:var(--soft);text-align:center}
+.micbar{max-width:1100px;margin:10px auto 0;padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;border-radius:14px;background:light-dark(#fff4e0,#2b2113);border:1.5px solid light-dark(#ffcf8a,#7a5520);font-weight:700}
+.micbar.on{background:light-dark(#e8f7ec,#12301d);border-color:light-dark(#9fd8b0,#2f7a4a)}.micbar .michelp{flex-basis:100%;margin:0;font-weight:600;font-size:14px;color:var(--soft);text-align:center}
 .fcol .micbar{margin:0 0 10px}
 /* ---- fly: fuel, the emergency landing ---- */
 .ffuel{display:inline-flex;align-items:center;gap:3px;color:var(--ink)}
@@ -962,7 +962,7 @@ button.sch:hover{border-color:var(--yuzu)}
 @media (min-width:760px){.tabs{grid-template-columns:repeat(6,1fr)}}
 @media (max-width:560px){.tabs{gap:6px;padding:6px}.tabs button{font-size:16px;min-height:58px;padding:6px 2px}}
 .backpill{min-height:46px;font-size:17px;font-weight:700}
-.menupill{padding:0 16px;background:var(--ink);color:#fff;border-color:var(--ink)}.menupill.lb{padding:0 12px}
+.menupill{padding:0 16px;background:var(--ink);color:var(--bg);border-color:var(--ink)}.menupill.lb{padding:0 12px}
 </style>
 <meta name="robots" content="noindex">
 <script defer src="/assets/count.js"></script>
@@ -4237,6 +4237,7 @@ function topline(tools) {
 }
 function langPills() { return langPillsOld(); }
 function langPillsOld() { return `<div class="langs" role="group" aria-label="${t("s_lang")}">${LANGS.map((l, i) => `<button data-act="lang" data-l="${l}" aria-pressed="${P.settings.lang === l}">${LANG_NAMES[i]}</button>`).join("")}</div>`; }
+function goApp(w) { if (BETA) location.href = w === "electric" ? "/capiva/electric/try/" : "/capiva/try/"; else { location.hash = "#" + w; location.reload(); } }
 function renderSetup() {
   screen = "setup";
   const inst = setupInst;
@@ -4722,7 +4723,7 @@ const ACT = {
   iquiz: b => answerQuiz(+b.dataset.i),
   iact: () => introAct(),
   skip: () => { P.onboarded = true; P.settings.inst = "nylon"; saveP(); bkChapter(1); window.scrollTo(0, 0); },
-  inst: b => { setupInst = P.settings.inst = b.dataset.i; P.settings.instPicked = true; saveP(); Audio.ensure(); renderSetup(); const c = Audio.ctx; [48, 52, 55, 60, 64].forEach((m, i) => Audio.pluck(m, c.currentTime + .05 + i * .07, 2, .2)); setTimeout(() => { const q = app.querySelector(".q"); if (q) q.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); },
+  inst: b => { if (b.dataset.i === "electric") return goApp("electric"); setupInst = P.settings.inst = b.dataset.i; P.settings.instPicked = true; saveP(); Audio.ensure(); renderSetup(); const c = Audio.ctx; [48, 52, 55, 60, 64].forEach((m, i) => Audio.pluck(m, c.currentTime + .05 + i * .07, 2, .2)); setTimeout(() => { const q = app.querySelector(".q"); if (q) q.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); },
   level: b => { const wi = +b.dataset.w; P.start = wi; P.unlocked = Math.max(P.unlocked, WORLDS[wi].units[0].first); saveP(); renderTune(P.onboarded ? "home" : "intro"); window.scrollTo(0, 0); },
   tuner: () => renderTune("home"),
   tref: () => { if (!TU) return; Audio.ensure(); const s = TORDER[TU.i]; TU.mute = performance.now() + 2600; TU.hist = []; Audio.pluck(C.OPEN[s], Audio.ctx.currentTime + .05, 2.2, .34); },
