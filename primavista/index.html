@@ -1282,7 +1282,7 @@ function coda(style, pcs, T, spb, mi) {
     return { rms, freq: p.freq, clarity: p.clarity, midi: 69 + 12 * Math.log2(p.freq / 440) };
   }
 
-document.addEventListener("pointerdown", () => { try { if (AU.ctx && AU.ctx.state !== "running") AU.ctx.resume(); } catch (e) { } }, true);
+document.addEventListener("pointerdown", () => { try { if (AU.ctx && AU.ctx.state !== "running") AU.ctx.resume(); if (MIC.ctx2 && MIC.ctx2.state !== "running") MIC.ctx2.resume(); } catch (e) { } }, true);
 let TUNER = null;
 const MIC = {
   ok: false, an: null, buf: null, denied: false, floor: [], last: null, iv: 0,
@@ -1298,9 +1298,23 @@ const MIC = {
       const c = AU.ctx, src = c.createMediaStreamSource(st); this.an = c.createAnalyser(); this.an.fftSize = 2048; this.an.smoothingTimeConstant = 0; this.buf = new Float32Array(2048); src.connect(this.an);
       { const z = c.createGain(); z.gain.value = 0; this.an.connect(z); z.connect(c.destination); }   // keep the input path running in every browser
       this.stream = st; this.ok = true; this.denied = false; this.silent = 0;
+      setTimeout(() => this.check(1), 700);
       this.iv = setInterval(() => this.tick(), 25);
       return true;
-    } catch (e) { this.denied = true; this.err = (e && e.name) || "Error"; return false; }
+    } catch (e) { this.denied = true; this.err = (e && ((e.name || "Error") + (e.message ? ": " + e.message : ""))) || "Error"; return false; }
+  },
+  // Safari (Mac and iPhone): an audio context made before the microphone started can stay deaf. If nothing at all arrives, listen on a new one.
+  check(step) {
+    if (!this.ok || window.__pvFake || this.level > 0) return;
+    if (step === 1) { this.rebuild(); setTimeout(() => this.check(2), 900); }
+    else if (step === 2 && !this.asked2) { this.asked2 = true; navigator.mediaDevices.getUserMedia({ audio: true }).then(st => { try { this.stream.getTracks().forEach(x => x.stop()); } catch (e) { } this.stream = st; this.rebuild(); }).catch(() => { }); }
+  },
+  rebuild() {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext, c2 = new C(); this.ctx2 = c2; try { c2.resume(); } catch (e) { }
+      const src = c2.createMediaStreamSource(this.stream), an = c2.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0; src.connect(an);
+      const z = c2.createGain(); z.gain.value = 0; an.connect(z); z.connect(c2.destination); this.an = an;
+    } catch (e) { }
   },
   async retry() {   // some inputs stay silent with the raw (unprocessed) setting: ask again with the browser's default
     this.retried = true;
@@ -1308,6 +1322,7 @@ const MIC = {
   },
   tick() {
     if (AU.ctx && AU.ctx.state !== "running") AU.ctx.resume();
+    if (this.ctx2 && this.ctx2.state !== "running") this.ctx2.resume();
     const fr = this.frame(); this.last = fr; if (TUNER) TUNER(this.raw);
     if (PERF && PERF.listen && fr) PERF.frames.push({ t: AU.ctx.currentTime - .03, m: fr.m });
     const hd = $("heard");
@@ -1317,7 +1332,7 @@ const MIC = {
     if (!this.ok) return null;
     if (window.__pvFake) { const m = window.__pvFake(AU.ctx.currentTime); return m == null ? null : { m, c: 1, r: .1 }; }
     this.an.getFloatTimeDomainData(this.buf);
-    const fr = analyzeFrame(this.buf, AU.ctx.sampleRate); this.raw = fr; this.level = fr.rms;
+    const fr = analyzeFrame(this.buf, this.an.context.sampleRate); this.raw = fr; this.level = fr.rms;
     this.floor.push(fr.rms); if (this.floor.length > 240) this.floor.shift();
     const gate = Math.min(.05, Math.max(.003, Math.min.apply(null, this.floor) * 3 + .002));
     if (fr.midi == null || fr.clarity < .8 || fr.rms < gate) return null;

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Microphone test · lu-cas.org</title>
+<style>
+body{margin:0;background:#111;color:#eee;font:16px/1.5 ui-monospace,Menlo,monospace;padding:20px}
+button{font:inherit;font-weight:700;padding:14px 22px;border-radius:999px;border:0;background:#f5c518;color:#111;margin:4px 6px 4px 0}
+#log{white-space:pre-wrap;background:#000;border-radius:12px;padding:14px;margin-top:14px;font-size:13px}
+.bar{height:16px;background:#333;border-radius:9px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:0;background:#5fe0a0}
+#note{font-size:40px;font-weight:700;min-height:48px}
+</style>
+</head>
+<body>
+<h1 style="font-size:18px">Microphone test / Teste do microfone</h1>
+<p>Tap Start, allow the microphone and play a string. Then send a screenshot of this page.<br>Toque em Start, permita o microfone e toque uma corda. Depois mande um print desta página.</p>
+<button id="go">Start</button><button id="b2">Start (plain)</button>
+<div class="bar"><i id="lv"></i></div><div id="note"></div>
+<div id="log"></div>
+<script>
+const L=document.getElementById("log"),log=s=>{L.textContent+=s+"\n";};
+log("UA: "+navigator.userAgent);
+log("secure: "+window.isSecureContext+" · mediaDevices: "+!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)+" · AudioContext: "+!!(window.AudioContext||window.webkitAudioContext));
+function mpm(x,sr){const N=x.length;let best=-1,bv=0;const mn=Math.floor(sr/1100),mx=Math.floor(sr/70);let m0=0;for(let i=0;i<N;i++)m0+=x[i]*x[i];if(m0<1e-7)return null;
+ const ns=new Float32Array(mx+2);for(let t=mn;t<=mx;t++){let r=0,m=0;for(let j=0;j<N-t;j++){r+=x[j]*x[j+t];m+=x[j]*x[j]+x[j+t]*x[j+t];}ns[t]=m?2*r/m:0;}
+ let t=mn;while(t<mx&&ns[t]>0)t++;let g=0;for(let k=t;k<=mx;k++)g=Math.max(g,ns[k]);for(let k=t+1;k<mx;k++)if(ns[k]>ns[k-1]&&ns[k]>=ns[k+1]&&ns[k]>=.9*g){best=k;bv=ns[k];break;}
+ return best>0&&bv>.8?sr/best:null;}
+const NN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+async function run(plain){
+  const AC=window.AudioContext||window.webkitAudioContext;let ctx;
+  try{ctx=new AC();log("1 ctx before mic: "+ctx.state+" "+ctx.sampleRate+" Hz");try{await ctx.resume();}catch(e){log("  resume: "+e.name);}log("  after resume: "+ctx.state);}catch(e){log("1 ctx ERROR "+e.name+": "+e.message);}
+  let st;
+  try{st=await navigator.mediaDevices.getUserMedia(plain?{audio:true}:{audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    const tr=st.getAudioTracks()[0];log("2 getUserMedia OK · "+(tr&&tr.label)+" · state "+(tr&&tr.readyState)+" · muted "+(tr&&tr.muted));
+    try{log("  settings: "+JSON.stringify(tr.getSettings()));}catch(e){}
+    tr.onmute=()=>log("  track muted!");tr.onended=()=>log("  track ended!");tr.onunmute=()=>log("  track unmuted");
+  }catch(e){log("2 getUserMedia ERROR "+e.name+": "+e.message);return;}
+  log("  ctx after mic: "+ctx.state);
+  const test=async(c,label)=>{
+    try{if(c.state!=="running")await c.resume();}catch(e){log("  resume "+label+": "+e.name);}
+    const src=c.createMediaStreamSource(st),an=c.createAnalyser();an.fftSize=2048;src.connect(an);const z=c.createGain();z.gain.value=0;an.connect(z);z.connect(c.destination);
+    const b=new Float32Array(2048);let mx=0;
+    for(let k=0;k<20;k++){await new Promise(r=>setTimeout(r,50));an.getFloatTimeDomainData(b);for(const v of b)mx=Math.max(mx,Math.abs(v));}
+    log("3 "+label+": ctx "+c.state+" "+c.sampleRate+" Hz · max level "+mx.toFixed(5));return {an,mx,c};
+  };
+  let r=await test(ctx,"same context");
+  if(r.mx===0){const c2=new AC();log("  new context after mic: "+c2.state);r=await test(c2,"new context");}
+  const b=new Float32Array(2048);
+  setInterval(()=>{r.an.getFloatTimeDomainData(b);let s=0;for(const v of b)s+=v*v;const rms=Math.sqrt(s/b.length);document.getElementById("lv").style.width=Math.min(100,rms*800)+"%";
+    const f=mpm(b,r.c.sampleRate);if(f){const m=Math.round(69+12*Math.log2(f/440));document.getElementById("note").textContent=NN[(m%12+12)%12]+(Math.floor(m/12)-1)+" · "+f.toFixed(1)+" Hz";}},80);
+  log("4 now play a string: the bar should move and a note appear");
+}
+document.getElementById("go").onclick=()=>run(false);
+document.getElementById("b2").onclick=()=>run(true);
+</script>
+</body>
+</html>

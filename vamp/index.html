@@ -3981,7 +3981,7 @@ const Audio = {
 };
 
 /* ---------------- microphone in ---------------- */
-document.addEventListener("pointerdown", () => { try { if (Audio.ctx && Audio.ctx.state !== "running") Audio.ctx.resume(); } catch (e) { } }, true);
+document.addEventListener("pointerdown", () => { try { if (Audio.ctx && Audio.ctx.state !== "running") Audio.ctx.resume(); if (Mic.ctx2 && Mic.ctx2.state !== "running") Mic.ctx2.resume(); } catch (e) { } }, true);
 const Mic = {
   ok: false, active: false, tracker: new C.NoteTracker(3), floor: [], log: [],
   start() {
@@ -3999,11 +3999,28 @@ const Mic = {
       this.buf = new Float32Array(2048); this.ok = true;
       { const z = c.createGain(); z.gain.value = 0; this.an.connect(z); z.connect(c.destination); }   // keep the input path running in every browser
       if (c.state !== "running") try { await c.resume(); } catch (e) { }
-      this.silent = 0; this.src = src;
+      this.silent = 0; this.src = src; this.lvl = 0;
+      setTimeout(() => this.check(1), 700);
       this.timer = setInterval(() => this.tick(), 25);
       return true;
     })();
     return this.p;
+  },
+  // Safari (Mac and iPhone): an audio context made before the microphone started can stay deaf. If nothing at all arrives, listen on a new one.
+  check(step) {
+    if (!this.ok || this.lvl > 0) return;
+    if (step === 1) { this.rebuild(); setTimeout(() => this.check(2), 900); }
+    else if (step === 2 && !this.asked2) { this.asked2 = true; navigator.mediaDevices.getUserMedia({ audio: true }).then(st => { try { this.stream.getTracks().forEach(x => x.stop()); } catch (e) { } this.stream = st; this.rebuild(); }).catch(() => { }); }
+  },
+  rebuild() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext, c2 = new AC(); this.ctx2 = c2; try { c2.resume(); } catch (e) { }
+      const src = c2.createMediaStreamSource(this.stream);
+      const an = c2.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0; src.connect(an);
+      const an2 = c2.createAnalyser(); an2.fftSize = 8192; src.connect(an2);
+      const z = c2.createGain(); z.gain.value = 0; an.connect(z); z.connect(c2.destination);
+      this.an = an; this.an2 = an2; this.src = src;
+    } catch (e) { }
   },
   async retry() {   // some inputs stay silent with the raw (unprocessed) setting: ask again with the browser's default
     this.retried = true;
@@ -4016,10 +4033,11 @@ const Mic = {
   tick() {
     if (Audio.paused) return;
     if (Audio.ctx.state !== "running") Audio.ctx.resume();
+    if (this.ctx2 && this.ctx2.state !== "running") this.ctx2.resume();
     this.an.getFloatTimeDomainData(this.buf);
-    const fr = C.analyzeFrame(this.buf, Audio.ctx.sampleRate);
+    const fr = C.analyzeFrame(this.buf, this.an.context.sampleRate); if (fr.rms > 0) this.lvl = fr.rms;
     {   // relative spectral flux, 70 Hz - 3 kHz: how much new sound appeared since the last frame
-      const sp = this.spec, s0 = this.spec0, bw = Audio.ctx.sampleRate / 2048; this.an.getFloatFrequencyData(sp);
+      const sp = this.spec, s0 = this.spec0, bw = this.an.context.sampleRate / 2048; this.an.getFloatFrequencyData(sp);
       let up = 0, tot = 0;
       for (let k = Math.ceil(70 / bw), K = Math.floor(3000 / bw); k <= K; k++) { const a = Math.pow(10, sp[k] / 20), b = Math.pow(10, s0[k] / 20); if (a > b) up += a - b; tot += a; }
       fr.flux = tot > 0 ? up / tot : 0; this.spec0.set(sp);
@@ -5813,14 +5831,14 @@ function bkPresentFull(ms, skip) {
   const x = Mic.buf2; Mic.an2.getFloatTimeDomainData(x);
   const N = x.length - Math.min(x.length >> 1, skip || 0);
   const y = new Float32Array(N); for (let i = 0; i < N; i++) y[i] = x[i] * (.5 - .5 * Math.cos(2 * Math.PI * i / (N - 1)));
-  const sr = Audio.ctx.sampleRate, W = [1, .8, .6, .45];
+  const sr = Mic.an2.context.sampleRate, W = [1, .8, .6, .45];
   const sal = m => { const f = 440 * 2 ** ((m - 69) / 12); let s = 0; for (let h = 1; h <= 4; h++) if (f * h < sr / 2) s += W[h - 1] * bkGoertzel(y, sr, f * h); return s * 8192 / N; };
   const v = ms.map(m => ({ s: sal(m), n: Math.max(sal(m - 1), sal(m + 1)) }));
   const top = Math.max(...v.map(z => z.s));
   return { pres: v.map(z => z.s > 1.4 * z.n && z.s > .1 * top), sal: v.map(z => z.s) };
 }
 const bkPresent = ms => bkPresentFull(ms).pres;
-const bkPreSkip = () => Math.round(((Mic.tracker.since || 0) * .025 + .05) * Audio.ctx.sampleRate);   // the attack and a little before it
+const bkPreSkip = () => Math.round(((Mic.tracker.since || 0) * .025 + .05) * (Mic.an2 ? Mic.an2.context.sampleRate : Audio.ctx.sampleRate));   // the attack and a little before it
 // an attack was heard: measure the expected notes just before it
 function bkOnset(id) {
   if (screen !== "lesson" || !L || !L.ex || L.ex.done || playing || bkMode() !== "read") return;
