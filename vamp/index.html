@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vamp · improvise by ear</title>
+<title>Vamp beta · improvise by ear</title>
 <script>if(location.protocol==="http:"&&/(^|\.)lu-cas\.org$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>
 <script defer src="/assets/count.js"></script>
 <meta name="description" content="Vamp: ear training and improvisation for guitar. Pentatonic shapes, arpeggios and ii–V–I, learned by ear. By Lucas Correia Lima.">
@@ -958,37 +958,39 @@ button.sch:hover{border-color:var(--yuzu)}
 .legtp{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700}.legtp .pchip{padding:3px 9px}
 #legwave{width:100%;height:170px;display:block}.legtip{font-size:13px;margin:6px 2px 0;opacity:.8}
 
-/* ===== Vamp: the lu-cas.org look (black, near-white, Archivo + Chivo Mono, dots) ===== */
+/* ===== Vamp: lu-cas.org type (Archivo + Chivo Mono) and dots, in the colours of a late-night session ===== */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;
---bg:#000;--ink:#f2f2f2;--soft:rgba(242,242,242,.6);--line:rgba(242,242,242,.16);--card:#0b0b0b;
---yuzu:#f2f2f2;--yuzuD:#f2f2f2;--ok:#7ee0a1;--okD:#3fae6a;--bad:#ff8a7a;--box:#f2f2f2;
---hero:#000;--sky1:#000;--sky2:#05070a;--sun:#f2f2f2;--w1:#000;--w2:#000;--w3:#000;--a1:#f2f2f2;--a2:#f2f2f2;--a3:#f2f2f2;
+--bg:#100c24;--ink:#f6f1ff;--soft:rgba(246,241,255,.64);--line:rgba(246,241,255,.16);--card:#1a1438;
+--yuzu:#ff6a4d;--yuzuD:#ff6a4d;--gold:#ffc548;--cyan:#45d6c8;--vio:#a78bfa;--ok:#5fe0a0;--okD:#2fb874;--bad:#ff6a8a;--box:#ffc548;
+--hero:transparent;--sky1:#100c24;--sky2:#1a1438;--sun:#ffc548;--w1:transparent;--w2:transparent;--w3:transparent;--a1:#ff6a4d;--a2:#45d6c8;--a3:#ffc548;
 --sans:"Archivo",ui-sans-serif,system-ui,sans-serif;--mono:"Chivo Mono",ui-monospace,Menlo,monospace}
-body{background:radial-gradient(ellipse 95% 75% at 50% 62%,#0b1016 0%,#05070a 48%,#000 82%) fixed #000;font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(ellipse 80% 60% at 15% 0%,rgba(255,106,77,.20),transparent 60%),radial-gradient(ellipse 70% 60% at 100% 35%,rgba(69,214,200,.16),transparent 60%),radial-gradient(ellipse 90% 70% at 40% 100%,rgba(167,139,250,.20),transparent 65%) fixed,#100c24;font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--sans);font-weight:400;font-stretch:112%;letter-spacing:-.005em}
-.btn{font:500 14px var(--mono);letter-spacing:.12em;text-transform:uppercase;border-radius:999px;background:#f2f2f2;color:#000;box-shadow:none}
+.btn{font:500 14px var(--mono);letter-spacing:.12em;text-transform:uppercase;border-radius:999px;background:var(--yuzu);color:#1a0904;box-shadow:0 10px 30px -12px rgba(255,106,77,.8)}
 .btn:active{box-shadow:none}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
-.btn.ghost:hover{border-color:var(--ink)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
 .hero{background:transparent}
-.card,.bubble,.scard,.panel,.weak .card{background:rgba(11,11,11,.82)!important;border-color:var(--line)!important;box-shadow:none!important;color:var(--ink)}
+.card,.bubble,.scard,.panel,.weak .card{background:rgba(26,20,56,.78)!important;border-color:var(--line)!important;box-shadow:none!important;color:var(--ink);backdrop-filter:blur(6px)}
 .bubble:before,.bubble:after{display:none!important}
 .lvl,.chip,.kick,.tags span{font-family:var(--mono)!important;font-size:11px!important;letter-spacing:.14em;text-transform:uppercase;background:transparent!important;color:var(--soft)!important;border:1px solid var(--line);border-radius:999px}
+.w0 .lvl{color:var(--yuzu)!important;border-color:var(--yuzu)}.w1 .lvl{color:var(--cyan)!important;border-color:var(--cyan)}
 .world{background:transparent!important}
 .world h2{font-size:clamp(26px,4vw,40px)}
-.scard{border-top:1px solid var(--line)!important;border-radius:18px}
+.w0 h2{color:#ffd9cf}.w1 h2{color:#d4fbf6}
+.scard{border-top:3px solid var(--line)!important;border-radius:18px}.scard.w0{border-top-color:var(--yuzu)!important}.scard.w1{border-top-color:var(--cyan)!important}
 .brand h1{font:400 26px var(--sans);font-stretch:118%;letter-spacing:.02em}
 .brand h1 small{display:block;font:300 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--soft);font-stretch:100%}
-.vmark{color:var(--ink)}
-.kick{border:0!important;padding:0!important}
-[data-act=replay]{display:none!important}
-.ibtn svg,.scene img{filter:grayscale(1) brightness(1.4)}
-.neck canvas,.mini{filter:saturate(.35)}
 .slot{border-radius:10px!important;font-family:var(--mono)}
 .note,.say{color:var(--soft)}
 a{color:var(--ink)}
+.kick{border:0!important;padding:0!important}
+[data-act=replay]{display:none!important}
+.ibtn svg{filter:saturate(.8)}
 .vfoot{max-width:1120px;margin:40px auto 30px;padding:0 max(4vw,16px);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font:300 10.5px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--soft)}
 .vfoot a{color:var(--soft);text-decoration:none}.vfoot a:hover{color:var(--ink)}
+.betatag{font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:2px 8px}
+.weak.beta .card.mail .addr{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -3095,7 +3097,7 @@ window.CAPY_IMG = {"author.webp": "data:image/webp;base64,UklGRpSdAABXRUJQVlA4WA
 </script>
 <script>
 {
-const C = CJ, LANGS = C.LANGS, BETA = /*BETA*/false, SHOWBETA = /*SHOWBETA*/false;
+const C = CJ, LANGS = C.LANGS, BETA = /*BETA*/true, SHOWBETA = /*SHOWBETA*/false;
 const T = {
   tag: ["Learn music", "Musik lernen", "Impara la musica", "Apprends la musique", "Aprenda música"],
   tuner: ["Tuner", "Stimmgerät", "Accordatore", "Accordeur", "Afinador"],
@@ -3358,11 +3360,12 @@ const T = {
   letsgo: ["Let's go!", "Los geht's!", "Andiamo!", "C'est parti !", "Bora!"],
   iprev: ["← Back", "← Zurück", "← Indietro", "← Retour", "← Voltar"],
   betaT: ["Enjoying Vamp?", "Gefällt dir Vamp?", "Ti piace Vamp?", "Vamp te plaît ?", "Gostou do Vamp?"],
-  betaP: ["This is a beta version with only the first lessons. If you'd like to use Vamp (as a student, a teacher or a school) or want to tell me what you think, write to me.", "Das ist eine Beta-Version mit den ersten Lektionen. Wenn du Vamp nutzen möchtest (als Schüler·in, Lehrperson oder Musikschule) oder mir sagen willst, wie du es findest, schreib mir.", "Questa è una versione beta con solo le prime lezioni. Se ti interessa usare Vamp (come studente, insegnante o scuola) o vuoi dirmi cosa ne pensi, scrivimi.", "Ceci est une version bêta avec seulement les premières leçons. Si tu veux utiliser Vamp (comme élève, enseignant·e ou école) ou me dire ce que tu en penses, écris-moi.", "Esta é uma versão beta, só com as primeiras lições. Se você tem interesse em usar o Vamp (como aluno, professor ou escola) ou quer me contar o que achou, me escreva."],
+  betaP: ["This beta has the first lessons. The full Vamp is for members. If you want access (as a student, a teacher or a school) or want to tell me what you think, write to me.", "Diese Beta hat die ersten Lektionen. Das ganze Vamp ist für Mitglieder. Wenn du Zugang möchtest (als Schüler·in, Lehrperson oder Schule) oder mir deine Meinung sagen willst, schreib mir.", "Questa beta ha le prime lezioni. Vamp completo è per gli iscritti. Se vuoi l'accesso (come studente, insegnante o scuola) o vuoi dirmi cosa ne pensi, scrivimi.", "Cette bêta contient les premières leçons. Le Vamp complet est réservé aux membres. Si tu veux un accès (élève, prof ou école) ou me donner ton avis, écris-moi.", "Este beta tem as primeiras lições. O Vamp completo é para membros. Se você quiser acesso (como aluno, professor ou escola) ou quiser me dizer o que achou, me escreva."],
   betaMail: ["Write me an email", "Schreib mir eine E-Mail", "Scrivimi un'email", "Écris-moi un e-mail", "Me escreva um email"],
   betaSubj: ["Vamp beta", "Vamp Beta", "Vamp beta", "Vamp bêta", "Vamp beta"],
   soonT: ["Coming in the full version", "Bald in der vollen Version", "In arrivo nella versione completa", "Bientôt dans la version complète", "Em breve na versão completa"],
-  soonP: ["{e} ear-training lessons and {r} reading lessons, songs from many parts of the world with a map and their story, a metronome for rhythm, and a space where teachers can follow their students.", "{e} Gehörbildungs- und {r} Leselektionen, Lieder aus vielen Teilen der Welt mit Karte und Geschichte, ein Metronom für den Rhythmus und ein Bereich, in dem Lehrpersonen ihre Schüler·innen begleiten können.", "{e} lezioni di orecchio e {r} di lettura, canzoni da tante parti del mondo con mappa e storia, un metronomo per il ritmo e uno spazio dove gli insegnanti seguono i propri studenti.", "{e} leçons d'oreille et {r} de lecture, des chansons de nombreuses régions du monde avec carte et histoire, un métronome pour le rythme et un espace où les enseignant·es suivent leurs élèves.", "{e} lições de ouvido e {r} de leitura, músicas de vários lugares do mundo com mapa e história, metrônomo para o ritmo e um espaço para professores acompanharem seus alunos."],
+  soonP: ["All five pentatonic shapes and how they connect, the blue note, then arpeggios, guide tones, approach notes, enclosures, bebop lines and the ii–V–I in major and minor.", "Alle fünf Pentatonik-Shapes und ihre Verbindungen, die Blue Note, dann Arpeggien, Guide Tones, Annäherungstöne, Umspielungen, Bebop-Linien und II–V–I in Dur und Moll.", "Tutti e cinque gli shape della pentatonica e i collegamenti, la blue note, poi arpeggi, note guida, avvicinamenti, accerchiamenti, linee bebop e II–V–I maggiore e minore.", "Les cinq positions de la pentatonique et leurs liaisons, la blue note, puis arpèges, notes guides, approches, encadrements, lignes bebop et II–V–I majeur et mineur.", "Os cinco shapes da pentatônica e as ligações, a blue note, depois arpejos, notas-guia, aproximações, cercaduras, frases bebop e II–V–I maior e menor."],
+  vMembers: ["Full version for members", "Vollversion für Mitglieder", "Versione completa per iscritti", "Version complète pour les membres", "Versão completa para membros"],
   betaDone: ["You've finished the beta lessons here!", "Du hast die Beta-Lektionen hier geschafft!", "Hai finito le lezioni beta qui!", "Tu as terminé les leçons bêta ici !", "Você terminou as lições do beta aqui!"],
   betaOther: ["Try the other track too:", "Probier auch den anderen Bereich:", "Prova anche l'altro percorso:", "Essaie aussi l'autre parcours :", "Experimente também a outra trilha:"],
   /* setup */
@@ -3467,14 +3470,16 @@ const IV_SVG = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="tru
 
 /* ---------------- Capy the capybara + scenes ---------------- */
 
+const VCOL = [[255, 106, 77], [255, 197, 72], [69, 214, 200], [167, 139, 250]];
+function vampCol(u) { const x = u * (VCOL.length - 1), i = Math.min(VCOL.length - 2, Math.floor(x)), f = x - i, a = VCOL[i], b = VCOL[i + 1]; return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(",")})`; }
 function vampDots(w, h, amp, n, ph) {   // one line of sound, drawn as dots: a wave whose dots swell where it moves most
   let g = "";
   for (let k = 0; k < n; k++) { const u = k / (n - 1), x = 8 + u * (w - 16), env = Math.sin(Math.PI * u), y = h / 2 + Math.sin(u * Math.PI * 4 + ph) * amp * env;
-    const r = .9 + 2.6 * env * Math.abs(Math.cos(u * Math.PI * 4 + ph)); g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="currentColor" opacity="${(.35 + .65 * env).toFixed(2)}"/>`; }
+    const r = .9 + 2.6 * env * Math.abs(Math.cos(u * Math.PI * 4 + ph)); g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${vampCol(u)}" opacity="${(.4 + .6 * env).toFixed(2)}"/>`; }
   return g;
 }
 function capyG(mood) { const a = mood === "happy" ? 34 : mood === "sad" ? 8 : mood === "listen" ? 18 : 24; return `<g class="vmark">${vampDots(160, 120, a, 34, mood === "sad" ? 1.2 : .4)}</g>`; }
-function sceneSvg() { return `<svg viewBox="0 0 520 300" aria-hidden="true" class="vmark">${vampDots(520, 300, 92, 90, .3)}${vampDots(520, 300, 46, 70, 2.1).replace(/opacity="/g, 'opacity=".4" data-o="')}</svg>`; }
+function sceneSvg() { return `<svg viewBox="0 0 520 300" aria-hidden="true" class="vmark">${vampDots(520, 300, 92, 90, .3)}<g opacity=".45">${vampDots(520, 300, 46, 70, 2.1)}</g></svg>`; }
 function capyG_capy(mood, plain) {
   const fur = "#a8703f", dark = "#7a4a26";
   const eye = mood === "happy" ? '<path d="M114 53 q5 -6 10 0" fill="none" stroke="#2b1a10" stroke-width="3.2" stroke-linecap="round"/>'
@@ -4021,12 +4026,14 @@ const WORLDS = C.WORLDS;
 const TR = { ear: { lessons: C.LESSONS, units: C.UNITS, key: "unlocked" }, read: { lessons: C.RLESSONS, units: C.RUNITS, key: "runlocked" } };
 const trackOf = l => (l.unit && l.unit.track) || "ear";
 /* beta: only the first lessons of each track are open; the rest is announced, with a contact address */
-const BETA_N = 3, BETA_MAIL = "correialimalucas@gmail.com";
+const BETA_N = 6, BETA_MAIL = "info@lu-cas.org";
 const inBeta = j => !BETA || j < BETA_N;
 const unlockedIn = (tr, j) => inBeta(j) && (P.settings.unlockAll || j <= P[TR[tr].key]);
 const mailHref = () => `mailto:${BETA_MAIL}?subject=${encodeURIComponent(t("betaSubj"))}`;
 function betaCards(tr) {
   if (!BETA) return "";
+  return `<section class="weak beta"><div class="card soon"><div><h3>${t("soonT")}</h3><p>${t("soonP")}</p></div><a class="btn" href="/members/#vamp">${t("vMembers")}</a></div>
+  <div class="card mail"><div><h3>${t("betaT")}</h3><p>${t("betaP")}</p><p class="addr">${esc(BETA_MAIL)}</p></div><a class="btn ghost" href="${mailHref()}">✉️ ${t("betaMail")}</a></div></section>`;
   const other = tr === "ear" ? "read" : "ear", otherLeft = TR[other].lessons.slice(0, BETA_N).some(l => !P.done[l.id]);
   return `<section class="weak beta"><div class="card soon"><div><h3>${t("soonT")}</h3><p>${t("soonP", { e: C.LESSONS.length, r: C.RLESSONS.length })}</p></div></div>
   <div class="card mail"><div><h3>${t("betaT")}</h3><p>${t("betaP")}</p><p class="addr">${esc(BETA_MAIL)}</p></div><a class="btn" href="${mailHref()}">✉️ ${t("betaMail")}</a></div></section>`;
@@ -4154,7 +4161,7 @@ function renderSetup() {
   screen = "setup";
   const inst = setupInst;
   const ib = (k, ttl, sub) => `<button class="ibtn" data-act="inst" data-i="${k}" aria-pressed="${inst === k}">${instSvg(k)}<span><b>${t(ttl)}</b>${t(sub)}</span></button>`;
-  const levels = false ? `<div class="bb" style="justify-content:center;margin-top:18px"><button class="btn" data-act="level" data-w="0">${t("letsgo")}</button></div>` : inst ? `<h2 class="q">${t("levelQ")}</h2><div class="cards">${WORLDS.map((w, wi) => `<div class="scard w${wi}"><span class="lvl" style="align-self:flex-start;background:var(--a${wi + 1})">${t("lvl" + (wi + 1))}</span>${miniNeck(wi)}<h3>${esc(L10(w.title))}</h3><p>${t("lvlD" + (wi + 1))}</p><button class="btn" data-act="level" data-w="${wi}">${t("lvl" + (wi + 1))}</button></div>`).join("")}</div>` : "";
+  const levels = false ? `<div class="bb" style="justify-content:center;margin-top:18px"><button class="btn" data-act="level" data-w="0">${t("letsgo")}</button></div>` : inst ? `<h2 class="q">${t("levelQ")}</h2><div class="cards">${WORLDS.filter(w => !BETA || w.units[0].first < BETA_N).map((w, wi) => `<div class="scard w${wi}"><span class="lvl" style="align-self:flex-start;background:var(--a${wi + 1})">${t("lvl" + (wi + 1))}</span>${miniNeck(wi)}<h3>${esc(L10(w.title))}</h3><p>${t("lvlD" + (wi + 1))}</p><button class="btn" data-act="level" data-w="${wi}">${t("lvl" + (wi + 1))}</button></div>`).join("")}</div>` : "";
   app.innerHTML = `<header class="hero"><div class="hin" style="display:block">${topline(false)}</div></header>
   <main class="start setup"><div class="capyrow"><svg viewBox="0 0 160 120" aria-hidden="true">${capyG(inst ? "happy" : "neutral")}</svg><div class="bubble l"><h3>${t("instQ")}</h3></div></div>
   <div class="choice">${ib("nylon", "inst_nylon", "inst_nylonS")}${ib("electric", "inst_electric", "inst_electricS")}</div>
@@ -4271,7 +4278,7 @@ function renderHome() {
   }
   app.innerHTML = `<header class="hero">${topline(true)}
   <div class="hin"><div><div class="chips"><span class="chip">${P.xp} XP</span><span class="chip">${sd} ${t(sd === 1 ? "streak1" : "streakN")}</span><span class="chip" title="${t("timeL")}">⏱ ${fmtTime(secsOn(1))} ${t("today")}</span><span class="chip">${fmtTime(secsOn(7))} ${t("week")}</span></div><div class="bubble r">${bubble}</div></div><div class="scene">${sceneSvg()}</div></div></header>
-  ${body}<p class="note" style="text-align:center">${t("saved")}</p>${vampFoot()}`;
+  ${body}${betaCards(tr)}<p class="note" style="text-align:center">${t("saved")}</p>${vampFoot()}`;
   const sv = app.querySelector(".rd .whead svg"); if (sv) { sv.setAttribute("class", "mini"); sv.removeAttribute("width"); sv.removeAttribute("height"); sv.style.height = "90px"; sv.style.width = "auto"; }
 }
 
@@ -4539,7 +4546,7 @@ function finishLesson() {
     const list = (l.songs || []).map(id => { const s = C.SONGS[id]; return `<li><div class="t"><div><b>${esc(L10(s.title))}</b><small>${esc(L10(s.origin))} · ${esc(openIvText(id))}</small></div><button class="btn ghost small" data-act="playsong" data-s="${id}" data-first="1">${t("playStart")}</button></div><details><summary>${t("story")}</summary><p>${esc(L10(s.story))}</p>${s.learn === "slavery" ? `<p><b>${t("learnSlaveryT")}</b></p><p>${t("learnSlavery")}</p>` : ""}</details></li>`; }).join("");
     app.innerHTML = `<main class="res">${capy("happy", "capybig")}<h1>${t("lessonDone")}</h1>${figs}<h2 class="ivh">${t("ivSongs")}</h2><div class="rmap">${worldSvg({ pins: (l.songs || []).flatMap(id => (C.SONGS[id].geo || []).slice(0, 1).map(([lon, lat]) => ({ lon, lat, label: L10(C.SONGS[id].title).split(" (")[0], hl: true }))), aria: t("songMap") })}</div><ul class="ivl">${list}</ul><div class="pb" style="margin-top:22px">${btns}</div></main>`;
   } else {
-    const other = tr === "ear" ? "read" : "ear", oj = BETA && nx < 0 ? nextIndex(other) : -1;
+    const other = tr === "ear" ? "read" : "ear", oj = -1;
     const end = BETA && nx < 0 ? `<p><b>${t("betaDone")}</b></p>${oj >= 0 ? `<p>${t("betaOther")} <button class="btn ghost small" data-act="track" data-t="${other}">${t(other === "read" ? "tabRead" : "tabEar")}</button></p>` : ""}<p>${t("betaP")}</p><p><a class="btn" href="${mailHref()}">✉️ ${t("betaMail")}</a></p>` : "";
     app.innerHTML = resultHtml("happy", t("lessonDone"), `<p>${t("sumSay")}</p>${end}`, figs, btns);
   }
