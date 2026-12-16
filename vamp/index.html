@@ -4018,7 +4018,6 @@ const Mic = {
     if (Audio.ctx.state !== "running") Audio.ctx.resume();
     this.an.getFloatTimeDomainData(this.buf);
     const fr = C.analyzeFrame(this.buf, Audio.ctx.sampleRate);
-    if (fr.rms === 0) { if (++this.silent === 60 && !this.retried) this.retry(); } else this.silent = 0;
     {   // relative spectral flux, 70 Hz - 3 kHz: how much new sound appeared since the last frame
       const sp = this.spec, s0 = this.spec0, bw = Audio.ctx.sampleRate / 2048; this.an.getFloatFrequencyData(sp);
       let up = 0, tot = 0;

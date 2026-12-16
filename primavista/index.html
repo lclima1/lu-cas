@@ -1286,7 +1286,8 @@ document.addEventListener("pointerdown", () => { try { if (AU.ctx && AU.ctx.stat
 let TUNER = null;
 const MIC = {
   ok: false, an: null, buf: null, denied: false, floor: [], last: null, iv: 0,
-  async start() {
+  start() { if (this.ok) return Promise.resolve(true); if (!this.p) this.p = this._start().then(r => { this.p = null; return r; }); return this.p; },
+  async _start() {
     if (this.ok) return true;
     if (window.__pvFake) { this.ok = true; return true; }
     if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.denied = true; this.err = "NotSupported"; return false; }
@@ -1307,7 +1308,6 @@ const MIC = {
   },
   tick() {
     if (AU.ctx && AU.ctx.state !== "running") AU.ctx.resume();
-    if (!window.__pvFake && this.an) { if (this.level === 0) { if (++this.silent === 60 && !this.retried) this.retry(); } else this.silent = 0; }
     const fr = this.frame(); this.last = fr; if (TUNER) TUNER(this.raw);
     if (PERF && PERF.listen && fr) PERF.frames.push({ t: AU.ctx.currentTime - .03, m: fr.m });
     const hd = $("heard");

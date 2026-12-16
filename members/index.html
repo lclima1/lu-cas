@@ -44,6 +44,7 @@ a{color:inherit}
 <div id="pick" hidden></div>
 <p class="msg" id="m" role="status"></p>
 <p class="small" id="ask">No login yet? The full apps are for members. <a href="mailto:info@lu-cas.org?subject=Login">Write to me</a>.</p>
+<p class="small" id="langs"></p>
 <p class="small"><a href="/">lu-cas.org</a> · <a href="mailto:info@lu-cas.org?subject=Login">info@lu-cas.org</a></p>
 </main>
 <script>
@@ -53,17 +54,20 @@ const T={
  de:{t:"Mitglieder",u:"Login",p:"Passwort",go:"Öffnen",bad:"Login oder Passwort stimmt nicht.",wait:"Öffne …",pick:"App wählen",out:"Abmelden",gone:"Die App konnte nicht geladen werden. Prüfe deine Verbindung."},
  it:{t:"Iscritti",u:"Login",p:"Password",go:"Entra",bad:"Login o password non corretti.",wait:"Apro…",pick:"Scegli un’app",out:"Esci",gone:"Impossibile caricare l’app. Controlla la connessione."},
  pt:{t:"Membros",u:"Login",p:"Senha",go:"Entrar",bad:"Login ou senha incorretos.",wait:"Abrindo…",pick:"Escolha um app",out:"Sair",gone:"Não foi possível carregar o app. Verifique sua conexão."},
+ fr:{t:"Membres",u:"Identifiant",p:"Mot de passe",go:"Entrer",bad:"Identifiant ou mot de passe incorrect.",wait:"Ouverture…",pick:"Choisis une app",out:"Se déconnecter",gone:"Impossible de charger l’app. Vérifie ta connexion."},
  pl:{t:"Członkowie",u:"Login",p:"Hasło",go:"Wejdź",bad:"Nieprawidłowy login lub hasło.",wait:"Otwieram…",pick:"Wybierz aplikację",out:"Wyloguj",gone:"Nie udało się wczytać aplikacji. Sprawdź połączenie."}
 };
-let lg="en";try{lg=localStorage.getItem("lucas.lang")||(navigator.language||"en").slice(0,2)}catch(e){}
+let lg="en";try{lg=localStorage.getItem("lucas.lang")||"en"}catch(e){}
 const L=T[lg]||T.en,$=i=>document.getElementById(i);
 document.documentElement.lang=T[lg]?lg:"en";
+$("langs").innerHTML=[["en","English"],["de","Deutsch"],["it","Italiano"],["fr","Français"],["pt","Português"],["pl","Polski"]].map(([k,n])=>k===(T[lg]?lg:"en")?"<b>"+n+"</b>":"<a href=\"#\" data-lg=\""+k+"\">"+n+"</a>").join(" · ");
+$("langs").addEventListener("click",e=>{const a=e.target.closest("[data-lg]");if(!a)return;e.preventDefault();try{localStorage.setItem("lucas.lang",a.dataset.lg)}catch(x){}location.reload();});
 $("t").textContent=L.t;$("lu").textContent=L.u;$("lp").textContent=L.p;$("go").textContent=L.go;
-const ASK={de:"Noch kein Login? Die Vollversionen sind für Mitglieder. <a href=\"mailto:info@lu-cas.org?subject=Login\">Schreib mir</a>.",it:"Non hai ancora un login? Le versioni complete sono per gli iscritti. <a href=\"mailto:info@lu-cas.org?subject=Login\">Scrivimi</a>.",pt:"Ainda sem login? Os apps completos são para membros. <a href=\"mailto:info@lu-cas.org?subject=Login\">Entre em contato comigo</a>.",pl:"Nie masz jeszcze loginu? Pełne wersje są dla członków. <a href=\"mailto:info@lu-cas.org?subject=Login\">Napisz do mnie</a>."};if(ASK[lg])$("ask").innerHTML=ASK[lg];
+const ASK={fr:"Pas encore d’identifiant ? Les versions complètes sont pour les membres. <a href=\"mailto:info@lu-cas.org?subject=Login\">Écris-moi</a>.",de:"Noch kein Login? Die Vollversionen sind für Mitglieder. <a href=\"mailto:info@lu-cas.org?subject=Login\">Schreib mir</a>.",it:"Non hai ancora un login? Le versioni complete sono per gli iscritti. <a href=\"mailto:info@lu-cas.org?subject=Login\">Scrivimi</a>.",pt:"Ainda sem login? Os apps completos são para membros. <a href=\"mailto:info@lu-cas.org?subject=Login\">Entre em contato comigo</a>.",pl:"Nie masz jeszcze loginu? Pełne wersje są dla członków. <a href=\"mailto:info@lu-cas.org?subject=Login\">Napisz do mnie</a>."};if(ASK[lg])$("ask").innerHTML=ASK[lg];
 const NAMES={capiva:"Capiva",electric:"Capiva Electric",tactus:"Tactus",vamp:"Vamp",primavista:"Primavista"};
 const b2u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
-let KEY=null;const ASKTXT=({de:"Diese Vollversion ist für dein Login nicht freigeschaltet. Schreib mir: info@lu-cas.org",it:"Questa versione completa non è inclusa nel tuo login. Scrivimi: info@lu-cas.org",pt:"Este app completo não está incluído no seu login. Escreva para info@lu-cas.org",pl:"Ta pełna wersja nie jest w twoim loginie. Napisz: info@lu-cas.org"})[document.documentElement.lang]||"This full app is not included in your login. Write to info@lu-cas.org",_x=0;
+let KEY=null;const ASKTXT=({fr:"Cette app complète n’est pas incluse dans ton accès. Écris à info@lu-cas.org",de:"Diese Vollversion ist für dein Login nicht freigeschaltet. Schreib mir: info@lu-cas.org",it:"Questa versione completa non è inclusa nel tuo login. Scrivimi: info@lu-cas.org",pt:"Este app completo não está incluído no seu login. Escreva para info@lu-cas.org",pl:"Ta pełna wersja nie jest w twoim loginie. Napisz: info@lu-cas.org"})[document.documentElement.lang]||"This full app is not included in your login. Write to info@lu-cas.org",_x=0;
 async function login(user,pw){
   const d=await (await fetch("users.json",{cache:"no-store"})).json();try{sessionStorage.setItem("lu-s",d.salt)}catch(e){}
   const rec=d.users[hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(user.toLowerCase())))];
@@ -85,10 +89,19 @@ async function openApp(name,kraw){
     const IC={capiva:["/capiva/img/capy.svg","/capiva/img/icon-180.png"],electric:["/capiva/img/capy.svg","/capiva/img/icon-180.png"],tactus:["/tactus/apple-touch-icon.png","/tactus/apple-touch-icon.png"],vamp:["/vamp/icon.svg","/vamp/icon-180.png"],primavista:["/primavista/icon.svg","/primavista/icon-180.png"]}[name];
     if(IC){out=out.replace(/<link[^>]+rel="(?:shortcut )?(?:icon|apple-touch-icon)"[^>]*>/g,"");const tag='<link rel="icon" href="'+IC[0]+'?v=5"><link rel="apple-touch-icon" href="'+IC[1]+'?v=5">';out=/<head[^>]*>/i.test(out)?out.replace(/<head[^>]*>/i,m=>m+tag):tag+out}
     if([ks.capiva||ks.electric,ks.tactus,ks.vamp,ks.primavista].filter(Boolean).length>1){
-      const pill='<a id="lu-apps" href="/members/" onclick="try{history.replaceState(null,\'\',\'/members/\')}catch(e){}location.href=\'/members/\';return false" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1f1b14;color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 14px;font:700 13px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.35)">\u21c4 Apps</a><style>@media print{#lu-apps{display:none}}</style>';
+      const pill='<a id="lu-apps" href="/members/" onclick="top.location.href=\'/members/\';return false" style="position:fixed;left:10px;bottom:10px;z-index:99999;background:#1f1b14;color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 14px;font:700 13px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.35)">\u21c4 Apps</a><style>@media print{#lu-apps{display:none}}</style>';
       const i=out.lastIndexOf("</body>");out=i>=0?out.slice(0,i)+pill+out.slice(i):out+pill;
     }
-    document.open();document.write(out);document.close();
+    // the app runs in a full-page frame of this same page: a rewritten document (document.write) cannot use the microphone
+    const glue='<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(!h||h[0]==="#"||/^(mailto|tel|javascript):/.test(h)||a.target)return;e.preventDefault();top.location.href=a.href;},true);<\/script>';
+    out=/<head[^>]*>/i.test(out)?out.replace(/<head[^>]*>/i,m=>m+glue):glue+out;
+    const tm=/<title>([^<]*)<\/title>/i.exec(out); if(tm) document.title=tm[1];
+    document.querySelectorAll('link[rel*="icon"]').forEach(l=>l.remove());
+    if(IC){[["icon",IC[0]],["apple-touch-icon",IC[1]]].forEach(([r,h])=>{const l=document.createElement("link");l.rel=r;l.href=h+"?v=5";document.head.appendChild(l);});}
+    document.body.innerHTML="";document.body.style.cssText="margin:0;display:block;background:#000;overflow:hidden";
+    const fr=document.createElement("iframe");fr.setAttribute("allow","microphone; autoplay; fullscreen; clipboard-write");fr.title=NAMES[name]||name;
+    fr.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#fff";
+    fr.srcdoc=out;document.body.appendChild(fr);fr.addEventListener("load",()=>{try{fr.contentWindow.focus()}catch(e){}});
   }catch(e){$("m").textContent=L.gone;try{sessionStorage.removeItem("lu-k")}catch(_){}$("f").hidden=false;$("pick").hidden=true}
 }
 function choose(kraw,noauto){
